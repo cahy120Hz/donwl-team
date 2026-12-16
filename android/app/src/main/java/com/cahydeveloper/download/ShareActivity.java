@@ -149,7 +149,7 @@ public class ShareActivity extends AppCompatActivity {
         String theme = prefs.getString("mori_theme", "dark");
         String font = prefs.getString("mori_font", "display");
         String preferServer = prefs.getString("mori_prefer_server", "ask");
-        String downloadPath = prefs.getString("mori_download_path", "Mori");
+        String downloadPath = prefs.getString("mori_download_path", "Donwl-Team");
         String musicPath = prefs.getString("mori_music_path", "");
         String autoFolder = prefs.getString("mori_auto_folder", "true");
         String filenameTemplate = prefs.getString("mori_filename", "title");
@@ -237,11 +237,11 @@ public class ShareActivity extends AppCompatActivity {
     }
 
     private void showDownloadCompleteNotification(String title) {
-        MoriNotifications.showComplete(this, title, null);
+        DonwlNotifications.showComplete(this, title, null);
     }
 
     private void showDownloadFailedNotification(String title, String reason) {
-        MoriNotifications.showFailed(this, title + ": " + reason, null);
+        DonwlNotifications.showFailed(this, title + ": " + reason, null);
     }
 
     public class MoriShareBridge {
@@ -326,7 +326,7 @@ public class ShareActivity extends AppCompatActivity {
                         return;
                     }
 
-                    // Resolve custom target directory across storage (e.g. Movies/Mori, Music/Mori, Download/Mori, or custom)
+                    // Resolve custom target directory across storage (e.g. Movies/Donwl-Team, Music/Donwl-Team, Download/Donwl-Team, or custom)
                     boolean hasAllFiles = true;
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                         hasAllFiles = Environment.isExternalStorageManager();
@@ -341,15 +341,15 @@ public class ShareActivity extends AppCompatActivity {
                             targetDir = new File(Environment.getExternalStorageDirectory(), trimmed);
                         }
                     } else {
-                        String sub = "Mori";
+                        String sub = "Donwl-Team";
                         if (folder != null && folder.trim().toLowerCase().startsWith("download/")) {
                             sub = folder.trim().substring(9).trim();
                         }
-                        targetDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), sub.isEmpty() ? "Mori" : sub);
+                        targetDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), sub.isEmpty() ? "Donwl-Team" : sub);
                     }
                     if (!targetDir.exists()) {
                         if (!targetDir.mkdirs()) {
-                            targetDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Mori");
+                            targetDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Donwl-Team");
                             targetDir.mkdirs();
                         }
                     }

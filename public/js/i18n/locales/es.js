@@ -1,5 +1,5 @@
 export default {
-  "about-text": "Donwl Team es un descargador multimedia local compatible con 18+ plataformas (TikTok, Instagram, YouTube, SoundCloud, Weibo, etc.) con Historial sin conexión, Galería y Herramientas. Hecho por coflyn.<br><br>Nota: los videos largos (30+ min, ej. YouTube o Bilibili) pueden ser muy lentos o fallar por límites de memoria y conexión.",
+  "about-text": "Donwl Team es un descargador multimedia local compatible con 18+ plataformas (TikTok, Instagram, YouTube, SoundCloud, Weibo, etc.) con Historial sin conexión, Galería y Herramientas. Hecho por cahy144hz.<br><br>Nota: los videos largos (30+ min, ej. YouTube o Bilibili) pueden ser muy lentos o fallar por límites de memoria y conexión.",
   "anim-fast": "Rápida",
   "anim-normal": "Normal",
   "anim-off": "Sin animación",
@@ -416,7 +416,7 @@ export default {
   "share-err-failed": "No se ha podido analizar el enlace.",
   "share-err-no-links": "No se han encontrado enlaces de descarga.",
   "share-err-unsupported": "Enlace de una plataforma no compatible.",
-  "share-msg": "¡Echa un vistazo a Donwl Team, una app genial para descargar contenido de cualquier sitio! https://github.com/coflyn/Donwl Team",
+  "share-msg": "¡Echa un vistazo a Donwl Team, una app genial para descargar contenido de cualquier sitio! https://github.com/cahy120Hz/donwl-team",
   "share-panel-sub": "Configura y descarga contenido",
   "share-panel-title": "Guardado rápido de Donwl Team",
   "sound-chime": "Campanilla moderna",

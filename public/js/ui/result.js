@@ -31,7 +31,7 @@ export function renderMediaSlides(container, items, resultThumbnail) {
   if (!container) return;
 
   // Cleanup old players before clearing
-  container.querySelectorAll(".mori-player-container").forEach((pc) => {
+  container.querySelectorAll(".donwl-team-player-container").forEach((pc) => {
     if (pc._cleanup) pc._cleanup();
   });
   container.innerHTML = "";
@@ -162,7 +162,7 @@ export function renderMediaSlides(container, items, resultThumbnail) {
         }
       } else {
         const audioPlaceholder = document.createElement("div");
-        audioPlaceholder.className = "mori-player-audio-placeholder";
+        audioPlaceholder.className = "donwl-team-player-audio-placeholder";
         audioPlaceholder.style.width = "100%";
         audioPlaceholder.style.height = "160px";
         audioPlaceholder.style.display = "flex";
@@ -561,7 +561,7 @@ export function updateSliderUI() {
 
   slides.forEach((slide, index) => {
     const media = slide.querySelector("video, audio");
-    const playerContainer = slide.querySelector(".mori-player-container");
+    const playerContainer = slide.querySelector(".donwl-team-player-container");
     if (index === currentSlideIndex) {
       slide.classList.add("active");
       if (
@@ -588,7 +588,7 @@ export function updateSliderUI() {
                     err,
                   );
                   media.muted = true;
-                  const pc = media.closest(".mori-player-container");
+                  const pc = media.closest(".donwl-team-player-container");
                   if (pc) {
                     const unmute = pc.querySelector(".unmute-icon");
                     const mute = pc.querySelector(".mute-icon");
@@ -1529,10 +1529,10 @@ export async function exportGalleryToPdf(
 
     // Dynamic folder structure for PDF exports
     let pdfSubfolder = (
-      localStorage.getItem("mori_download_path") || "Download/Mori"
+      localStorage.getItem("mori_download_path") || "Download/Donwl-Team"
     ).trim();
-    if (pdfSubfolder === "Mori") {
-      pdfSubfolder = "Download/Mori";
+    if (pdfSubfolder === "Donwl-Team") {
+      pdfSubfolder = "Download/Donwl-Team";
     }
     if (localStorage.getItem("mori_auto_folder") !== "false") {
       const firstUrl = (items[0]?.url || "").toLowerCase();
@@ -1628,7 +1628,7 @@ export async function exportGalleryToPdf(
 
           const itemUrl =
             sourceUrl ||
-            `mori-tool://pdf-gallery/${Date.now()}/${encodeURIComponent(fileName)}`;
+            `donwl-team-tool://pdf-gallery/${Date.now()}/${encodeURIComponent(fileName)}`;
           window.dispatchEvent(
             new CustomEvent("mori_file_saved", {
               detail: {
@@ -1682,7 +1682,7 @@ export async function exportGalleryToPdf(
 
       const itemUrl =
         sourceUrl ||
-        `mori-tool://pdf-gallery/${Date.now()}/${encodeURIComponent(fileName)}`;
+        `donwl-team-tool://pdf-gallery/${Date.now()}/${encodeURIComponent(fileName)}`;
       window.dispatchEvent(
         new CustomEvent("mori_file_saved", {
           detail: {

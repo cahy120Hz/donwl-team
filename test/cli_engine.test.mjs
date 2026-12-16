@@ -22,7 +22,7 @@ import { sanitizeFilename, getNonCollidingPath, downloadMediaFile } from "../cli
 
 // Paths handed out in the same process are never handed out twice, even before the file exists
 {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mori-cli-test-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "donwl-team-cli-test-"));
   try {
     fs.writeFileSync(path.join(dir, "clip.mp4"), "");
     const paths = [1, 2, 3].map(() => getNonCollidingPath(dir, "clip.mp4"));
@@ -51,7 +51,7 @@ import { sanitizeFilename, getNonCollidingPath, downloadMediaFile } from "../cli
   });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const base = `http://127.0.0.1:${server.address().port}`;
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mori-cli-dl-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "donwl-team-cli-dl-"));
   try {
     const okPath = path.join(dir, "ok.mp4");
     await downloadMediaFile(`${base}/ok`, okPath);

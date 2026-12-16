@@ -1,5 +1,5 @@
 export default {
-  "about-text": "Mori는 18개 이상의 플랫폼(TikTok, Instagram, YouTube, SoundCloud, Weibo 등)을 지원하는 빠른 로컬 미디어 다운로더입니다. coflyn 제작.<br><br>주의: 30분 이상 긴 영상(YouTube, Bilibili 등)은 기기 메모리 및 요청 제한으로 매우 느리거나 실패할 수 있습니다.",
+  "about-text": "Mori는 18개 이상의 플랫폼(TikTok, Instagram, YouTube, SoundCloud, Weibo 등)을 지원하는 빠른 로컬 미디어 다운로더입니다. cahy144hz 제작.<br><br>주의: 30분 이상 긴 영상(YouTube, Bilibili 등)은 기기 메모리 및 요청 제한으로 매우 느리거나 실패할 수 있습니다.",
   "anim-fast": "빠르게",
   "anim-normal": "보통",
   "anim-off": "끄기",
@@ -412,7 +412,7 @@ export default {
   "share-err-failed": "링크 해석에 실패했습니다.",
   "share-err-no-links": "다운로드 링크를 찾을 수 없습니다.",
   "share-err-unsupported": "지원되지 않는 플랫폼 링크입니다.",
-  "share-msg": "어디서나 미디어를 다운로드할 수 있는 멋진 앱 Mori를 확인해 보세요! https://github.com/coflyn/Donwl Team",
+  "share-msg": "어디서나 미디어를 다운로드할 수 있는 멋진 앱 Mori를 확인해 보세요! https://github.com/cahy120Hz/donwl-team",
   "share-panel-sub": "미디어 설정 및 다운로드",
   "share-panel-title": "Donwl Team 빠른 저장",
   "sound-chime": "모던 차임",

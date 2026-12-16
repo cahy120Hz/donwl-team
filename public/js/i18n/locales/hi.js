@@ -1,5 +1,5 @@
 export default {
-  "about-text": "Donwl Team 18+ प्लेटफॉर्म (TikTok, Instagram, YouTube, SoundCloud, Weibo आदि) के लिए एक तेज़ लोकल मीडिया डाउनलोडर है, जिसमें ऑफ़लाइन इतिहास, गैलरी और टूल्स शामिल हैं। coflyn द्वारा निर्मित।<br><br>नोट: 30+ मिनट के लंबे वीडियो (जैसे YouTube या Bilibili) डिवाइस मेमोरी और अनुरोध सीमाओं के कारण बहुत धीमे या विफल हो सकते हैं।",
+  "about-text": "Donwl Team 18+ प्लेटफॉर्म (TikTok, Instagram, YouTube, SoundCloud, Weibo आदि) के लिए एक तेज़ लोकल मीडिया डाउनलोडर है, जिसमें ऑफ़लाइन इतिहास, गैलरी और टूल्स शामिल हैं। cahy144hz द्वारा निर्मित।<br><br>नोट: 30+ मिनट के लंबे वीडियो (जैसे YouTube या Bilibili) डिवाइस मेमोरी और अनुरोध सीमाओं के कारण बहुत धीमे या विफल हो सकते हैं।",
   "anim-fast": "तेज़",
   "anim-normal": "सामान्य",
   "anim-off": "बंद",
@@ -412,7 +412,7 @@ export default {
   "share-err-failed": "लिंक को पार्स करने में विफल।",
   "share-err-no-links": "कोई डाउनलोड लिंक नहीं मिला।",
   "share-err-unsupported": "असमर्थित प्लेटफ़ॉर्म लिंक।",
-  "share-msg": "Donwl Team आज़माएं, कहीं से भी मीडिया डाउनलोड करने के लिए एक शानदार ऐप! https://github.com/coflyn/Donwl Team",
+  "share-msg": "Donwl Team आज़माएं, कहीं से भी मीडिया डाउनलोड करने के लिए एक शानदार ऐप! https://github.com/cahy120Hz/donwl-team",
   "share-panel-sub": "मीडिया कॉन्फ़िगर और डाउनलोड करें",
   "share-panel-title": "Donwl Team त्वरित बचत",
   "sound-chime": "आधुनिक झंकार",

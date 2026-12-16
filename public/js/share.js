@@ -652,12 +652,12 @@ async function triggerDownload(dlItem, title, idx) {
 
 // Same folder rules as the app (ui/nativeDownload.js), so Quick Save files land in the same place
 function getShareFolder(isAudio) {
-  const defaultFolder = isAudio ? "Download/Mori/Music" : "Download/Mori";
+  const defaultFolder = isAudio ? "Download/Donwl-Team/Music" : "Download/Donwl-Team";
   let folder =
     (localStorage.getItem(isAudio ? "mori_music_path" : "mori_download_path") || "").trim() ||
     defaultFolder;
-  if (folder === "Mori") folder = "Download/Mori";
-  else if (folder === "Mori/Music") folder = "Download/Mori/Music";
+  if (folder === "Donwl-Team") folder = "Download/Donwl-Team";
+  else if (folder === "Donwl-Team/Music") folder = "Download/Donwl-Team/Music";
   folder = normalizePathInput(folder) || defaultFolder;
 
   const hasAllFiles = window.MoriShareBridge?.hasAllFilesPermission?.() ?? true;

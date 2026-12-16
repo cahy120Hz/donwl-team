@@ -160,7 +160,7 @@ globalThis.window.__moriDeps = {
 };
 
 // 2. Persistent User Configuration & History
-export const CONFIG_DIR = path.join(os.homedir(), ".mori");
+export const CONFIG_DIR = path.join(os.homedir(), ".donwl-team");
 export const CONFIG_PATH = path.join(CONFIG_DIR, "config.json");
 export const HISTORY_PATH = path.join(CONFIG_DIR, "history.json");
 export const DEFAULT_DOWNLOAD_DIR = path.join(
@@ -412,7 +412,7 @@ export function getStats() {
 }
 
 // 3. OTA Hot-Patching Engine (Donwl Team Core + Scrapr Engine)
-const GITHUB_REPO = "coflyn/Donwl Team";
+const GITHUB_REPO = "cahy120Hz/donwl-team";
 const OTA_DIR = CONFIG_DIR;
 export const OTA_BUNDLE_PATH = path.join(OTA_DIR, "scrapers-bundle.js");
 export const OTA_META_PATH = path.join(OTA_DIR, "scrapers-meta.json");
@@ -555,7 +555,7 @@ export function getActiveScraprVersion() {
 }
 
 /**
- * Downloads and installs Donwl Team Core Engine into ~/.mori/
+ * Downloads and installs Donwl Team Core Engine into ~/.donwl-team/
  */
 export async function downloadDonwlTeamEngine(onProgress) {
   if (onProgress) onProgress("Fetching Donwl Team version metadata...");
@@ -589,7 +589,7 @@ export async function downloadDonwlTeamEngine(onProgress) {
 }
 
 /**
- * Downloads and installs Scrapr Engine into ~/.mori/scrapr/
+ * Downloads and installs Scrapr Engine into ~/.donwl-team/scrapr/
  */
 export async function downloadScraprEngine(onProgress) {
   if (onProgress) onProgress("Fetching Scrapr metadata...");
@@ -958,7 +958,7 @@ export function loadScraperEngine() {
   const localBundlePath = path.join(__dirname, "bundle.js");
   const rootBundlePath = path.join(ROOT_DIR, "public/js/scrapers/bundle.js");
 
-  // Priority 1: ~/.mori/scrapers-bundle.js (only if its signature checks out)
+  // Priority 1: ~/.donwl-team/scrapers-bundle.js (only if its signature checks out)
   const hasCachedBundle = fs.existsSync(OTA_BUNDLE_PATH);
   const cachedBundleSigned = hasCachedBundle && isInstalledBundleSigned();
   if (cachedBundleSigned) {
@@ -1012,7 +1012,7 @@ export function loadScraprEngine() {
   const localBundlePath = path.join(__dirname, "scrapr-bundle.cjs");
   const devScraprPath = path.resolve(__dirname, "../../../scrapr/bundle.cjs");
 
-  // Priority 1: ~/.mori/scrapr/scrapr-bundle.cjs
+  // Priority 1: ~/.donwl-team/scrapr/scrapr-bundle.cjs
   if (fs.existsSync(SCRAPR_BUNDLE_PATH)) {
     try {
       cachedScrapr = require(SCRAPR_BUNDLE_PATH);
@@ -1365,7 +1365,7 @@ export function getPlatformServers(platform, engine = "auto") {
   if (engine === "scrapr") {
     return SCRAPR_PLATFORM_SERVERS[platform] || null;
   }
-  if (engine === "mori") {
+  if (engine === "donwl-team") {
     return MORI_PLATFORM_SERVERS[platform] || null;
   }
   return SCRAPR_PLATFORM_SERVERS[platform] || MORI_PLATFORM_SERVERS[platform] || null;
@@ -1565,7 +1565,7 @@ export async function scrapeWithDonwlTeam(url, platform, serverPreference = "aut
 
   return {
     platform,
-    engine: "mori",
+    engine: "donwl-team",
     server: usedServer,
     ...result,
   };
@@ -1968,7 +1968,7 @@ export async function scrapeUrl(
 
   if (!moriInstalled && !scraprInstalled) {
     throw new Error(
-      "No scraper engine installed. Run 'mori' or use /engine to install.",
+      "No scraper engine installed. Run 'donwl-team' or use /engine to install.",
     );
   }
 
@@ -1991,7 +1991,7 @@ export async function scrapeUrl(
   }
 
   // Engine 1 explicit
-  if (engine === "mori") {
+  if (engine === "donwl-team") {
     if (!moriInstalled) {
       throw new Error("Donwl Team engine is not installed. Install with /engine.");
     }

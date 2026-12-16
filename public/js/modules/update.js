@@ -35,7 +35,7 @@ async function fetchLatestRelease() {
       url: UPDATE_CHECK_URL,
       headers: {
         Accept: "application/vnd.github+json",
-        "User-Agent": "Mori-App",
+        "User-Agent": "Donwl-Team-App",
       },
     });
     data = typeof res.data === "string" ? JSON.parse(res.data) : res.data;
@@ -138,8 +138,8 @@ async function downloadAndInstallApk(apkAsset, latest, btn) {
   }
 
   const lang = translations[currentLang] || {};
-  const apkFileName = apkAsset.name || `Mori-v${latest}.apk`;
-  const targetPath = `Download/Mori/${apkFileName}`;
+  const apkFileName = apkAsset.name || `Donwl-Team-v${latest}.apk`;
+  const targetPath = `Download/Donwl-Team/${apkFileName}`;
   let progressListener = null;
 
   const dlPrefix = (
@@ -376,17 +376,17 @@ shareAppBtn?.addEventListener("click", async () => {
   const lang = translations[currentLang];
   if (window.Capacitor?.isNativePlatform?.() && Share) {
     await Share.share({
-      title: "Mori App",
+      title: "Donwl-Team App",
       text: lang["share-msg"],
-      url: "https://github.com/coflyn/Mori",
-      dialogTitle: "Share Mori",
+      url: "https://github.com/cahy120Hz/donwl-team",
+      dialogTitle: "Share Donwl-Team",
     });
   } else {
     if (navigator.share) {
       navigator.share({
-        title: "Mori App",
+        title: "Donwl-Team App",
         text: lang["share-msg"],
-        url: "https://github.com/coflyn/Mori",
+        url: "https://github.com/cahy120Hz/donwl-team",
       });
     } else {
       showToast(t("toast-share-not-supported"));

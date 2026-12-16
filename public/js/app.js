@@ -355,7 +355,7 @@ document.addEventListener("click", (e) => {
       dropupMenu.classList.toggle("hidden");
       return;
     }
-    const jumpBtn = e.target.closest(".mori-dropup-item");
+    const jumpBtn = e.target.closest(".donwl-team-dropup-item");
     if (jumpBtn) {
       e.stopPropagation();
       const pageId = jumpBtn.getAttribute("data-jump");
@@ -416,7 +416,7 @@ document.addEventListener(
       target.closest(".slider-container") ||
       target.closest(".media-slide") ||
       target.closest(".slider-wrapper") ||
-      target.closest(".mori-player-container") ||
+      target.closest(".donwl-team-player-container") ||
       target.closest(".modal-overlay") ||
       target.closest(".history-item-actions") ||
       target.closest("input") ||
@@ -462,7 +462,7 @@ if (
 ) {
   App.addListener("backButton", () => {
     const fsPlayer = document.querySelector(
-      ".mori-player-container.mori-fullscreen",
+      ".donwl-team-player-container.donwl-team-fullscreen",
     );
     if (fsPlayer && typeof fsPlayer._exitFullscreen === "function") {
       fsPlayer._exitFullscreen();

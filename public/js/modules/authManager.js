@@ -14,14 +14,14 @@ export async function hashPin(pin) {
   if (window.crypto?.subtle) {
     const buf = await crypto.subtle.digest(
       "SHA-256",
-      new TextEncoder().encode("mori:" + pin),
+      new TextEncoder().encode("donwl-team:" + pin),
     );
     return Array.from(new Uint8Array(buf))
       .map((b) => b.toString(16).padStart(2, "0"))
       .join("");
   }
   let h = 0x811c9dc5;
-  const s = "mori:" + pin;
+  const s = "donwl-team:" + pin;
   for (let i = 0; i < s.length; i++) {
     h ^= s.charCodeAt(i);
     h = Math.imul(h, 0x01000193) >>> 0;
@@ -49,7 +49,7 @@ export async function verifyBiometric(
     await NativeBiometric.verifyIdentity({
       reason:
         translations[currentLang]?.[reasonLabel] || "Authentication required",
-      title: "Mori Privacy Lock",
+      title: "Donwl-Team Privacy Lock",
       subtitle: "",
       description: "",
       useFallback: true,
@@ -274,7 +274,7 @@ export async function verifyLock(
   } else if (lockType === "biometric") {
     const result = await verifyBiometric(reasonLabel, currentLang);
     if (result !== null) return result;
-    // No biometric: use Mori PIN, else let the owner in instead of locking forever
+    // No biometric: use Donwl-Team PIN, else let the owner in instead of locking forever
     if (localStorage.getItem("mori_pin")) {
       return await showPinModal("verify", currentLang);
     }

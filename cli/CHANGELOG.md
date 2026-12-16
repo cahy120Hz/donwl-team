@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the Mori CLI (`@coflyn/mori`) will be documented in this file.
+All notable changes to the Donwl-Team CLI (`@cahy120Hz/donwl-team`) will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **File sizes before download**: `--info` and the "Select stream" list show each option's size, for example `720p Video · 2.6 MB`. The CLI asks for the size with one HEAD request per link (5 second timeout, at most 10 links). Links that only report a size once the download starts show none.
-- **Facebook 1080p**: When SnapSave has a 1080p version, it is offered next to 720p. SnapSave joins the separate video and audio on its server first, so this option takes a few seconds longer and the CLI shows the render progress. Needs Mori Core v14 or newer, which `/update` installs.
+- **Facebook 1080p**: When SnapSave has a 1080p version, it is offered next to 720p. SnapSave joins the separate video and audio on its server first, so this option takes a few seconds longer and the CLI shows the render progress. Needs Donwl-Team Core v14 or newer, which `/update` installs.
 
 ### Fixed
 - **Long links pasted on Windows**: The interactive prompt now turns on bracketed paste, so a long pasted link is no longer cut short and rejected as an unsupported platform (#50).
@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - **No more broken files after a failed download**: Downloads are written to a `.part` file and renamed only when complete. A dropped connection, a full disk or Ctrl+C no longer leaves a cut-off file under the final name, and the CLI no longer crashes on a write error.
 - **Carousels with long captions**: Numbered photos (`_1`, `_2`, ...) keep their number after the title is shortened, so they are no longer saved over each other. Parallel downloads never get the same file name.
-- **`/rollback` now sticks**: A rolled-back engine is pinned and the background update check leaves it alone. Run `/update` to return to the latest version. Scrapr rollback no longer installs the latest bundle under an older version label. The Mori Core list only shows signed versions, since unsigned ones are refused anyway.
+- **`/rollback` now sticks**: A rolled-back engine is pinned and the background update check leaves it alone. Run `/update` to return to the latest version. Scrapr rollback no longer installs the latest bundle under an older version label. The Donwl-Team Core list only shows signed versions, since unsigned ones are refused anyway.
 - **PDF albums on Windows and Linux**: Image conversion no longer depends on a Unix shell. Images that cannot be converted are skipped and reported instead of producing a broken PDF.
 - **Exit code**: The CLI now exits with code 1 when a download from the command line fails, so scripts can detect it.
 - A redirect loop from the YouTube converter is capped at 5 hops.
@@ -33,7 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.3.0] - 2026-12-06
 
 ### Security
-- **Signed Mori Core engine updates**: The CLI now checks an Ed25519 signature (`bundle.js.sig`) before it installs, updates, rolls back or loads the Mori Core scraper engine. A bundle with a missing or invalid signature is refused and never run. The public key ships inside this package (`bundle-signing-key.pub.pem`), so a change on GitHub alone cannot alter what the CLI accepts.
+- **Signed Donwl-Team Core engine updates**: The CLI now checks an Ed25519 signature (`bundle.js.sig`) before it installs, updates, rolls back or loads the Donwl-Team Core scraper engine. A bundle with a missing or invalid signature is refused and never run. The public key ships inside this package (`bundle-signing-key.pub.pem`), so a change on GitHub alone cannot alter what the CLI accepts.
 
 ### Changed
 - An engine installed by an older CLI version has no signature. It is reinstalled automatically on the next update check, or manually with `/update` or `/engine`.
@@ -75,21 +75,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Upgraded `/delete` to an interactive multiselect list allowing users to toggle multiple items with `Space` and confirm with `Enter`, with dual deletion modes: delete from disk & history or remove from history only.
 - **Engine Rollback & Version Selector (`/rollback`)**:
   - Rollback or install specific versions of scraper engines if an update introduces upstream breaking changes.
-  - **Mori Core Engine**: Browse and install previous bundles directly via GitHub commit history.
+  - **Donwl-Team Core Engine**: Browse and install previous bundles directly via GitHub commit history.
   - **Scrapr Engine**: Browse and install previous releases directly from the NPM registry.
   - Accessible via `/rollback` or `/engine` management menu.
 
 ### Fixed
-- **Facebook SnapSave Extraction**: Fixed `(0, j.decodeSnapSave) is not a function` error when extracting Facebook media by defining `decodeSnapSave` and `extractFinalUrl` in engine runtime dependencies ([#18](https://github.com/coflyn/Mori/issues/18)).
+- **Facebook SnapSave Extraction**: Fixed `(0, j.decodeSnapSave) is not a function` error when extracting Facebook media by defining `decodeSnapSave` and `extractFinalUrl` in engine runtime dependencies ([#18](https://github.com/cahy120Hz/donwl-team/issues/18)).
 
 ## [1.1.0] - 2026-10-21
 
 ### Added
-- **First-Run Engine Setup Wizard**: Interactive prompt on fresh install (`mori`) to choose scraper engine setup: Both (Mori Core + Scrapr), Scrapr Engine only, or Mori Engine only.
-- **On-Demand Engine Architecture**: Downloads engines directly into `~/.mori/` via OTA hot-patching, keeping the Mori CLI npm package lightweight (~30 KB).
+- **First-Run Engine Setup Wizard**: Interactive prompt on fresh install (`donwl-team`) to choose scraper engine setup: Both (Donwl-Team Core + Scrapr), Scrapr Engine only, or Donwl-Team Engine only.
+- **On-Demand Engine Architecture**: Downloads engines directly into `~/.donwl-team/` via OTA hot-patching, keeping the Donwl-Team CLI npm package lightweight (~30 KB).
 - **Interactive Engine Management (`/engine`)**: Easily install missing engines, re-download bundles, or uninstall engines directly from the CLI.
 - **Enhanced Stream Resolution Labels**: Standardized stream formatting with explicit resolutions (`1080p Video`, `720p Video`, `MP3 Audio`).
-- **Dynamic Startup Banner**: Displays real-time engine installation and version badges (`mori v...`, `scrapr v...`, or `no engine installed`).
+- **Dynamic Startup Banner**: Displays real-time engine installation and version badges (`donwl-team v...`, `scrapr v...`, or `no engine installed`).
 
 ### Changed
 - **Zero-Engine Bundle Package**: Deleted static bundle artifacts (`bundle.js`, `scrapr-bundle.cjs`, `scrapers-version.json`) from the CLI repository, eliminating coupling with external scraper updates.
@@ -106,10 +106,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.0] - 2026-10-16
 
 ### Added
-- **Initial Release** of Mori CLI (`@coflyn/mori`).
+- **Initial Release** of Donwl-Team CLI (`@cahy120Hz/donwl-team`).
 - **16 Supported Platforms**: Universal extraction for TikTok, Instagram, YouTube, Douyin, Pinterest, RedNote (Xiaohongshu), Spotify, Pixiv, Twitter/X, Reddit, Threads, Bilibili, Facebook, Apple Music, Bandcamp, and TeraBox.
 - **Dual Operating Modes**:
-  - Direct execution with command-line arguments: `mori <url> [options]`.
+  - Direct execution with command-line arguments: `donwl-team <url> [options]`.
   - Interactive terminal UI powered by `@clack/prompts` with dynamic spinners.
 - **21 Built-in Slash Commands**: Complete control with `/help`, `/update`, `/batch`, `/config`, `/logs`, `/benchmark`, `/inspect`, `/history`, `/platforms`, `/about`, and short aliases.
 - **Concurrent Album Downloader**: Parallel worker pool (5 concurrent downloads) for photo slide albums with single-row in-place progress tracking.

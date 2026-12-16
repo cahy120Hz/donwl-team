@@ -133,7 +133,7 @@ html body.glass-liquid
 }
 
 html body.glass-liquid
-  :is(.custom-select, .dropdown-menu, .mori-input-with-icon, .menu-icon, .tool-card-icon, .action-btn, .btn, .path-display-pill, input[type="text"], textarea) {
+  :is(.custom-select, .dropdown-menu, .donwl-team-input-with-icon, .menu-icon, .tool-card-icon, .action-btn, .btn, .path-display-pill, input[type="text"], textarea) {
   border-radius: var(--liquid-control) !important;
 }
 
@@ -148,14 +148,14 @@ html body.glass-liquid
     .tool-chip,
     .sniffer-filter-chip,
     .back-btn-settings,
-    .mori-fab-tonal,
+    .donwl-team-fab-tonal,
     #downloadBtn
   ) {
   border-radius: var(--liquid-pill) !important;
 }
 
 html body.glass-liquid
-  :is(.menu-icon, .tool-card-icon, .custom-select, .mori-input-with-icon, .tool-input-wrapper input, .guide-icon, .guide-channel-item) {
+  :is(.menu-icon, .tool-card-icon, .custom-select, .donwl-team-input-with-icon, .tool-input-wrapper input, .guide-icon, .guide-channel-item) {
   background: rgba(var(--primary-rgb), 0.06) !important;
   border-color: transparent !important;
 }
@@ -179,13 +179,13 @@ html body.glass-liquid #inputWrapper:focus-within {
   box-shadow: var(--liquid-rim), 0 0 0 2px var(--primary) !important;
 }
 
-html body.glass-liquid .mori-input-label {
+html body.glass-liquid .donwl-team-input-label {
   background: transparent;
   top: -18px;
 }
 
 /* Floating controls: the lens bends what is behind their edge (--lens is set by liquid.js) */
-html body.glass-liquid :is(.mori-dropup-menu, .mori-fab-tonal, .download-bubble-btn, .custom-toast),
+html body.glass-liquid :is(.donwl-team-dropup-menu, .donwl-team-fab-tonal, .download-bubble-btn, .custom-toast),
 html body.glass-liquid .bottom-nav::before {
   background: var(--liquid-float) !important;
   backdrop-filter: var(--lens,) var(--liquid-blur) !important;
@@ -194,15 +194,15 @@ html body.glass-liquid .bottom-nav::before {
   box-shadow: var(--liquid-rim) !important;
 }
 
-html body.glass-liquid :is(.mori-dropup-item:not(.active), .mori-fab-tonal) {
+html body.glass-liquid :is(.donwl-team-dropup-item:not(.active), .donwl-team-fab-tonal) {
   color: var(--text-main);
 }
 
-html body.glass-liquid .mori-dropup-menu {
+html body.glass-liquid .donwl-team-dropup-menu {
   border-radius: min(var(--liquid-pill), 26px);
 }
 
-html body.glass-liquid .mori-dropup-item {
+html body.glass-liquid .donwl-team-dropup-item {
   border-radius: min(var(--liquid-pill), 22px);
 }
 

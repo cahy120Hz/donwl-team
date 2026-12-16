@@ -163,7 +163,7 @@ assert.equal(sanitizeTitle("emoji 😀 test", "MP4"), "emoji test");
 
 // Parallel downloads with the same name must each get their own file (regression: all got "_1")
 {
-  const disk = new Set(["Mori/TikTok/Mori_Media.mp4"]);
+  const disk = new Set(["Donwl-Team/TikTok/Mori_Media.mp4"]);
   const Filesystem = {
     stat: ({ path }) =>
       new Promise((res, rej) =>
@@ -172,14 +172,14 @@ assert.equal(sanitizeTitle("emoji 😀 test", "MP4"), "emoji test");
   };
   const runs = await Promise.all(
     Array.from({ length: 5 }, () =>
-      resolveUniqueFileName("Mori/TikTok", "Mori_Media.mp4", "mp4", ["EXTERNAL_STORAGE", "DOCUMENTS"], Filesystem, null),
+      resolveUniqueFileName("Donwl-Team/TikTok", "Mori_Media.mp4", "mp4", ["EXTERNAL_STORAGE", "DOCUMENTS"], Filesystem, null),
     ),
   );
   const names = runs.map((r) => r.fileName);
   assert.equal(new Set(names).size, 5, `duplicate names: ${names.join(", ")}`);
   assert.ok(!names.includes("Mori_Media.mp4"));
   runs.forEach((r) => releaseFileName(r.reservedKey));
-  const again = await resolveUniqueFileName("Mori/TikTok", "Mori_Media.mp4", "mp4", ["EXTERNAL_STORAGE"], Filesystem, null);
+  const again = await resolveUniqueFileName("Donwl-Team/TikTok", "Mori_Media.mp4", "mp4", ["EXTERNAL_STORAGE"], Filesystem, null);
   assert.equal(again.fileName, "Mori_Media_1.mp4");
   releaseFileName(again.reservedKey);
 }

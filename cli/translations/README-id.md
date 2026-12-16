@@ -8,17 +8,17 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/@cahydeveloper/donwl-team"><img src="https://img.shields.io/npm/v/@cahydeveloper/donwl-team?style=flat-square&color=blue" alt="Versi NPM"></a>
   <a href="https://www.npmjs.com/package/@cahydeveloper/donwl-team"><img src="https://img.shields.io/npm/dm/@cahydeveloper/donwl-team?style=flat-square&color=green" alt="Total Download NPM"></a>
-  <a href="https://github.com/coflyn/Donwl Team"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="Lisensi"></a>
-  <a href="https://github.com/coflyn/Donwl Team"><img src="https://img.shields.io/badge/GitHub-coflyn%2FDonwl Team-black?style=flat-square&logo=github" alt="GitHub"></a>
+  <a href="https://github.com/cahy120Hz/donwl-team"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="Lisensi"></a>
+  <a href="https://github.com/cahy120Hz/donwl-team"><img src="https://img.shields.io/badge/GitHub-cahy144hz%2FDonwl Team-black?style=flat-square&logo=github" alt="GitHub"></a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/coflyn/Donwl Team/main/assets/cli.webp" width="90%" alt="Pratinjau Donwl Team CLI">
+  <img src="https://raw.githubusercontent.com/cahy120Hz/donwl-team/main/assets/cli.webp" width="90%" alt="Pratinjau Donwl Team CLI">
 </p>
 
 ---
 
-Antarmuka baris perintah (CLI) untuk **[Donwl Team](https://github.com/coflyn/Donwl Team)**. Download video tanpa watermark, foto beresolusi penuh, audio, seluruh isi playlist, serta satukan galeri foto menjadi file PDF dari 27 platform langsung lewat terminal.
+Antarmuka baris perintah (CLI) untuk **[Donwl Team](https://github.com/cahy120Hz/donwl-team)**. Download video tanpa watermark, foto beresolusi penuh, audio, seluruh isi playlist, serta satukan galeri foto menjadi file PDF dari 27 platform langsung lewat terminal.
 
 ## Cara Pakai Cepat
 
@@ -45,7 +45,7 @@ Atau pasang secara global di perangkat:
 
 ```bash
 npm install -g @cahydeveloper/donwl-team
-mori
+donwl-team
 ```
 
 ---
@@ -67,12 +67,12 @@ mori
 
 ```text
 PENGGUNAAN:
-  mori [URL] [OPSI]
+  donwl-team [URL] [OPSI]
   npx @cahydeveloper/donwl-team [URL] [OPSI]
 
 OPSI:
   -o, --output <folder>           Tentukan folder download (default: ~/Downloads/Donwl Team)
-  -e, --engine <auto|mori|scrapr> Pilih engine scraper (default: auto)
+  -e, --engine <auto|donwl-team|scrapr> Pilih engine scraper (default: auto)
   -s, --server <1|2>              Pilih mirror server (TikTok, IG, YouTube, X, Spotify)
   -a, --audio                     Ambil stream audio saja (MP3/M4A)
   -p, --pdf                       Kompilasi postingan multi-foto jadi 1 file PDF
@@ -123,11 +123,11 @@ Menjalankan `donwl-team` tanpa argumen akan membuka antarmuka terminal interakti
 - **Arsitektur Dual-Engine**: Donwl Team memakai modul scraper internal dan otomatis beralih ke engine Scrapr jika struktur halaman platform target berubah.
 - **Pembaruan OTA (Over-The-Air)**: Logika scraper bisa diperbarui lewat commit GitHub tanpa harus menunggu rilis paket baru di npm. Gunakan `/update` atau `/rollback` untuk mengatur versi.
 - **Antrean Playlist & Album**: Menempelkan playlist YouTube, album Spotify, atau daftar lagu Apple Music akan memunculkan nomor serta judul lagu asli. Kamu bisa memilih download semua secara berurutan atau hanya lagu tertentu.
-- **Penyimpanan Lokal**: Seluruh konfigurasi dan riwayat download tersimpan di perangkat kamu (`~/.mori`). Tidak ada telemetri maupun analitik.
+- **Penyimpanan Lokal**: Seluruh konfigurasi dan riwayat download tersimpan di perangkat kamu (`~/.donwl-team`). Tidak ada telemetri maupun analitik.
 
 ---
 
 ## Lisensi
 
-Didistribusikan di bawah [Lisensi GNU General Public License v3.0](https://github.com/coflyn/Donwl Team/blob/main/LICENSE).  
-Bagian dari proyek **[Donwl Team](https://github.com/coflyn/Donwl Team)**.
+Didistribusikan di bawah [Lisensi GNU General Public License v3.0](https://github.com/cahy120Hz/donwl-team/blob/main/LICENSE).  
+Bagian dari proyek **[Donwl Team](https://github.com/cahy120Hz/donwl-team)**.

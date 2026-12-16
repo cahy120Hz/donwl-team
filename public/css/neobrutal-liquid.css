@@ -113,7 +113,7 @@ html, body {
 
 /* Interactive Buttons, Chips & Pills */
 :is(
-  .mori-icon-btn,
+  .donwl-team-icon-btn,
   .chip,
   .gallery-chip,
   .gallery-rescan,
@@ -133,7 +133,7 @@ html, body {
 }
 
 :is(
-  .mori-icon-btn,
+  .donwl-team-icon-btn,
   .chip,
   .gallery-chip,
   .tool-card,
@@ -161,7 +161,7 @@ html, body {
 }
 
 /* Bold Brand Header Typography */
-.mori-header h1,
+.donwl-team-header h1,
 .brand-title,
 h1, h2 {
   font-family: "Plus Jakarta Sans", "Inter", sans-serif;
@@ -169,7 +169,7 @@ h1, h2 {
   letter-spacing: -0.03em;
 }
 
-.mori-header {
+.donwl-team-header {
   border-bottom: 2.5px solid var(--nb-border);
   background: var(--nb-glass-bg-strong);
   backdrop-filter: var(--nb-blur);

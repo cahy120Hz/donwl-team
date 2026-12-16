@@ -16,7 +16,7 @@ import { translations } from "../i18n/index.js";
 
 export function createVideoPlayer(dl, index, resultThumbnail) {
   const playerContainer = document.createElement("div");
-  playerContainer.className = "mori-player-container";
+  playerContainer.className = "donwl-team-player-container";
   playerContainer.style.backgroundColor = "black";
   playerContainer.style.display = "flex";
   playerContainer.style.alignItems = "center";
@@ -62,9 +62,9 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
     playerContainer.classList.add("is-audio");
     playerContainer.style.backgroundColor = "var(--surface)";
     const audioPlaceholder = document.createElement("div");
-    audioPlaceholder.className = "mori-player-audio-placeholder";
+    audioPlaceholder.className = "donwl-team-player-audio-placeholder";
     audioPlaceholder.innerHTML = `
-      <div class="mori-player-audio-icon">
+      <div class="donwl-team-player-audio-icon">
         <svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor">
           <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
         </svg>
@@ -106,7 +106,7 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
     if (fallbackImg) fallbackImg.remove();
   };
   const removeLoading = () => {
-    playerContainer.classList.remove("mori-loading");
+    playerContainer.classList.remove("donwl-team-loading");
     removeFallbackImg();
   };
   let userPaused = false;
@@ -171,7 +171,7 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
   };
 
   if (isLocal && isNative) {
-    playerContainer.classList.add("mori-loading");
+    playerContainer.classList.add("donwl-team-loading");
     let cleanPath = dl.rawUri || videoUrl || dl.rawPath || "";
 
     if (cleanPath.startsWith("content://")) {
@@ -216,7 +216,7 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
   }
 
   if (needsBypass) {
-    playerContainer.classList.add("mori-loading");
+    playerContainer.classList.add("donwl-team-loading");
 
     let referer = "https://www.google.com/";
     let ua =
@@ -319,11 +319,11 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
     video.poster = posterThumb;
   }
 
-  playerContainer.classList.add("mori-loading");
+  playerContainer.classList.add("donwl-team-loading");
 
   video.onwaiting = () => {
     if (isTransitioningFs || isDragging) return;
-    playerContainer.classList.add("mori-loading");
+    playerContainer.classList.add("donwl-team-loading");
   };
   video.onseeked = removeLoading;
   video.onplaying = removeLoading;
@@ -456,7 +456,7 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
 
     removeLoading();
     if (bigPlay && bigPlay.parentNode) bigPlay.remove();
-    const ctrlEl = playerContainer.querySelector(".mori-player-controls");
+    const ctrlEl = playerContainer.querySelector(".donwl-team-player-controls");
     if (ctrlEl) ctrlEl.remove();
 
     playerContainer.dispatchEvent(
@@ -464,7 +464,7 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
     );
 
     if (
-      !playerContainer.querySelector(".mori-player-error") &&
+      !playerContainer.querySelector(".donwl-team-player-error") &&
       !playerContainer.querySelector(".fallback-img")
     ) {
       const fallbackSrc = posterThumb || dl.thumbnail || resultThumbnail || "";
@@ -489,7 +489,7 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
           fbImg.onclick = openTarget;
 
           const playBadge = document.createElement("div");
-          playBadge.className = "mori-player-external-play";
+          playBadge.className = "donwl-team-player-external-play";
           playBadge.innerHTML = `
             <svg viewBox="0 0 24 24" width="48" height="48" fill="white" style="filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6));">
               <path d="M8 5v14l11-7z"/>
@@ -512,7 +512,7 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
         playerContainer.appendChild(fbImg);
       } else {
         const errOverlay = document.createElement("div");
-        errOverlay.className = "mori-player-error";
+        errOverlay.className = "donwl-team-player-error";
         errOverlay.style.position = "absolute";
         errOverlay.style.top = "0";
         errOverlay.style.left = "0";
@@ -543,13 +543,13 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
   playerContainer.appendChild(video);
 
   const bigPlay = document.createElement("div");
-  bigPlay.className = "mori-player-big-play visible";
+  bigPlay.className = "donwl-team-player-big-play visible";
   bigPlay.style.cursor = "pointer";
   bigPlay.innerHTML = `<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`;
   playerContainer.appendChild(bigPlay);
 
   const unmuteBadge = document.createElement("button");
-  unmuteBadge.className = "mori-player-unmute-badge hidden";
+  unmuteBadge.className = "donwl-team-player-unmute-badge hidden";
   unmuteBadge.setAttribute("type", "button");
   unmuteBadge.setAttribute("aria-label", "Unmute");
   unmuteBadge.innerHTML = `
@@ -561,23 +561,23 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
   playerContainer.appendChild(unmuteBadge);
 
   const controls = document.createElement("div");
-  controls.className = "mori-player-controls";
+  controls.className = "donwl-team-player-controls";
   controls.innerHTML = `
-    <div class="mori-player-bar">
-      <button class="mori-player-btn play-toggle" title="Play/Pause">
+    <div class="donwl-team-player-bar">
+      <button class="donwl-team-player-btn play-toggle" title="Play/Pause">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" class="play-icon"><path d="M8 5v14l11-7z"/></svg>
         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" class="pause-icon hidden"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
       </button>
-      <span class="mori-player-cur">0:00</span>
-      <div class="mori-player-progress">
-        <div class="mori-player-progress-inner"></div>
+      <span class="donwl-team-player-cur">0:00</span>
+      <div class="donwl-team-player-progress">
+        <div class="donwl-team-player-progress-inner"></div>
       </div>
-      <span class="mori-player-dur">0:00</span>
-      <button class="mori-player-btn volume-toggle" title="Mute/Unmute">
+      <span class="donwl-team-player-dur">0:00</span>
+      <button class="donwl-team-player-btn volume-toggle" title="Mute/Unmute">
         <svg class="unmute-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
         <svg class="mute-icon hidden" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.58.45-1.24.8-1.95.99v2.06c1.26-.26 2.4-.83 3.37-1.62l3.06 3.06L21 21.73l-16.73-16.73zM12 4L9.91 6.09 12 8.18V4z"/></svg>
       </button>
-      <button class="mori-player-btn fs-toggle" title="Fullscreen">
+      <button class="donwl-team-player-btn fs-toggle" title="Fullscreen">
         <svg class="fs-enter-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
         <svg class="fs-exit-icon hidden" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/></svg>
       </button>
@@ -587,14 +587,14 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
 
   // Fullscreen top header: Title on the left, Close button on the right
   const fsTop = document.createElement("div");
-  fsTop.className = "mori-player-fs-top";
+  fsTop.className = "donwl-team-player-fs-top";
 
   const fsTitle = document.createElement("div");
-  fsTitle.className = "mori-player-fs-title";
+  fsTitle.className = "donwl-team-player-fs-title";
   fsTitle.textContent = dl.title || dl.filename || "";
 
   const fsCloseBtn = document.createElement("button");
-  fsCloseBtn.className = "mori-player-fs-close";
+  fsCloseBtn.className = "donwl-team-player-fs-close";
   fsCloseBtn.title = "Close";
   fsCloseBtn.setAttribute("aria-label", "Close fullscreen");
   fsCloseBtn.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>`;
@@ -607,10 +607,10 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
   const playBtn = controls.querySelector(".play-toggle");
   const playIcon = playBtn.querySelector(".play-icon");
   const pauseIcon = playBtn.querySelector(".pause-icon");
-  const curDisplay = controls.querySelector(".mori-player-cur");
-  const durDisplay = controls.querySelector(".mori-player-dur");
-  const prog = controls.querySelector(".mori-player-progress");
-  const progInner = controls.querySelector(".mori-player-progress-inner");
+  const curDisplay = controls.querySelector(".donwl-team-player-cur");
+  const durDisplay = controls.querySelector(".donwl-team-player-dur");
+  const prog = controls.querySelector(".donwl-team-player-progress");
+  const progInner = controls.querySelector(".donwl-team-player-progress-inner");
 
   const volumeBtn = controls.querySelector(".volume-toggle");
   unmuteIcon = volumeBtn?.querySelector(".unmute-icon");
@@ -640,7 +640,7 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
   };
 
   const updateFsIcons = () => {
-    if (playerContainer.classList.contains("mori-fullscreen")) {
+    if (playerContainer.classList.contains("donwl-team-fullscreen")) {
       fsEnterIcon?.classList.add("hidden");
       fsExitIcon?.classList.remove("hidden");
       if (fsBtn) fsBtn.title = "Exit Fullscreen";
@@ -670,7 +670,7 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
   };
 
   const handleKeydown = (e) => {
-    if (!playerContainer.classList.contains("mori-fullscreen")) return;
+    if (!playerContainer.classList.contains("donwl-team-fullscreen")) return;
     if (e.key === "Escape") {
       exitCustomFullscreen();
     }
@@ -679,7 +679,7 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
 
   fsBtn.onclick = (e) => {
     e.stopPropagation();
-    if (playerContainer.classList.contains("mori-fullscreen")) {
+    if (playerContainer.classList.contains("donwl-team-fullscreen")) {
       exitCustomFullscreen();
     } else {
       enterCustomFullscreen();
@@ -690,7 +690,7 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
   let fsPlaceholder = null;
 
   const enterCustomFullscreen = () => {
-    if (playerContainer.classList.contains("mori-fullscreen")) return;
+    if (playerContainer.classList.contains("donwl-team-fullscreen")) return;
 
     isTransitioningFs = true;
     setTimeout(() => {
@@ -698,7 +698,7 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
     }, 400);
 
     fsPlaceholder = document.createElement("div");
-    fsPlaceholder.className = "mori-player-fs-placeholder";
+    fsPlaceholder.className = "donwl-team-player-fs-placeholder";
     fsPlaceholder.style.display = "none";
     if (playerContainer.parentNode) {
       playerContainer.parentNode.insertBefore(fsPlaceholder, playerContainer);
@@ -708,10 +708,10 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
     const curTime = video.currentTime;
 
     document.body.appendChild(playerContainer);
-    playerContainer.classList.add("mori-fullscreen");
+    playerContainer.classList.add("donwl-team-fullscreen");
     updateFsIcons();
     syncVolumeUI();
-    document.body.classList.add("mori-has-fullscreen");
+    document.body.classList.add("donwl-team-has-fullscreen");
 
     StatusBar?.hide?.().catch?.(() => {});
 
@@ -733,17 +733,17 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
   };
 
   const exitCustomFullscreen = () => {
-    if (!playerContainer.classList.contains("mori-fullscreen")) return;
+    if (!playerContainer.classList.contains("donwl-team-fullscreen")) return;
 
     isTransitioningFs = true;
     setTimeout(() => {
       isTransitioningFs = false;
     }, 400);
 
-    playerContainer.classList.remove("mori-fullscreen");
+    playerContainer.classList.remove("donwl-team-fullscreen");
     updateFsIcons();
     syncVolumeUI();
-    document.body.classList.remove("mori-has-fullscreen");
+    document.body.classList.remove("donwl-team-has-fullscreen");
 
     StatusBar?.show?.().catch?.(() => {});
 
@@ -987,7 +987,7 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
 
   // Return cleanup function to remove window listeners when player is destroyed
   playerContainer._cleanup = () => {
-    if (playerContainer.classList.contains("mori-fullscreen")) {
+    if (playerContainer.classList.contains("donwl-team-fullscreen")) {
       exitCustomFullscreen();
     }
     window.removeEventListener("keydown", handleKeydown);

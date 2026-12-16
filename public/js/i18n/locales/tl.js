@@ -1,5 +1,5 @@
 export default {
-  "about-text": "Ang Donwl Team ay isang mabilis na local media downloader para sa 18+ na platform (TikTok, Instagram, YouTube, SoundCloud, Weibo, atbp.) na may offline History, Gallery, at Tools. Gawa ni coflyn.<br><br>Paalala: Ang mahahabang video (30+ minuto gaya ng YouTube o Bilibili) ay maaaring napakabagal o mabigo dahil sa limitasyon ng memory at request.",
+  "about-text": "Ang Donwl Team ay isang mabilis na local media downloader para sa 18+ na platform (TikTok, Instagram, YouTube, SoundCloud, Weibo, atbp.) na may offline History, Gallery, at Tools. Gawa ni cahy144hz.<br><br>Paalala: Ang mahahabang video (30+ minuto gaya ng YouTube o Bilibili) ay maaaring napakabagal o mabigo dahil sa limitasyon ng memory at request.",
   "anim-fast": "Mabilis",
   "anim-normal": "Normal",
   "anim-off": "Naka-off",
@@ -412,7 +412,7 @@ export default {
   "share-err-failed": "Nabigong i-parse ang link.",
   "share-err-no-links": "Walang nahanap na download link.",
   "share-err-unsupported": "Hindi suportadong link ng platform.",
-  "share-msg": "Subukan ang Donwl Team, isang kahanga-hangang app para mag-download ng media mula sa kahit saan! https://github.com/coflyn/Donwl Team",
+  "share-msg": "Subukan ang Donwl Team, isang kahanga-hangang app para mag-download ng media mula sa kahit saan! https://github.com/cahy120Hz/donwl-team",
   "share-panel-sub": "I-configure at i-download ang media",
   "share-panel-title": "Donwl Team Mabilisang Pag-save",
   "sound-chime": "Modernong Chime",

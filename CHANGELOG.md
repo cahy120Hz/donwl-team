@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to **Mori** will be documented in this file.
+All notable changes to **Donwl-Team** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Redesigned Home**: left-aligned header with quick Settings (top left) and History (top right) buttons, a loading spinner next to the Mori title, an outlined "Media link" input, and a bottom-left menu with a dropup for Gallery, Tools, and the Downloads bubble (red dot while downloads are active).
+- **Redesigned Home**: left-aligned header with quick Settings (top left) and History (top right) buttons, a loading spinner next to the Donwl-Team title, an outlined "Media link" input, and a bottom-left menu with a dropup for Gallery, Tools, and the Downloads bubble (red dot while downloads are active).
 - **Split Paste / Analyze FAB**: a single 52px Paste button when the input is empty; once a link is entered, Paste shrinks to a 40px compact button above the Analyze button.
 - **Rename Title**: pencil button next to Copy Caption turns the title into an inline input (Enter/blur or ✓ to save, Esc to cancel). The new title is used for filenames (single, Download All, PDF), copy caption, and History, with a confirmation toast (#36).
 - **SoundCloud & Weibo Support** (18 platforms total):
@@ -24,7 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Unread History Dot**: red dot on the History icon when a new download is saved, cleared when History is opened.
 - **Lock Scope** for Privacy Lock: lock Gallery & History, Gallery only, or History only.
 - **Download Settings**: Clean Filename, Skip Duplicate URL, and Download Notifications toggles, plus Concurrent Downloads 10 and 20 at once.
-- **Android Download Notification**: progress bar, size and speed info, silent updates, tap to open Mori, and a Cancel action that also clears the bubble and progress UI.
+- **Android Download Notification**: progress bar, size and speed info, silent updates, tap to open Donwl-Team, and a Cancel action that also clears the bubble and progress UI.
 - **Request Feature** link in About & Help; Report a Bug and Request Feature can be sent through GitHub Issues or WhatsApp.
 - Buy Me a Coffee link in About & Help and `.github/FUNDING.yml` (Buy Me a Coffee & SociaBuzz).
 
@@ -36,7 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Analyze skeleton now matches the real result card.
 - User Guide, Choose Server, confirm dialogs, Batch modal, History buttons, Gallery toolbar, Download Bubble, update popup, and `share.html` restyled with the Home design tokens.
 - Sentence case across the UI: removed 47 `text-transform` rules and converted ALL-CAPS strings in 5 locales.
-- User Guide, How to Use, and About Mori updated for the new Home layout in all 11 languages, with a warning about long (30+ minute) videos.
+- User Guide, How to Use, and About Donwl-Team updated for the new Home layout in all 11 languages, with a warning about long (30+ minute) videos.
 - Instagram: Server 1 tries direct embed extraction before falling back, `k_exp` token expiry is validated, more URL variants are detected (`instagr.am`, `ddinstagram.com`), and the SaveVid/SnapSave label is renamed to FastDL.
 - Bandcamp extracts `data-tralbum` directly from `*.bandcamp.com` before falling back to bandcampdownloader.app.
 - Scrollbars are hidden globally while scrolling still works.
@@ -100,7 +100,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed iOS automatic page zoom when tapping input or paste bar (#31).
 - Fixed Bilibili stream download failures and 403 access denied responses (#31).
 - Fixed History and Gallery memory usage and UI freezing with disk-cached thumbnails and paginated rendering.
-- Fixed playlist downloads and dynamic package version resolution in Mori CLI (`v1.2.2`).
+- Fixed playlist downloads and dynamic package version resolution in Donwl-Team CLI (`v1.2.2`).
 
 ---
 
@@ -174,11 +174,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed & Removed
 
-- **Desktop Tauri GUI Retirement & Mori CLI Consolidation**:
-  - Retired standalone desktop GUI builds (`.dmg`, `.exe`, `.msi`) previously built with Tauri in favor of the universal standalone **Mori CLI** (`@coflyn/mori` / `npx @coflyn/mori`).
+- **Desktop Tauri GUI Retirement & Donwl-Team CLI Consolidation**:
+  - Retired standalone desktop GUI builds (`.dmg`, `.exe`, `.msi`) previously built with Tauri in favor of the universal standalone **Donwl-Team CLI** (`@cahy120Hz/donwl-team` / `npx @cahy120Hz/donwl-team`).
   - Removed `src-tauri/` desktop Rust engine, `@tauri-apps/cli` dependencies, and desktop CI build workflows.
   - Cleaned up obsolete Tauri runtime invocations (`tauriInvoke`, `tauriConvertFileSrc`, `tauri_http_request`) across web, player, and gallery modules.
-  - Replaced legacy desktop download cards on the landing page with the official Mori CLI runner.
+  - Replaced legacy desktop download cards on the landing page with the official Donwl-Team CLI runner.
 
 ---
 
@@ -210,14 +210,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Enabled R8 full minification and resource shrinking in Android `build.gradle` with tuned ProGuard rules for a leaner APK footprint.
   - Configured Tauri release profile in `Cargo.toml` (`opt-level = "z"`, LTO, symbol stripping, `codegen-units = 1`) to reduce desktop binary sizes and optimize runtime performance.
 - **Asset Updates**:
-  - Converted all screenshot previews to high-resolution WebP and added Mori CLI mockup to documentation.
+  - Converted all screenshot previews to high-resolution WebP and added Donwl-Team CLI mockup to documentation.
 
 ## [4.5.0] - 2026-10-15
 
 ### Added
 
 - **Local Media Gallery Module (`gallery.js`)**:
-  - Scans downloaded media across Mori directories (`Download/Mori`, `Music/Mori`, `Pictures/Mori`, `Documents/Mori`).
+  - Scans downloaded media across Donwl-Team directories (`Download/Donwl-Team`, `Music/Donwl-Team`, `Pictures/Donwl-Team`, `Documents/Donwl-Team`).
   - Categorizes media into Video (MP4, MKV, MOV, WebM), Audio (MP3, M4A, AAC, Opus, FLAC, WAV), Image (JPG, PNG, WebP, GIF), and PDF documents with filter chips and real-time item counts.
   - Sorting engine supporting Newest, Oldest, Name A-Z, Largest, and Smallest with persistent preference storage (`mori_gallery_sort`).
   - Dedicated Gallery tab on bottom navigation bar with responsive grid layout and custom glassmorphic sort dropdown.
@@ -241,7 +241,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Native file deletion on Android (`MediaScannerConnection` index purge), Desktop Tauri (`tauri_delete_file`), and Capacitor `Filesystem` fallback.
 - **Player Unmute & Dedicated Volume Control**:
   - Added dedicated volume/mute toggle (`.volume-toggle`) in player control bar, accessible in both preview and fullscreen modes.
-  - Added floating frosted-glass "Tap to unmute" badge (`.mori-player-unmute-badge`) that appears when browser/WebKit autoplay policies restrict unmuted playback.
+  - Added floating frosted-glass "Tap to unmute" badge (`.donwl-team-player-unmute-badge`) that appears when browser/WebKit autoplay policies restrict unmuted playback.
   - Decoupled fullscreen button (`.fs-toggle`) into an independent toggle with enter/exit icons and Escape/back key handling.
 - **Desktop Tauri Backend Commands**:
   - Implemented `tauri_list_dir` in `src-tauri/src/lib.rs` for recursive directory scanning with file metadata (`name`, `path`, `size`, `modified`).
@@ -250,7 +250,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Reduced cold start and app resume paste delay to 300ms for instant clipboard link detection.
   - Added native `paste` event listener on URL input: pasting via keyboard (Ctrl+V / Cmd+V) or mobile context menu immediately triggers analysis when auto-analyze is enabled.
 - **Privacy & Security Integration**:
-  - Integrated Gallery page with Mori Privacy Lock system, requiring PIN or biometric authentication if enabled.
+  - Integrated Gallery page with Donwl-Team Privacy Lock system, requiring PIN or biometric authentication if enabled.
   - Auto-locks gallery on app pause/minimize via session state tracking.
 
 ### Changed
@@ -295,7 +295,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **History Card Thumbnails**: Fixed broken thumbnail icons on History cards for downloaded multi-photo sets via Capacitor URI mapping.
 - **Offline History Playback**: Enforced strictly offline media playback, suppressing remote network fallback and remote poster requests when viewing downloaded items.
 - **False Missing File Status**: Guarded `showMissingStatus()` in result modals to prevent false missing warnings on un-downloaded items.
-- **Nested Directory Prefix**: Resolved duplicate directory prefixes (`Download/Download/Mori` -> `Download/Mori`) in PDF export and temp file cleanup.
+- **Nested Directory Prefix**: Resolved duplicate directory prefixes (`Download/Download/Donwl-Team` -> `Download/Donwl-Team`) in PDF export and temp file cleanup.
 
 ---
 
@@ -467,7 +467,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Desktop Support (macOS & Windows)**: Powered by Tauri with native Rust binary helpers (`tauri_fetch_bytes`, `tauri_save_bytes_file`).
 - **External URL Handling**: Native browser opener (`tauri_open_url`) for documentation, bug reports, and GitHub repository links in default browsers.
 - **Smart Update Checker**: Semver version comparison (`isNewerVersion`) preventing redundant update prompts when app is up-to-date.
-- **Desktop PDF Gallery Export**: Direct export of scraped photo sets into `~/Downloads/Mori`.
+- **Desktop PDF Gallery Export**: Direct export of scraped photo sets into `~/Downloads/Donwl-Team`.
 - **Standardized Filename Templates**: Streamlined filename options ("Title Only" set as default).
 
 ### Fixed
@@ -699,7 +699,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fixed redundant toast notifications on Android 13+.
 - Filtered external logos and site assets from Instagram thumbnail previews.
-- Unified all export paths into `Download/Mori`.
+- Unified all export paths into `Download/Donwl-Team`.
 
 ---
 
@@ -757,6 +757,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-Developed with ❤️ by coflyn.  
-GitHub: https://github.com/coflyn  
+Developed with ❤️ by cahy144hz.  
+GitHub: https://github.com/cahy144hz  
 Instagram: @\_coflyn

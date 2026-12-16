@@ -254,12 +254,12 @@ function renderBanner() {
 function printBanner(coreVer, scraprVer) {
   console.log("\n" + renderBanner() + "\n");
   const engines = [];
-  if (coreVer) engines.push(`mori v${coreVer}`);
+  if (coreVer) engines.push(`donwl-team v${coreVer}`);
   if (scraprVer) engines.push(`scrapr v${scraprVer}`);
   const engineStr =
     engines.length > 0 ? engines.join(" • ") : "no engine installed";
   const brand =
-    pc.bold(pc.inverse(" MORI ")) +
+    pc.bold(pc.inverse(" DONWL-TEAM ")) +
     " " +
     pc.bold(`v${APP_VERSION}`) +
     " " +
@@ -299,7 +299,7 @@ async function ensureEnginesInstalled() {
         hint: "Stand-alone engine with file host resolvers (MediaFire, Sfile, GDrive, etc.)",
       },
       {
-        value: "mori",
+        value: "donwl-team",
         label: "Donwl Team Engine only (~80 KB)",
         hint: "Ultra lightweight core scrapers (TikTok, IG, YouTube, Spotify, X, etc.)",
       },
@@ -317,7 +317,7 @@ async function ensureEnginesInstalled() {
     return false;
   }
 
-  if (choice === "both" || choice === "mori") {
+  if (choice === "both" || choice === "donwl-team") {
     const s = p.spinner();
     s.start(pc.dim("Installing Donwl Team Core Engine (~80 KB)..."));
     try {
@@ -353,15 +353,15 @@ function printHelp() {
   console.log(`
 ${renderBanner()}
 
-${pc.bold(pc.inverse(" MORI CLI "))} ${pc.bold(`v${APP_VERSION}`)}
+${pc.bold(pc.inverse(" DONWL-TEAM CLI "))} ${pc.bold(`v${APP_VERSION}`)}
 
 ${pc.bold("USAGE:")}
-  ${pc.white("mori")} ${pc.dim("[URL]")} ${pc.dim("[OPTIONS]")}
+  ${pc.white("donwl-team")} ${pc.dim("[URL]")} ${pc.dim("[OPTIONS]")}
   ${pc.white("npx @cahydeveloper/donwl-team")} ${pc.dim("[URL]")} ${pc.dim("[OPTIONS]")}
 
 ${pc.bold("OPTIONS:")}
   ${pc.white("-o, --output <dir>")}             Destination folder (default: ${pc.dim("~/Downloads/Donwl Team")})
-  ${pc.white("-e, --engine <auto|mori|scrapr>")}  Scraper engine choice (default: ${pc.dim("auto")})
+  ${pc.white("-e, --engine <auto|donwl-team|scrapr>")}  Scraper engine choice (default: ${pc.dim("auto")})
   ${pc.white("-s, --server <1|2>")}              Choose scraper server (TikTok, IG, YouTube, X, Spotify)
   ${pc.white("-a, --audio")}                     Download audio-only stream (MP3/M4A)
   ${pc.white("-p, --pdf")}                       Compile photo album directly into a single PDF
@@ -381,16 +381,16 @@ ${pc.bold("SUPPORTED PLATFORMS (27 • DUAL-ENGINE):")}
 
 ${pc.bold("EXAMPLES:")}
   ${pc.dim("# Interactive")}
-  mori
+  donwl-team
 
   # Download link directly from clipboard
   donwl-team --clip
 
   # Use Scrapr engine explicitly
-  mori https://www.mediafire.com/file/... -e scrapr
+  donwl-team https://www.mediafire.com/file/... -e scrapr
 
   # Download audio-only (MP3)
-  mori https://soundcloud.com/... -a
+  donwl-team https://soundcloud.com/... -a
 
   # Check OTA updates for both engines
   donwl-team --update
@@ -1692,7 +1692,7 @@ async function main() {
     const core = getActiveScraperVersion();
     const scrapr = getActiveScraprVersion();
     const parts = [];
-    if (core) parts.push(`mori core v${core}`);
+    if (core) parts.push(`donwl-team core v${core}`);
     if (scrapr) parts.push(`scrapr v${scrapr}`);
     const engStr = parts.length > 0 ? ` (${parts.join(" • ")})` : " (no engines installed)";
     console.log(`Donwl Team CLI v${APP_VERSION}${engStr}`);
@@ -1705,7 +1705,7 @@ async function main() {
     const scraprInst = isScraprInstalled();
 
     if (!moriInst && !scraprInst) {
-      p.log.warn("No scraper engines installed yet. Run 'mori' to set up engines.");
+      p.log.warn("No scraper engines installed yet. Run 'donwl-team' to set up engines.");
       process.exit(0);
     }
 
@@ -2318,7 +2318,7 @@ async function main() {
                 hint: `Cascade engines • Donwl Team: ${moriInst ? "v" + (getActiveScraperVersion() || "installed") : "missing"} • Scrapr: ${scraprInst ? "v" + (getActiveScraprVersion() || "installed") : "missing"}`,
               },
               {
-                value: "mori",
+                value: "donwl-team",
                 label: "Donwl Team Engine",
                 hint: `Core browser scrapers ~80 KB • ${moriInst ? "Installed (v" + (getActiveScraperVersion() || "1.0.0") + ")" : "Not installed"}`,
               },
@@ -2404,7 +2404,7 @@ async function main() {
                         {
                           value: "uninstall_mori",
                           label: "Uninstall Donwl Team Engine",
-                          hint: "Delete ~/.mori/scrapers-bundle.js",
+                          hint: "Delete ~/.donwl-team/scrapers-bundle.js",
                         },
                       ]
                     : []),
@@ -2413,7 +2413,7 @@ async function main() {
                         {
                           value: "uninstall_scrapr",
                           label: "Uninstall Scrapr Engine",
-                          hint: "Delete ~/.mori/scrapr/",
+                          hint: "Delete ~/.donwl-team/scrapr/",
                         },
                       ]
                     : []),
@@ -2455,8 +2455,8 @@ async function main() {
               break;
             }
 
-            // If selected mori but not installed
-            if (choice === "mori" && !moriInst) {
+            // If selected donwl-team but not installed
+            if (choice === "donwl-team" && !moriInst) {
               const confirmDl = await p.confirm({
                 message: "Donwl Team Engine is not installed. Download now (~80 KB)?",
                 initialValue: true,
@@ -2510,7 +2510,7 @@ async function main() {
               message: "Select engine to rollback / choose version:",
               options: [
                 {
-                  value: "mori",
+                  value: "donwl-team",
                   label: "Donwl Team Core Engine",
                   hint: `Current: v${getActiveScraperVersion() || "not installed"}`,
                 },
@@ -2525,7 +2525,7 @@ async function main() {
 
             if (p.isCancel(rbChoice) || rbChoice === "cancel") break;
 
-            if (rbChoice === "mori") {
+            if (rbChoice === "donwl-team") {
               await handleRollbackDonwlTeam();
             } else if (rbChoice === "scrapr") {
               await handleRollbackScrapr();
@@ -2908,7 +2908,7 @@ async function main() {
               `${pc.bold("/platform")}      List all 40 supported media platforms`,
               `${pc.bold("/dir")}           View or set download directory (persistent)`,
               `${pc.bold("/open")}          Open download folder in file manager`,
-              `${pc.bold("/engine")}        Set default extraction engine (auto/mori/scrapr)`,
+              `${pc.bold("/engine")}        Set default extraction engine (auto/donwl-team/scrapr)`,
               `${pc.bold("/server")}        Set default scraper server (auto/1/2)`,
               `${pc.bold("/history")}       Interactive download history & redownload picker`,
               `${pc.bold("/delete")}        Interactive bulk delete from disk & history (Space)`,

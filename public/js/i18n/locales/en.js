@@ -1,5 +1,5 @@
 export default {
-  "about-text": "Donwl Team is a fast, local-first media downloader supporting 18+ platforms (TikTok, Instagram, YouTube, SoundCloud, Weibo, etc.) with offline History, Gallery, and Tools. Built by coflyn.<br><br>Note: Long videos (30+ minutes, e.g. YouTube or Bilibili) may download very slowly or fail due to mobile memory and single-request limits.",
+  "about-text": "Donwl Team is a fast, local-first media downloader supporting 18+ platforms (TikTok, Instagram, YouTube, SoundCloud, Weibo, etc.) with offline History, Gallery, and Tools. Built by cahy144hz.<br><br>Note: Long videos (30+ minutes, e.g. YouTube or Bilibili) may download very slowly or fail due to mobile memory and single-request limits.",
   "anim-fast": "Fast",
   "anim-normal": "Normal",
   "anim-off": "Off",
@@ -416,7 +416,7 @@ export default {
   "share-err-failed": "Failed to parse link.",
   "share-err-no-links": "No download links found.",
   "share-err-unsupported": "Unsupported platform link.",
-  "share-msg": "Check out Donwl Team, an awesome app to download media from anywhere! https://github.com/coflyn/Donwl Team",
+  "share-msg": "Check out Donwl Team, an awesome app to download media from anywhere! https://github.com/cahy120Hz/donwl-team",
   "share-panel-sub": "Configure & download media",
   "share-panel-title": "Donwl Team Quick Save",
   "sound-chime": "Modern Chime",

@@ -142,12 +142,12 @@ export async function cleanupOrphanedTempFiles() {
   const directoriesToTry = ["EXTERNAL_STORAGE", "DOCUMENTS", "EXTERNAL"];
   const normalize = (val, fallback) => {
     const raw = (val || fallback).trim().replace(/^\/+/, "");
-    if (raw === "Mori") return "Download/Mori";
-    if (raw === "Mori/Music") return "Download/Mori/Music";
+    if (raw === "Donwl-Team") return "Download/Donwl-Team";
+    if (raw === "Donwl-Team/Music") return "Download/Donwl-Team/Music";
     return raw.toLowerCase().startsWith("download") ? raw : `Download/${raw}`;
   };
-  const videoPath = normalize(localStorage.getItem("mori_download_path"), "Download/Mori");
-  const musicPath = normalize(localStorage.getItem("mori_music_path"), "Download/Mori/Music");
+  const videoPath = normalize(localStorage.getItem("mori_download_path"), "Download/Donwl-Team");
+  const musicPath = normalize(localStorage.getItem("mori_music_path"), "Download/Donwl-Team/Music");
   const platforms = [
     "",
     "/TikTok",

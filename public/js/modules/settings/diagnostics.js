@@ -212,7 +212,7 @@ export function initDiagnostics() {
   document.getElementById("copyDiagReportBtn")?.addEventListener("click", async () => {
     const { historyCount, kb } = getStorageStats();
     const report = {
-      app: "Mori",
+      app: "Donwl-Team",
       version: APP_VERSION,
       platform: getPlatformName(),
       bridge: getBridgeSummary(),

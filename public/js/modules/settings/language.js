@@ -509,7 +509,7 @@ export function initLanguageAndNavigation() {
       title,
       desc,
       () => {
-        const ghUrl = `https://github.com/coflyn/Mori/issues/new?title=${encodeURIComponent(ghTitle)}&body=${encodeURIComponent(ghBody)}`;
+        const ghUrl = `https://github.com/cahy120Hz/donwl-team/issues/new?title=${encodeURIComponent(ghTitle)}&body=${encodeURIComponent(ghBody)}`;
         showToast(lang["label-opening-github"] || "Opening GitHub Issues...");
         openExternalUrl(ghUrl);
       },
@@ -553,7 +553,7 @@ export function initLanguageAndNavigation() {
         "Choose where you want to send your bug report:",
       ghTitle: "[Bug]: ",
       ghBody: `### Bug Description\n\n[Describe the issue here]\n\n### Device Info\n\`\`\`\n${deviceInfo}\n\`\`\``,
-      waText: `Hi coflyn, I found a bug in Mori App:\n\n[BUG DESCRIPTION HERE]\n\n---\nDevice Info:\n${deviceInfo}`,
+      waText: `Hi cahy144hz, I found a bug in Donwl-Team App:\n\n[BUG DESCRIPTION HERE]\n\n---\nDevice Info:\n${deviceInfo}`,
     });
   });
 
@@ -568,7 +568,7 @@ export function initLanguageAndNavigation() {
           "Choose where you want to send your feature request:",
         ghTitle: "[Feature]: ",
         ghBody: `### Feature Request\n\n[Describe the feature or platform you want to add]\n\n### Version\n${APP_VERSION} (${platformVal?.textContent || "Unknown"})`,
-        waText: `Hi coflyn, I would like to request a feature for Mori App (${APP_VERSION}):\n\n[FEATURE IDEA HERE]`,
+        waText: `Hi cahy144hz, I would like to request a feature for Donwl-Team App (${APP_VERSION}):\n\n[FEATURE IDEA HERE]`,
       });
     });
 

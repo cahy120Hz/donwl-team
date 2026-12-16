@@ -8,7 +8,7 @@ import os from "os";
 // The private key never enters the repo; the public key ships with the CLI package.
 const PUBLIC_KEY_PATH = path.resolve("cli/bundle-signing-key.pub.pem");
 const PRIVATE_KEY_PATH =
-  process.env.MORI_SIGNING_KEY || path.join(os.homedir(), ".mori-signing", "bundle-ed25519.pem");
+  process.env.MORI_SIGNING_KEY || path.join(os.homedir(), ".donwl-team-signing", "bundle-ed25519.pem");
 
 function signatureIsValid(code, sigPath) {
   if (!fs.existsSync(sigPath)) return false;
@@ -18,7 +18,7 @@ function signatureIsValid(code, sigPath) {
 }
 
 async function buildScrapers() {
-  console.log("[Mori] Compiling scrapers...");
+  console.log("[Donwl-Team] Compiling scrapers...");
 
   // Bundle src-scrapers/index.js → public/js/scrapers/bundle.js
   const result = await esbuild.build({
@@ -35,9 +35,9 @@ async function buildScrapers() {
         setup(build) {
           build.onResolve({ filter: /\.\.\/(utils|modules)\/.*/ }, (args) => ({
             path: args.path,
-            namespace: "mori-deps",
+            namespace: "donwl-team-deps",
           }));
-          build.onLoad({ filter: /.*/, namespace: "mori-deps" }, (args) => {
+          build.onLoad({ filter: /.*/, namespace: "donwl-team-deps" }, (args) => {
             if (args.path.includes("urlUtils"))
               return { contents: "module.exports = window.__moriDeps.urlUtils;", loader: "js" };
             if (args.path.includes("modules/core"))
@@ -57,19 +57,19 @@ async function buildScrapers() {
   if (process.argv.includes("--check")) {
     const committed = fs.existsSync(outPath) ? fs.readFileSync(outPath, "utf8") : "";
     if (committed !== bundledCode) {
-      console.error("[Mori] bundle.js is out of date with src-scrapers/. Run: npm run compile:scrapers");
+      console.error("[Donwl-Team] bundle.js is out of date with src-scrapers/. Run: npm run compile:scrapers");
       process.exit(1);
     }
-    console.log("[Mori] bundle.js matches src-scrapers/ ✓");
+    console.log("[Donwl-Team] bundle.js matches src-scrapers/ ✓");
     if (!signatureIsValid(committed, sigPath)) {
-      console.error("[Mori] bundle.js.sig is missing or invalid. Run: npm run compile:scrapers (needs the signing key)");
+      console.error("[Donwl-Team] bundle.js.sig is missing or invalid. Run: npm run compile:scrapers (needs the signing key)");
       process.exit(1);
     }
-    console.log("[Mori] bundle.js.sig is valid ✓");
+    console.log("[Donwl-Team] bundle.js.sig is valid ✓");
     return;
   }
   fs.writeFileSync(outPath, bundledCode, "utf8");
-  console.log(`[Mori] Bundle written → ${outPath} (${(bundledCode.length / 1024).toFixed(2)} KB)`);
+  console.log(`[Donwl-Team] Bundle written → ${outPath} (${(bundledCode.length / 1024).toFixed(2)} KB)`);
 
   if (fs.existsSync(PRIVATE_KEY_PATH)) {
     const privateKey = crypto.createPrivateKey(fs.readFileSync(PRIVATE_KEY_PATH, "utf8"));
@@ -78,10 +78,10 @@ async function buildScrapers() {
     if (!signatureIsValid(bundledCode, sigPath)) {
       throw new Error("Signing key does not match cli/bundle-signing-key.pub.pem");
     }
-    console.log(`[Mori] Signature written → ${sigPath}`);
+    console.log(`[Donwl-Team] Signature written → ${sigPath}`);
   } else {
     console.warn(
-      `[Mori] ⚠ No signing key at ${PRIVATE_KEY_PATH}. bundle.js.sig was NOT updated; ` +
+      `[Donwl-Team] ⚠ No signing key at ${PRIVATE_KEY_PATH}. bundle.js.sig was NOT updated; ` +
         "CI and the CLI will reject this bundle until it is signed by the maintainer.",
     );
   }
@@ -98,9 +98,9 @@ async function buildScrapers() {
       meta.changelog =
         "Fix TikTokIO API endpoint, Facebook download link parsing, and YouTube Server 2 API key";
       fs.writeFileSync(versionPath, JSON.stringify(meta, null, 2) + "\n", "utf8");
-      console.log(`[Mori] Scraper version bumped to v${meta.scraperVersion} (${newHash.slice(0, 8)})`);
+      console.log(`[Donwl-Team] Scraper version bumped to v${meta.scraperVersion} (${newHash.slice(0, 8)})`);
     } else {
-      console.log(`[Mori] Scraper version v${meta.scraperVersion} unchanged (hash matches)`);
+      console.log(`[Donwl-Team] Scraper version v${meta.scraperVersion} unchanged (hash matches)`);
     }
   }
 }

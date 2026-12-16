@@ -86,7 +86,7 @@
 }
 
 /* Home floating header, input, and FAB overrides */
-[dir="rtl"] .mori-input-label {
+[dir="rtl"] .donwl-team-input-label {
   left: auto;
   right: 14px;
 }
@@ -137,34 +137,34 @@
   left: 12px;
 }
 
-[dir="rtl"] .mori-left-nav {
+[dir="rtl"] .donwl-team-left-nav {
   left: auto;
   right: max(20px, calc((100% - 500px) / 2 + 20px));
   align-items: flex-end;
 }
 
-[dir="rtl"] .mori-fab-actions {
+[dir="rtl"] .donwl-team-fab-actions {
   right: auto;
   left: max(20px, calc((100% - 500px) / 2 + 20px));
   align-items: center;
 }
 
-[dir="rtl"] body.has-unread-history .mori-top-bar button[data-i18n-aria="nav-history"]::after {
+[dir="rtl"] body.has-unread-history .donwl-team-top-bar button[data-i18n-aria="nav-history"]::after {
   right: auto;
   left: 7px;
 }
 
-[dir="rtl"] .mori-page-back {
+[dir="rtl"] .donwl-team-page-back {
   margin-left: 0;
   margin-right: -8px;
 }
 
-[dir="rtl"] .mori-title-back-right .mori-page-back {
+[dir="rtl"] .donwl-team-title-back-right .donwl-team-page-back {
   margin-right: 0;
   margin-left: -8px;
 }
 
-[dir="rtl"] .mori-page-back svg {
+[dir="rtl"] .donwl-team-page-back svg {
   transform: rotate(180deg);
 }
 

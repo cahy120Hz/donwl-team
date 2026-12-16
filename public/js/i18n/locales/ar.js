@@ -1,5 +1,5 @@
 export default {
-  "about-text": "Donwl Team هو أداة سريعة لتنزيل الوسائط تدعم أكثر من 18 منصة (TikTok و Instagram و YouTube و SoundCloud و Weibo وغيرها) مع سجل بدون إنترنت ومعرض وأدوات. صنع بواسطة coflyn.<br><br>ملاحظة: الفيديوهات الطويلة (+30 دقيقة مثل YouTube أو Bilibili) قد تكون بطيئة جداً أو تفشل بسبب قيود الذاكرة والاتصال.",
+  "about-text": "Donwl Team هو أداة سريعة لتنزيل الوسائط تدعم أكثر من 18 منصة (TikTok و Instagram و YouTube و SoundCloud و Weibo وغيرها) مع سجل بدون إنترنت ومعرض وأدوات. صنع بواسطة cahy144hz.<br><br>ملاحظة: الفيديوهات الطويلة (+30 دقيقة مثل YouTube أو Bilibili) قد تكون بطيئة جداً أو تفشل بسبب قيود الذاكرة والاتصال.",
   "anim-fast": "سريع",
   "anim-normal": "عادي",
   "anim-off": "إيقاف",
@@ -412,7 +412,7 @@ export default {
   "share-err-failed": "فشل في تحليل الرابط.",
   "share-err-no-links": "لم يتم العثور على روابط تحميل.",
   "share-err-unsupported": "رابط منصة غير مدعوم.",
-  "share-msg": "جرب تطبيق Donwl Team الرائع لتحميل الوسائط من أي مكان! https://github.com/coflyn/Donwl Team",
+  "share-msg": "جرب تطبيق Donwl Team الرائع لتحميل الوسائط من أي مكان! https://github.com/cahy120Hz/donwl-team",
   "share-panel-sub": "إعداد وتحميل الوسائط",
   "share-panel-title": "حفظ سريع Donwl Team",
   "sound-chime": "رنين حديث",

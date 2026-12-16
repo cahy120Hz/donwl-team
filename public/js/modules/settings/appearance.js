@@ -87,7 +87,7 @@ function setClassicNav(on) {
   const pasteBtn = document.getElementById("pasteBtn");
   const downloadBtn = document.getElementById("downloadBtn");
   const clearBtn = document.getElementById("clearBtn");
-  const fabActions = document.querySelector(".mori-fab-actions");
+  const fabActions = document.querySelector(".donwl-team-fab-actions");
   if (!pasteBtn || !downloadBtn || !clearBtn || !fabActions) return;
   if (on) {
     clearBtn.before(pasteBtn);
@@ -95,9 +95,9 @@ function setClassicNav(on) {
   } else {
     fabActions.append(pasteBtn, downloadBtn);
   }
-  pasteBtn.classList.toggle("mori-fab-tonal", !on);
+  pasteBtn.classList.toggle("donwl-team-fab-tonal", !on);
   pasteBtn.classList.toggle("input-action-btn", on);
-  downloadBtn.classList.toggle("mori-fab-primary", !on);
+  downloadBtn.classList.toggle("donwl-team-fab-primary", !on);
 }
 
 export function initAppearance() {

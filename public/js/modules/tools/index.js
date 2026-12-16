@@ -1287,7 +1287,7 @@ function initConverterController() {
     const baseName = (selectedFile?.name || "image").replace(/\.[^/.]+$/, "");
     const fileName = `${baseName}_converted.${convertedExt}`;
     saveBtn.disabled = true;
-    await saveBlobToMori(convertedBlob, fileName, "Download/Mori", {
+    await saveBlobToMori(convertedBlob, fileName, "Download/Donwl-Team", {
       title: `${baseName} (Converted ${convertedExt.toUpperCase()})`,
       type: "IMAGE",
       tool: "image-converter",
@@ -1423,7 +1423,7 @@ function initExtractorController() {
     );
     const fileName = `${baseName}.wav`;
     saveBtn.disabled = true;
-    await saveBlobToMori(extractedAudioBlob, fileName, "Download/Mori/Music", {
+    await saveBlobToMori(extractedAudioBlob, fileName, "Download/Donwl-Team/Music", {
       title: `${baseName} (Extracted Audio)`,
       type: "MP3",
       tool: "audio-extractor",
@@ -1577,7 +1577,7 @@ function initPdfCompressorController() {
     );
     const fileName = `${baseName}_compressed.pdf`;
     saveBtn.disabled = true;
-    await saveBlobToMori(compressedPdfBlob, fileName, "Download/Mori", {
+    await saveBlobToMori(compressedPdfBlob, fileName, "Download/Donwl-Team", {
       title: `${baseName} (Compressed PDF)`,
       type: "PDF",
       tool: "pdf-compressor",
@@ -1871,7 +1871,7 @@ function initFpsConverterController() {
     );
     const fileName = `${baseName}_${selectedFps}fps.${convertedExt}`;
     saveBtn.disabled = true;
-    await saveBlobToMori(convertedVideoBlob, fileName, "Download/Mori", {
+    await saveBlobToMori(convertedVideoBlob, fileName, "Download/Donwl-Team", {
       title: `${baseName} (${selectedFps} FPS)`,
       type: "VIDEO",
       tool: "fps-converter",
@@ -2096,7 +2096,7 @@ function initVideoCompressorController() {
     const baseName = (selectedFile?.name || "video").replace(/\.[^/.]+$/, "");
     const fileName = `${baseName}_compressed.${compressedExt}`;
     saveBtn.disabled = true;
-    await saveBlobToMori(compressedBlob, fileName, "Download/Mori", {
+    await saveBlobToMori(compressedBlob, fileName, "Download/Donwl-Team", {
       title: `${baseName} (Compressed)`,
       type: "VIDEO",
       tool: "video-compressor",
@@ -2259,7 +2259,7 @@ function initImg2pdfController() {
     );
     const fileName = `${baseName}_mori.pdf`;
     saveBtn.disabled = true;
-    await saveBlobToMori(generatedPdfBlob, fileName, "Download/Mori", {
+    await saveBlobToMori(generatedPdfBlob, fileName, "Download/Donwl-Team", {
       title: `${baseName} (PDF)`,
       type: "PDF",
       tool: "image-to-pdf",
@@ -2407,7 +2407,7 @@ function initPdf2imgController() {
             );
             const fileName = `${baseName}_page_${p.pageNum}.${ext}`;
             pageSaveBtn.disabled = true;
-            await saveBlobToMori(p.blob, fileName, "Download/Mori", {
+            await saveBlobToMori(p.blob, fileName, "Download/Donwl-Team", {
               title: `${baseName} (Page ${p.pageNum})`,
               type: "Image",
               tool: "pdf-to-image",
@@ -2444,7 +2444,7 @@ function initPdf2imgController() {
     try {
       for (const p of extractedPages) {
         const fileName = `${baseName}_page_${p.pageNum}.${ext}`;
-        await saveBlobToMori(p.blob, fileName, "Download/Mori", {
+        await saveBlobToMori(p.blob, fileName, "Download/Donwl-Team", {
           title: `${baseName} (Page ${p.pageNum})`,
           type: "Image",
           tool: "pdf-to-image",

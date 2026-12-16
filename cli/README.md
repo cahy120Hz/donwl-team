@@ -8,17 +8,17 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/@cahydeveloper/donwl-team"><img src="https://img.shields.io/npm/v/@cahydeveloper/donwl-team?style=flat-square&color=blue" alt="NPM Version"></a>
   <a href="https://www.npmjs.com/package/@cahydeveloper/donwl-team"><img src="https://img.shields.io/npm/dm/@cahydeveloper/donwl-team?style=flat-square&color=green" alt="NPM Downloads"></a>
-  <a href="https://github.com/coflyn/Donwl Team"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="License"></a>
-  <a href="https://github.com/coflyn/Donwl Team"><img src="https://img.shields.io/badge/GitHub-coflyn%2FDonwl Team-black?style=flat-square&logo=github" alt="GitHub"></a>
+  <a href="https://github.com/cahy120Hz/donwl-team"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="License"></a>
+  <a href="https://github.com/cahy120Hz/donwl-team"><img src="https://img.shields.io/badge/GitHub-cahy144hz%2FDonwl Team-black?style=flat-square&logo=github" alt="GitHub"></a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/coflyn/Donwl Team/main/assets/cli.webp" width="90%" alt="Donwl Team CLI Preview">
+  <img src="https://raw.githubusercontent.com/cahy120Hz/donwl-team/main/assets/cli.webp" width="90%" alt="Donwl Team CLI Preview">
 </p>
 
 ---
 
-Command-line interface for **[Donwl Team](https://github.com/coflyn/Donwl Team)**. Download watermark-free videos, photos, audio, full playlists, and compile photo galleries into PDF files across 27 platforms directly from your terminal.
+Command-line interface for **[Donwl Team](https://github.com/cahy120Hz/donwl-team)**. Download watermark-free videos, photos, audio, full playlists, and compile photo galleries into PDF files across 27 platforms directly from your terminal.
 
 ## Quick Start
 
@@ -45,7 +45,7 @@ Or install globally:
 
 ```bash
 npm install -g @cahydeveloper/donwl-team
-mori
+donwl-team
 ```
 
 ---
@@ -67,12 +67,12 @@ mori
 
 ```text
 USAGE:
-  mori [URL] [OPTIONS]
+  donwl-team [URL] [OPTIONS]
   npx @cahydeveloper/donwl-team [URL] [OPTIONS]
 
 OPTIONS:
   -o, --output <dir>              Download directory (default: ~/Downloads/Donwl Team)
-  -e, --engine <auto|mori|scrapr> Scraper engine selector (default: auto)
+  -e, --engine <auto|donwl-team|scrapr> Scraper engine selector (default: auto)
   -s, --server <1|2>              Select server mirror (TikTok, IG, YouTube, X, Spotify)
   -a, --audio                     Download audio stream only (MP3/M4A)
   -p, --pdf                       Compile photo galleries into a single PDF document
@@ -123,11 +123,11 @@ Running `donwl-team` with no arguments starts the interactive prompt. Type a URL
 - **Dual-Engine Architecture**: Donwl Team uses an internal core scraper bundle and can fall back to the standalone Scrapr engine when upstream sites change their layouts.
 - **OTA Patching**: Scraper logic can update via GitHub commits without waiting for a new npm release. Run `/update` or `/rollback` to manage versions.
 - **Playlist & Album Queue**: Pasting a YouTube playlist, Spotify album, or Apple Music collection shows track numbers and titles, letting you download everything sequentially or pick individual tracks.
-- **Local Storage**: Configuration and history stay on your machine in `~/.mori`. No analytics or telemetry.
+- **Local Storage**: Configuration and history stay on your machine in `~/.donwl-team`. No analytics or telemetry.
 
 ---
 
 ## License
 
-Licensed under the [GNU General Public License v3.0](https://github.com/coflyn/Donwl Team/blob/main/LICENSE).  
-Part of the **[Donwl Team](https://github.com/coflyn/Donwl Team)** project.
+Licensed under the [GNU General Public License v3.0](https://github.com/cahy120Hz/donwl-team/blob/main/LICENSE).  
+Part of the **[Donwl Team](https://github.com/cahy120Hz/donwl-team)** project.

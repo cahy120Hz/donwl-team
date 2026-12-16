@@ -8,17 +8,17 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/@cahydeveloper/donwl-team"><img src="https://img.shields.io/npm/v/@cahydeveloper/donwl-team?style=flat-square&color=blue" alt="NPM 版本"></a>
   <a href="https://www.npmjs.com/package/@cahydeveloper/donwl-team"><img src="https://img.shields.io/npm/dm/@cahydeveloper/donwl-team?style=flat-square&color=green" alt="NPM 下载量"></a>
-  <a href="https://github.com/coflyn/Donwl Team"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="开源协议"></a>
-  <a href="https://github.com/coflyn/Donwl Team"><img src="https://img.shields.io/badge/GitHub-coflyn%2FDonwl Team-black?style=flat-square&logo=github" alt="GitHub"></a>
+  <a href="https://github.com/cahy120Hz/donwl-team"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="开源协议"></a>
+  <a href="https://github.com/cahy120Hz/donwl-team"><img src="https://img.shields.io/badge/GitHub-cahy144hz%2FDonwl Team-black?style=flat-square&logo=github" alt="GitHub"></a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/coflyn/Donwl Team/main/assets/cli.webp" width="90%" alt="Donwl Team CLI 预览">
+  <img src="https://raw.githubusercontent.com/cahy120Hz/donwl-team/main/assets/cli.webp" width="90%" alt="Donwl Team CLI 预览">
 </p>
 
 ---
 
-**[Donwl Team](https://github.com/coflyn/Donwl Team)** 命令行工具。直接在终端中从 27 个主流平台下载无水印视频、高清原图、音频、整张播放列表，或将图集拼合编译为单份 PDF 文档。
+**[Donwl Team](https://github.com/cahy120Hz/donwl-team)** 命令行工具。直接在终端中从 27 个主流平台下载无水印视频、高清原图、音频、整张播放列表，或将图集拼合编译为单份 PDF 文档。
 
 ## 快速上手
 
@@ -45,7 +45,7 @@ npx @cahydeveloper/donwl-team "https://www.instagram.com/p/C_abc123/" -p
 
 ```bash
 npm install -g @cahydeveloper/donwl-team
-mori
+donwl-team
 ```
 
 ---
@@ -67,12 +67,12 @@ mori
 
 ```text
 用法:
-  mori [URL] [参数]
+  donwl-team [URL] [参数]
   npx @cahydeveloper/donwl-team [URL] [参数]
 
 参数:
   -o, --output <目录>             自定义下载目录 (默认: ~/Downloads/Donwl Team)
-  -e, --engine <auto|mori|scrapr> 解析引擎选择 (默认: auto)
+  -e, --engine <auto|donwl-team|scrapr> 解析引擎选择 (默认: auto)
   -s, --server <1|2>              选择服务器镜像 (TikTok, IG, YouTube, X, Spotify)
   -a, --audio                     仅提取并下载音频流 (MP3/M4A)
   -p, --pdf                       将多图贴文合并编译为单份 PDF 电子书
@@ -123,11 +123,11 @@ mori
 - **双引擎架构**: 优先使用轻量内置解析核心；当目标网站页面改版时，自动回退到独立的 Scrapr 引擎。
 - **OTA 热补丁机制**: 当平台接口变动时，解析逻辑可直接通过 GitHub 提交在线更新，无需等待发布新的 npm 版本。使用 `/update` 或 `/rollback` 随时管理引擎版本。
 - **播放列表与专辑队列**: 粘贴 YouTube 播放列表、Spotify 专辑或 Apple Music 歌单时，终端将完整识别曲目编号与歌名，支持整单顺序下载或选择指定歌曲。
-- **纯本地存储**: 配置文件与下载历史均保存在本地 `~/.mori` 中，不含任何追踪代码与数据埋点。
+- **纯本地存储**: 配置文件与下载历史均保存在本地 `~/.donwl-team` 中，不含任何追踪代码与数据埋点。
 
 ---
 
 ## 开源协议
 
-遵循 [GNU General Public License v3.0](https://github.com/coflyn/Donwl Team/blob/main/LICENSE) 开源协议。  
-属于 **[Donwl Team](https://github.com/coflyn/Donwl Team)** 项目的一部分。
+遵循 [GNU General Public License v3.0](https://github.com/cahy120Hz/donwl-team/blob/main/LICENSE) 开源协议。  
+属于 **[Donwl Team](https://github.com/cahy120Hz/donwl-team)** 项目的一部分。

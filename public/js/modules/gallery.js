@@ -86,12 +86,12 @@ export function getGalleryScanFolders() {
       if (trimmed && !folders.includes(trimmed)) folders.push(trimmed);
     }
   };
-  add(localStorage.getItem("mori_download_path") || "Download/Mori");
+  add(localStorage.getItem("mori_download_path") || "Download/Donwl-Team");
   add(localStorage.getItem("mori_video_path"));
-  add(localStorage.getItem("mori_music_path") || "Music/Mori");
-  add("Download/Mori/Music");
-  add(localStorage.getItem("mori_photo_path") || "Pictures/Mori");
-  add(localStorage.getItem("mori_pdf_path") || "Documents/Mori");
+  add(localStorage.getItem("mori_music_path") || "Music/Donwl-Team");
+  add("Download/Donwl-Team/Music");
+  add(localStorage.getItem("mori_photo_path") || "Pictures/Donwl-Team");
+  add(localStorage.getItem("mori_pdf_path") || "Documents/Donwl-Team");
   return folders;
 }
 
@@ -691,7 +691,7 @@ function loadVideoThumbnailAsync(item, img) {
     return;
   }
 
-  // 2. High priority: Mori download history cache (instant synchronous cover)
+  // 2. High priority: Donwl-Team download history cache (instant synchronous cover)
   const fromHist = getThumbFromHistory(item);
   if (fromHist) {
     persistThumb(item.path, fromHist);
@@ -1688,7 +1688,7 @@ function openGalleryViewer(item) {
   const close = () => {
     overlay._pdfCleanup?.();
     pauseAllMedia(overlay);
-    const player = overlay.querySelector(".mori-player-container");
+    const player = overlay.querySelector(".donwl-team-player-container");
     if (player && typeof player._cleanup === "function") player._cleanup();
     overlay.querySelectorAll("video, audio").forEach((el) => {
       try {

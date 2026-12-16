@@ -305,7 +305,7 @@ input[type="text"]:focus {
 }
 
 .thumbnail-wrapper::before {
-  content: "MORI";
+  content: "DONWL-TEAM";
   position: absolute;
   font-weight: 800;
   letter-spacing: 10px;
@@ -562,7 +562,7 @@ input[type="text"]:focus {
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.mori-player-container {
+.donwl-team-player-container {
   position: relative;
   width: 100%;
   border-radius: var(--radius-lg);
@@ -574,11 +574,11 @@ input[type="text"]:focus {
   max-height: 75vh;
 }
 
-.mori-player-container.mori-loading video {
+.donwl-team-player-container.donwl-team-loading video {
   opacity: 0.5;
 }
 
-.mori-player-container.mori-loading::after {
+.donwl-team-player-container.donwl-team-loading::after {
   content: "";
   position: absolute;
   width: 40px;
@@ -586,11 +586,11 @@ input[type="text"]:focus {
   border: 4px solid rgba(255, 255, 255, 0.3);
   border-top-color: #fff;
   border-radius: 50%;
-  animation: mori-spin 0.8s linear infinite;
+  animation: donwl-team-spin 0.8s linear infinite;
   z-index: 10;
 }
 
-@keyframes mori-spin {
+@keyframes donwl-team-spin {
   to {
     transform: rotate(360deg);
   }
@@ -602,7 +602,7 @@ input[type="text"]:focus {
   object-fit: contain;
 }
 
-.mori-player-controls {
+.donwl-team-player-controls {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -614,20 +614,20 @@ input[type="text"]:focus {
   z-index: 10;
 }
 
-.mori-player-container:hover .mori-player-controls,
-.mori-player-container.touching .mori-player-controls {
+.donwl-team-player-container:hover .donwl-team-player-controls,
+.donwl-team-player-container.touching .donwl-team-player-controls {
   opacity: 1;
 }
 
 /* Single-row control bar */
-.mori-player-bar {
+.donwl-team-player-bar {
   display: flex;
   align-items: center;
   gap: 10px;
   color: #fff;
 }
 
-.mori-player-progress {
+.donwl-team-player-progress {
   flex: 1;
   height: 3px;
   background: rgba(255, 255, 255, 0.25);
@@ -640,7 +640,7 @@ input[type="text"]:focus {
   box-sizing: content-box;
 }
 
-.mori-player-progress-inner {
+.donwl-team-player-progress-inner {
   height: 3px;
   background: #fff;
   width: 0%;
@@ -649,7 +649,7 @@ input[type="text"]:focus {
   pointer-events: none;
 }
 
-.mori-player-progress-inner::after {
+.donwl-team-player-progress-inner::after {
   content: "";
   position: absolute;
   right: -5px;
@@ -661,8 +661,8 @@ input[type="text"]:focus {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
-.mori-player-cur,
-.mori-player-dur {
+.donwl-team-player-cur,
+.donwl-team-player-dur {
   font-size: 0.72rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -672,7 +672,7 @@ input[type="text"]:focus {
   text-align: center;
 }
 
-.mori-player-btn {
+.donwl-team-player-btn {
   background: none;
   border: none;
   color: #fff;
@@ -684,11 +684,11 @@ input[type="text"]:focus {
   transition: transform 0.1s ease;
 }
 
-.mori-player-btn:active {
+.donwl-team-player-btn:active {
   transform: scale(0.9);
 }
 
-.mori-player-big-play {
+.donwl-team-player-big-play {
   position: absolute;
   width: 60px;
   height: 60px;
@@ -707,12 +707,12 @@ input[type="text"]:focus {
   z-index: 11;
 }
 
-.mori-player-big-play.visible {
+.donwl-team-player-big-play.visible {
   opacity: 1;
   transform: scale(1);
 }
 
-.mori-player-unmute-badge {
+.donwl-team-player-unmute-badge {
   position: absolute;
   top: 14px;
   right: 14px;
@@ -735,32 +735,32 @@ input[type="text"]:focus {
   pointer-events: auto;
 }
 
-.mori-player-unmute-badge:hover {
+.donwl-team-player-unmute-badge:hover {
   background: rgba(0, 0, 0, 0.85);
   border-color: rgba(255, 255, 255, 0.35);
 }
 
-.mori-player-unmute-badge:active {
+.donwl-team-player-unmute-badge:active {
   transform: scale(0.93);
 }
 
-.mori-player-unmute-badge.hidden {
+.donwl-team-player-unmute-badge.hidden {
   display: none !important;
 }
 
-.mori-player-container.mori-fullscreen .mori-player-unmute-badge {
+.donwl-team-player-container.donwl-team-fullscreen .donwl-team-player-unmute-badge {
   top: max(68px, calc(env(safe-area-inset-top, 0px) + 60px));
   right: 16px;
 }
 
-.mori-player-container.is-audio {
+.donwl-team-player-container.is-audio {
   background-color: var(--surface) !important;
   position: relative;
   overflow: hidden;
 }
 
-.mori-player-container.is-audio::before {
-  content: "MORI";
+.donwl-team-player-container.is-audio::before {
+  content: "DONWL-TEAM";
   position: absolute;
   font-weight: 800;
   letter-spacing: 12px;
@@ -771,7 +771,7 @@ input[type="text"]:focus {
   z-index: 1;
 }
 
-.mori-player-audio-placeholder {
+.donwl-team-player-audio-placeholder {
   width: 100%;
   height: 100%;
   min-height: 200px;
@@ -783,7 +783,7 @@ input[type="text"]:focus {
   pointer-events: none;
 }
 
-.mori-player-audio-icon {
+.donwl-team-player-audio-icon {
   width: 72px;
   height: 72px;
   border-radius: 50%;
@@ -795,11 +795,11 @@ input[type="text"]:focus {
   opacity: 0.75;
 }
 
-.mori-player-container.is-audio .mori-player-controls {
+.donwl-team-player-container.is-audio .donwl-team-player-controls {
   opacity: 1;
 }
 
-.mori-player-container.mori-fullscreen {
+.donwl-team-player-container.donwl-team-fullscreen {
   position: fixed !important;
   top: 0 !important;
   left: 0 !important;
@@ -817,7 +817,7 @@ input[type="text"]:focus {
   z-index: 99999 !important;
 }
 
-.mori-player-container.mori-fullscreen video {
+.donwl-team-player-container.donwl-team-fullscreen video {
   width: 100% !important;
   height: 100% !important;
   max-height: none !important;
@@ -827,7 +827,7 @@ input[type="text"]:focus {
 }
 
 /* Top header in fullscreen: Title + Close Button */
-.mori-player-fs-top {
+.donwl-team-player-fs-top {
   position: absolute;
   top: 0;
   left: 0;
@@ -844,17 +844,17 @@ input[type="text"]:focus {
   pointer-events: none;
 }
 
-.mori-player-container.mori-fullscreen .mori-player-fs-top {
+.donwl-team-player-container.donwl-team-fullscreen .donwl-team-player-fs-top {
   display: flex;
 }
 
-.mori-player-container:hover .mori-player-fs-top,
-.mori-player-container.touching .mori-player-fs-top {
+.donwl-team-player-container:hover .donwl-team-player-fs-top,
+.donwl-team-player-container.touching .donwl-team-player-fs-top {
   opacity: 1;
   pointer-events: auto;
 }
 
-.mori-player-fs-title {
+.donwl-team-player-fs-title {
   color: #fff;
   font-size: 0.92rem;
   font-weight: 600;
@@ -867,7 +867,7 @@ input[type="text"]:focus {
   letter-spacing: 0.3px;
 }
 
-.mori-player-fs-close {
+.donwl-team-player-fs-close {
   background: rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -885,13 +885,13 @@ input[type="text"]:focus {
     transform 0.15s ease;
 }
 
-.mori-player-fs-close:active {
+.donwl-team-player-fs-close:active {
   transform: scale(0.9);
   background: rgba(255, 255, 255, 0.2);
 }
 
 /* Controls in fullscreen — adjust safe area padding */
-.mori-player-container.mori-fullscreen .mori-player-controls {
+.donwl-team-player-container.donwl-team-fullscreen .donwl-team-player-controls {
   padding-bottom: max(16px, env(safe-area-inset-bottom, 16px));
   padding-left: max(16px, env(safe-area-inset-left, 16px));
   padding-right: max(16px, env(safe-area-inset-right, 16px));
@@ -899,7 +899,7 @@ input[type="text"]:focus {
 }
 
 /* Prevent body scroll when fullscreen active */
-body.mori-has-fullscreen {
+body.donwl-team-has-fullscreen {
   overflow: hidden !important;
 }
 

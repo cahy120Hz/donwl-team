@@ -101,7 +101,7 @@ infoOverlay?.addEventListener("click", (e) => {
 export const hideModal = () => {
   window._moriIsModalOpen = false;
   const fsPlayer = document.querySelector(
-    ".mori-player-container.mori-fullscreen",
+    ".donwl-team-player-container.donwl-team-fullscreen",
   );
   if (fsPlayer && typeof fsPlayer._exitFullscreen === "function") {
     fsPlayer._exitFullscreen();

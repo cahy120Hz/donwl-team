@@ -100,10 +100,10 @@ assert.match(
   const testHistory = [];
   const fakeEvent = {
     detail: {
-      url: "mori-tool://audio-extractor/123/test.wav",
-      sourceUrl: "mori-tool://audio-extractor/123/test.wav",
-      path: "Download/Mori/Music/test.wav",
-      uri: "Download/Mori/Music/test.wav",
+      url: "donwl-team-tool://audio-extractor/123/test.wav",
+      sourceUrl: "donwl-team-tool://audio-extractor/123/test.wav",
+      path: "Download/Donwl-Team/Music/test.wav",
+      uri: "Download/Donwl-Team/Music/test.wav",
       title: "test (Extracted Audio)",
       type: "MP3",
     },
@@ -142,7 +142,7 @@ assert.match(
   assert.equal(testHistory.length, 1);
   assert.equal(testHistory[0].title, "test (Extracted Audio)");
   assert.equal(testHistory[0].localFiles[0].type, "MP3");
-  assert.equal(testHistory[0].localFiles[0].path, "Download/Mori/Music/test.wav");
+  assert.equal(testHistory[0].localFiles[0].path, "Download/Donwl-Team/Music/test.wav");
 }
 
 console.log("All tool history integration tests passed successfully!");

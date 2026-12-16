@@ -4,19 +4,19 @@
 }
 
 /* Top Bar & Left-aligned Header */
-header.mori-header {
+header.donwl-team-header {
   margin-bottom: 20px;
   text-align: left;
 }
 
-.mori-top-bar {
+.donwl-team-top-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin: 0 -9px 14px;
 }
 
-.mori-icon-btn {
+.donwl-team-icon-btn {
   width: 40px;
   height: 40px;
   border-radius: var(--radius-l);
@@ -30,30 +30,30 @@ header.mori-header {
   transition: var(--transition);
 }
 
-.mori-icon-btn:hover,
-.mori-icon-btn:active {
+.donwl-team-icon-btn:hover,
+.donwl-team-icon-btn:active {
   background-color: var(--surface-high);
 }
 
-.mori-title-row {
+.donwl-team-title-row {
   display: inline-flex;
   align-items: center;
   gap: 10px;
 }
 
-.mori-header-spinner {
+.donwl-team-header-spinner {
   display: none;
   width: 18px;
   height: 18px;
   border: 2.5px solid var(--border-color);
   border-top-color: var(--primary);
   border-radius: 50%;
-  animation: mori-spin 0.75s linear infinite;
+  animation: donwl-team-spin 0.75s linear infinite;
   flex-shrink: 0;
 }
 
-body:has(#loader:not(.hidden)) .mori-header-spinner,
-body.has-active-downloads .mori-header-spinner {
+body:has(#loader:not(.hidden)) .donwl-team-header-spinner,
+body.has-active-downloads .donwl-team-header-spinner {
   display: inline-block;
 }
 
@@ -61,7 +61,7 @@ body.has-active-downloads .mori-header-spinner {
   display: none !important;
 }
 
-header.mori-header h1 {
+header.donwl-team-header h1 {
   font-size: 2.1rem;
   font-weight: 500;
   color: var(--text-main);
@@ -70,7 +70,7 @@ header.mori-header h1 {
   margin-bottom: 2px;
 }
 
-.mori-header-sub {
+.donwl-team-header-sub {
   font-size: 0.85rem;
   color: var(--text-secondary);
   margin: 0;
@@ -183,7 +183,7 @@ header.mori-header h1 {
   box-shadow: 0 0 0 1px var(--primary);
 }
 
-.mori-input-label {
+.donwl-team-input-label {
   position: absolute;
   top: -9px;
   left: 14px;
@@ -196,7 +196,7 @@ header.mori-header h1 {
   z-index: 2;
 }
 
-#inputWrapper:focus-within .mori-input-label {
+#inputWrapper:focus-within .donwl-team-input-label {
   color: var(--primary);
 }
 
@@ -232,7 +232,7 @@ header.mori-header h1 {
 }
 
 /* Bottom-right Single Slot FAB (Paste when empty, Analyze when non-empty) */
-.mori-fab-actions {
+.donwl-team-fab-actions {
   position: fixed;
   bottom: calc(20px + env(safe-area-inset-bottom));
   right: max(20px, calc((100% - 500px) / 2 + 20px));
@@ -249,18 +249,18 @@ header.mori-header h1 {
   display: none !important;
 }
 
-.mori-fab-tonal.compact-fab {
+.donwl-team-fab-tonal.compact-fab {
   width: 40px;
   height: 40px;
   border-radius: var(--radius-m);
 }
 
-.mori-fab-tonal.compact-fab svg {
+.donwl-team-fab-tonal.compact-fab svg {
   width: 18px;
   height: 18px;
 }
 
-.mori-fab-tonal {
+.donwl-team-fab-tonal {
   width: 52px;
   height: 52px;
   border-radius: var(--radius-l);
@@ -275,11 +275,11 @@ header.mori-header h1 {
   transition: var(--transition);
 }
 
-.mori-fab-tonal:active {
+.donwl-team-fab-tonal:active {
   transform: scale(0.95);
 }
 
-#downloadBtn.mori-fab-primary {
+#downloadBtn.donwl-team-fab-primary {
   width: 52px;
   height: 52px;
   padding: 0;
@@ -299,7 +299,7 @@ header.mori-header h1 {
   position: relative;
 }
 
-#downloadBtn.mori-fab-primary::after {
+#downloadBtn.donwl-team-fab-primary::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -314,7 +314,7 @@ header.mori-header h1 {
     center / contain no-repeat;
 }
 
-#downloadBtn.mori-fab-primary.is-cancelling::after {
+#downloadBtn.donwl-team-fab-primary.is-cancelling::after {
   background-color: #e74c3c;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'/%3E%3C/svg%3E")
     center / contain no-repeat;
@@ -322,11 +322,11 @@ header.mori-header h1 {
     center / contain no-repeat;
 }
 
-#downloadBtn.mori-fab-primary:hover {
+#downloadBtn.donwl-team-fab-primary:hover {
   opacity: 0.92;
 }
 
-#downloadBtn.mori-fab-primary:active {
+#downloadBtn.donwl-team-fab-primary:active {
   transform: scale(0.95);
 }
 
@@ -335,7 +335,7 @@ header.mori-header h1 {
   display: none !important;
 }
 
-.mori-left-nav {
+.donwl-team-left-nav {
   position: fixed;
   bottom: calc(20px + env(safe-area-inset-bottom));
   left: max(20px, calc((100% - 500px) / 2 + 20px));
@@ -347,8 +347,8 @@ header.mori-header h1 {
 }
 
 /* Hide Home header & bottom-left menu when on sub-pages */
-body[data-page]:not([data-page="home"]) header.mori-header,
-body[data-page]:not([data-page="home"]) .mori-left-nav {
+body[data-page]:not([data-page="home"]) header.donwl-team-header,
+body[data-page]:not([data-page="home"]) .donwl-team-left-nav {
   display: none !important;
 }
 
@@ -381,7 +381,7 @@ body[data-page]:not([data-page="home"]) .app-container {
 
 /* Active download red dot on menu FAB and dropup bubble icon */
 #navDropupBtn,
-.mori-dropup-item[data-jump="bubble"] {
+.donwl-team-dropup-item[data-jump="bubble"] {
   position: relative;
 }
 
@@ -398,7 +398,7 @@ body.has-active-downloads #navDropupBtn::after {
   pointer-events: none;
 }
 
-body.has-active-downloads .mori-dropup-item[data-jump="bubble"]::after {
+body.has-active-downloads .donwl-team-dropup-item[data-jump="bubble"]::after {
   content: "";
   position: absolute;
   top: 6px;
@@ -412,11 +412,11 @@ body.has-active-downloads .mori-dropup-item[data-jump="bubble"]::after {
 }
 
 /* Unread history red dot on top bar History icon */
-.mori-top-bar button[data-i18n-aria="nav-history"] {
+.donwl-team-top-bar button[data-i18n-aria="nav-history"] {
   position: relative;
 }
 
-body.has-unread-history .mori-top-bar button[data-i18n-aria="nav-history"]::after {
+body.has-unread-history .donwl-team-top-bar button[data-i18n-aria="nav-history"]::after {
   content: "";
   position: absolute;
   top: 7px;
@@ -429,7 +429,7 @@ body.has-unread-history .mori-top-bar button[data-i18n-aria="nav-history"]::afte
   pointer-events: none;
 }
 
-.mori-dropup-menu {
+.donwl-team-dropup-menu {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -440,7 +440,7 @@ body.has-unread-history .mori-top-bar button[data-i18n-aria="nav-history"]::afte
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
 }
 
-.mori-dropup-item {
+.donwl-team-dropup-item {
   width: 44px;
   height: 44px;
   border-radius: var(--radius-m);
@@ -454,33 +454,33 @@ body.has-unread-history .mori-top-bar button[data-i18n-aria="nav-history"]::afte
   transition: var(--transition);
 }
 
-.mori-dropup-item:hover {
+.donwl-team-dropup-item:hover {
   background-color: var(--surface-high);
   color: var(--text-main);
 }
 
-.mori-dropup-item.active {
+.donwl-team-dropup-item.active {
   background-color: var(--primary);
   color: var(--on-primary);
 }
 
 /* Sub-page Back Button Row */
-.mori-page-title-row {
+.donwl-team-page-title-row {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.mori-page-back {
+.donwl-team-page-back {
   flex-shrink: 0;
   margin-left: -8px;
 }
 
-.mori-title-back-right {
+.donwl-team-title-back-right {
   justify-content: space-between;
 }
 
-.mori-title-back-right .mori-page-back {
+.donwl-team-title-back-right .donwl-team-page-back {
   margin-left: 0;
   margin-right: -8px;
 }
@@ -495,8 +495,8 @@ body.nav-classic .bottom-nav {
   display: flex !important;
 }
 
-body.nav-classic .mori-left-nav,
-body.nav-classic .mori-top-bar {
+body.nav-classic .donwl-team-left-nav,
+body.nav-classic .donwl-team-top-bar {
   display: none !important;
 }
 
@@ -508,7 +508,7 @@ body.nav-classic[data-page]:not([data-page="home"]) .app-container {
   padding-bottom: calc(92px + env(safe-area-inset-bottom));
 }
 
-body.nav-classic .mori-fab-actions,
+body.nav-classic .donwl-team-fab-actions,
 body.nav-classic .delete-selected-btn {
   bottom: calc(84px + env(safe-area-inset-bottom));
 }
@@ -539,7 +539,7 @@ body.nav-classic.has-unread-history .nav-item[data-page="history"]::after {
   pointer-events: none;
 }
 
-body.nav-classic .mori-page-back {
+body.nav-classic .donwl-team-page-back {
   display: none !important;
 }
 
@@ -557,11 +557,11 @@ body.nav-classic #homePage:not(.hidden) > * {
   display: none;
 }
 
-body.nav-classic .mori-fab-actions {
+body.nav-classic .donwl-team-fab-actions {
   display: none;
 }
 
-body.nav-classic .mori-input-label {
+body.nav-classic .donwl-team-input-label {
   display: none;
 }
 

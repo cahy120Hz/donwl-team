@@ -11,12 +11,12 @@ import androidx.core.app.NotificationCompat;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /** "Download complete / failed" notifications shared by the app and Quick Save. */
-final class MoriNotifications {
+final class DonwlNotifications {
     private static final String CHANNEL_ID = "mori_download_complete";
     private static final String OLD_SHARE_CHANNEL_ID = "mori_download";
     private static final AtomicInteger NEXT_ID = new AtomicInteger(4000);
 
-    private MoriNotifications() {}
+    private DonwlNotifications() {}
 
     private static NotificationManager manager(Context ctx) {
         NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);

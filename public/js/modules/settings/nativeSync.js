@@ -2,7 +2,7 @@
 import { platformVal } from "../core.js";
 
 /**
- * Synchronizes a single Mori setting to Android SharedPreferences for background & share activities
+ * Synchronizes a single Donwl-Team setting to Android SharedPreferences for background & share activities
  */
 export function syncSettingToNative(key, val) {
   if (window.MoriMainBridge?.saveSetting) {

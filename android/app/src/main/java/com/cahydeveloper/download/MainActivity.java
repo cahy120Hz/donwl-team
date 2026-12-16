@@ -211,13 +211,13 @@ public class MainActivity extends BridgeActivity {
                 
                 if (dir == null || !dir.exists()) {
                     File downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
-                    String sub = "Mori";
+                    String sub = "Donwl-Team";
                     if (folder != null && !folder.isEmpty()) {
                         String clean = folder.replaceFirst("^/+", "");
                         if (clean.toLowerCase().startsWith("download/")) {
                             sub = clean.substring(9).replaceFirst("^/+", "");
                         } else if (clean.equalsIgnoreCase("download")) {
-                            sub = "Mori";
+                            sub = "Donwl-Team";
                         } else {
                             sub = "DonwlTeam/" + clean;
                         }
@@ -321,13 +321,13 @@ public class MainActivity extends BridgeActivity {
         @JavascriptInterface
         public void showCompleteNotification(String title, String path) {
             String text = (title != null ? title : getString(R.string.notif_media)) + (path != null ? " · " + path : "");
-            MoriNotifications.showComplete(MainActivity.this, text, createOpenAppPendingIntent());
+            DonwlNotifications.showComplete(MainActivity.this, text, createOpenAppPendingIntent());
         }
 
         @JavascriptInterface
         public void showFailedNotification(String title, String error) {
             String text = (title != null ? title : getString(R.string.notif_media)) + ": " + (error != null ? error : getString(R.string.notif_failed_reason));
-            MoriNotifications.showFailed(MainActivity.this, text, createOpenAppPendingIntent());
+            DonwlNotifications.showFailed(MainActivity.this, text, createOpenAppPendingIntent());
         }
 
         @JavascriptInterface

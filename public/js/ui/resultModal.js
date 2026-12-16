@@ -99,7 +99,7 @@ export function getCleanDirectoryPath(item, rawFile, itemType) {
       ));
 
   if (isPdf) {
-    return localStorage.getItem("mori_pdf_path") || "Download/Mori";
+    return localStorage.getItem("mori_pdf_path") || "Download/Donwl-Team";
   }
 
   const isAudio =
@@ -116,7 +116,7 @@ export function getCleanDirectoryPath(item, rawFile, itemType) {
         item.url.includes("music.apple")));
 
   if (isAudio) {
-    return localStorage.getItem("mori_music_path") || "Music/Mori";
+    return localStorage.getItem("mori_music_path") || "Music/Donwl-Team";
   }
 
   const isPhoto =
@@ -130,13 +130,13 @@ export function getCleanDirectoryPath(item, rawFile, itemType) {
     (item?.url && item.url.includes("pinterest"));
 
   if (isPhoto) {
-    return localStorage.getItem("mori_photo_path") || "Pictures/Mori";
+    return localStorage.getItem("mori_photo_path") || "Pictures/Donwl-Team";
   }
 
   return (
     localStorage.getItem("mori_download_path") ||
     localStorage.getItem("mori_video_path") ||
-    "Download/Mori"
+    "Download/Donwl-Team"
   );
 }
 
@@ -354,7 +354,7 @@ export async function showModal(item, onRedownload) {
         const isActive = i === modalCurrentSlide;
         s.classList.toggle("active", isActive);
         const media = s.querySelector("video, audio");
-        const playerContainer = s.querySelector(".mori-player-container");
+        const playerContainer = s.querySelector(".donwl-team-player-container");
         if (isActive) {
           if (playerContainer && typeof playerContainer._tryAutoPlay === "function") {
             playerContainer._tryAutoPlay();
@@ -376,7 +376,7 @@ export async function showModal(item, onRedownload) {
                     ) {
                       console.warn("Unmuted autoplay restricted, attempting muted:", err);
                       media.muted = true;
-                      const pc = media.closest(".mori-player-container");
+                      const pc = media.closest(".donwl-team-player-container");
                       if (pc) {
                         const unmute = pc.querySelector(".unmute-icon");
                         const mute = pc.querySelector(".mute-icon");
@@ -499,7 +499,7 @@ export async function showModal(item, onRedownload) {
         if (
           target.closest("input") ||
           target.closest("button") ||
-          target.closest(".mori-player-controls") ||
+          target.closest(".donwl-team-player-controls") ||
           target.closest(".custom-controls") ||
           target.closest(".player-control-btn") ||
           target.closest(".timeline-container") ||
@@ -625,7 +625,7 @@ export async function showModal(item, onRedownload) {
     }
 
     if (redownloadBtn) {
-      const isLocalToolItem = typeof item.url === "string" && item.url.startsWith("mori-tool:");
+      const isLocalToolItem = typeof item.url === "string" && item.url.startsWith("donwl-team-tool:");
       if (isLocalToolItem) {
         redownloadBtn.classList.add("hidden");
       } else {

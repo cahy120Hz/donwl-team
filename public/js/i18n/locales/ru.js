@@ -1,5 +1,5 @@
 export default {
-  "about-text": "Donwl Team — быстрый локальный загрузчик медиа для 18+ платформ (TikTok, Instagram, YouTube, SoundCloud, Weibo и др.) с офлайн-историей, галереей и инструментами. Автор: coflyn.<br><br>Примечание: длинные видео (30+ мин, например YouTube или Bilibili) могут скачиваться очень медленно или не загрузиться из-за ограничений памяти.",
+  "about-text": "Donwl Team — быстрый локальный загрузчик медиа для 18+ платформ (TikTok, Instagram, YouTube, SoundCloud, Weibo и др.) с офлайн-историей, галереей и инструментами. Автор: cahy144hz.<br><br>Примечание: длинные видео (30+ мин, например YouTube или Bilibili) могут скачиваться очень медленно или не загрузиться из-за ограничений памяти.",
   "anim-fast": "Быстро",
   "anim-normal": "Нормально",
   "anim-off": "Выкл",
@@ -412,7 +412,7 @@ export default {
   "share-err-failed": "Не удалось разобрать ссылку.",
   "share-err-no-links": "Ссылки для скачивания не найдены.",
   "share-err-unsupported": "Неподдерживаемая ссылка платформы.",
-  "share-msg": "Попробуйте Donwl Team — классное приложение для загрузки медиа откуда угодно! https://github.com/coflyn/Donwl Team",
+  "share-msg": "Попробуйте Donwl Team — классное приложение для загрузки медиа откуда угодно! https://github.com/cahy120Hz/donwl-team",
   "share-panel-sub": "Настройка и загрузка медиа",
   "share-panel-title": "Donwl Team Быстрое сохранение",
   "sound-chime": "Колокольчик",

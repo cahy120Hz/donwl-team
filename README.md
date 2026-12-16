@@ -1,52 +1,52 @@
 <p align="center">
-  <img src="assets/icon.png" width="128" alt="Mori Logo">
+  <img src="assets/icon.png" width="128" alt="Donwl-Team Logo">
 </p>
 
-<h1 align="center">Mori</h1>
+<h1 align="center">Donwl-Team</h1>
 <p align="center"><em>Save anything, from anywhere.</em></p>
 <p align="center"><strong>English</strong> · <a href="translations/README-zh-CN.md">简体中文</a> · <a href="translations/README-id.md">Bahasa Indonesia</a> · <a href="translations/README-es.md">Español</a></p>
 
 <p align="center">
   <img src="https://shieldcn.dev/badge/Version-v4.8.0.svg" alt="Version">
-  <a href="https://www.npmjs.com/package/@coflyn/mori"><img src="https://shieldcn.dev/npm/@coflyn/mori.svg" alt="NPM Version"></a>
-  <img src="https://shieldcn.dev/github/downloads/coflyn/Mori.svg" alt="Downloads">
-  <img src="https://shieldcn.dev/github/stars/coflyn/Mori.svg" alt="Stars">
-  <img src="https://shieldcn.dev/github/license/coflyn/Mori.svg" alt="License">
+  <a href="https://www.npmjs.com/package/@cahy120Hz/donwl-team"><img src="https://shieldcn.dev/npm/@cahy120Hz/donwl-team.svg" alt="NPM Version"></a>
+  <img src="https://shieldcn.dev/github/downloads/cahy120Hz/donwl-team.svg" alt="Downloads">
+  <img src="https://shieldcn.dev/github/stars/cahy120Hz/donwl-team.svg" alt="Stars">
+  <img src="https://shieldcn.dev/github/license/cahy120Hz/donwl-team.svg" alt="License">
   <img src="https://shieldcn.dev/badge/Platform-Android%20%7C%20iOS%20%7C%20CLI.svg" alt="Platform">
   <a href="https://whatsapp.com/channel/0029VbDXoqs6mYPSVp4UcT2A"><img src="https://shieldcn.dev/badge/WhatsApp-Channel.svg?icon=whatsapp" alt="WhatsApp Channel"></a>
 </p>
 
 <div align="center">
 
-Save videos, photos, and audio from 18 platforms with built-in media tools. No watermarks, accounts, or tracking by Mori. Some platforms are processed by third-party download services, listed in [PRIVACY.md](PRIVACY.md).
+Save videos, photos, and audio from 18 platforms with built-in media tools. No watermarks, accounts, or tracking by Donwl-Team. Some platforms are processed by third-party download services, listed in [PRIVACY.md](PRIVACY.md).
 
 </div>
 
 ## Screenshots
 
 <p align="center">
-  <img src="assets/preview-1.webp" width="49%" alt="Mori preview 1">
-  <img src="assets/preview-2.webp" width="49%" alt="Mori preview 2">
+  <img src="assets/preview-1.webp" width="49%" alt="Donwl-Team preview 1">
+  <img src="assets/preview-2.webp" width="49%" alt="Donwl-Team preview 2">
 </p>
 <p align="center">
-  <img src="assets/preview-3.webp" width="49%" alt="Mori preview 3">
-  <img src="assets/preview-4.webp" width="49%" alt="Mori preview 4">
+  <img src="assets/preview-3.webp" width="49%" alt="Donwl-Team preview 3">
+  <img src="assets/preview-4.webp" width="49%" alt="Donwl-Team preview 4">
 </p>
 <p align="center">
-  <img src="assets/preview-5.webp" width="49%" alt="Mori preview 5">
-  <img src="assets/preview-6.webp" width="49%" alt="Mori preview 6">
+  <img src="assets/preview-5.webp" width="49%" alt="Donwl-Team preview 5">
+  <img src="assets/preview-6.webp" width="49%" alt="Donwl-Team preview 6">
 </p>
 <p align="center">
-  <img src="assets/preview-7.webp" width="49%" alt="Mori preview 7">
-  <img src="assets/preview-8.webp" width="49%" alt="Mori preview 8">
+  <img src="assets/preview-7.webp" width="49%" alt="Donwl-Team preview 7">
+  <img src="assets/preview-8.webp" width="49%" alt="Donwl-Team preview 8">
 </p>
 <p align="center">
-  <img src="assets/preview-9.webp" width="49%" alt="Mori preview 9">
-  <img src="assets/preview-10.webp" width="49%" alt="Mori preview 10">
+  <img src="assets/preview-9.webp" width="49%" alt="Donwl-Team preview 9">
+  <img src="assets/preview-10.webp" width="49%" alt="Donwl-Team preview 10">
 </p>
 <p align="center">
-  <img src="assets/preview-11.webp" width="49%" alt="Mori preview 11">
-  <img src="assets/preview-12.webp" width="49%" alt="Mori preview 12">
+  <img src="assets/preview-11.webp" width="49%" alt="Donwl-Team preview 11">
+  <img src="assets/preview-12.webp" width="49%" alt="Donwl-Team preview 12">
 </p>
 
 ---
@@ -55,7 +55,7 @@ Save videos, photos, and audio from 18 platforms with built-in media tools. No w
 
 1. [How to use](#how-to-use)
 2. [Download and installation](#download-and-installation)
-3. [Mori CLI (Terminal)](#mori-cli-terminal)
+3. [Donwl-Team CLI (Terminal)](#donwl-team-cli-terminal)
 4. [Features](#features)
 5. [Built-in tools suite](#built-in-tools-suite)
 6. [Supported platforms & scraper engines](#supported-platforms--scraper-engines)
@@ -71,65 +71,65 @@ Save videos, photos, and audio from 18 platforms with built-in media tools. No w
 Download media in three steps:
 
 1. Copy a video, photo, or music link from any supported app.
-2. Open Mori. The app reads the clipboard automatically, or tap the Paste button (bottom right) and then Analyze. On Android, you can also tap Share on any post and select Mori.
+2. Open Donwl-Team. The app reads the clipboard automatically, or tap the Paste button (bottom right) and then Analyze. On Android, you can also tap Share on any post and select Donwl-Team.
 3. Choose your quality or format and tap Download. Files save directly to your gallery or music folder.
 
 ## Download and installation
 
-Pre-compiled packages are available on [GitHub Releases](https://github.com/coflyn/Mori/releases) and [npm](https://www.npmjs.com/package/@coflyn/mori).
+Pre-compiled packages are available on [GitHub Releases](https://github.com/cahy120Hz/donwl-team/releases) and [npm](https://www.npmjs.com/package/@cahy120Hz/donwl-team).
 
 | Platform | Package | Guide |
 | :--- | :--- | :--- |
-| <img src="https://cdn.simpleicons.org/android/3DDC84" width="16" /> Android | `Mori v...apk` | [Installation & Play Protect Guide](GUIDE.md#android-installation--troubleshooting) |
-| <img src="https://cdn.simpleicons.org/apple/000000" width="16" /> iOS | `Mori v...ipa` | [AltStore / TrollStore Sideloading](GUIDE.md#ios-sideloading-guide) |
-| <img src="https://cdn.simpleicons.org/npm/CB3837" width="16" /> CLI (Desktop & Server) | `npx @coflyn/mori`<br>`npm install -g @coflyn/mori` | [Mori CLI Guide](#mori-cli-terminal) |
+| <img src="https://cdn.simpleicons.org/android/3DDC84" width="16" /> Android | `Donwl-Team v...apk` | [Installation & Play Protect Guide](GUIDE.md#android-installation--troubleshooting) |
+| <img src="https://cdn.simpleicons.org/apple/000000" width="16" /> iOS | `Donwl-Team v...ipa` | [AltStore / TrollStore Sideloading](GUIDE.md#ios-sideloading-guide) |
+| <img src="https://cdn.simpleicons.org/npm/CB3837" width="16" /> CLI (Desktop & Server) | `npx @cahy120Hz/donwl-team`<br>`npm install -g @cahy120Hz/donwl-team` | [Donwl-Team CLI Guide](#donwl-team-cli-terminal) |
 
 > For installation steps and troubleshooting, read the [User Guide (GUIDE.md)](GUIDE.md).
 
-> Note: Standalone desktop GUI apps were replaced by the Mori CLI (`@coflyn/mori`) for direct terminal use and simpler updates without OS security prompts.
+> Note: Standalone desktop GUI apps were replaced by the Donwl-Team CLI (`@cahy120Hz/donwl-team`) for direct terminal use and simpler updates without OS security prompts.
 
 ---
 
-## Mori CLI (Terminal)
+## Donwl-Team CLI (Terminal)
 
-Mori also runs directly in your terminal:
+Donwl-Team also runs directly in your terminal:
 
 <p align="center">
-  <img src="assets/cli.webp" width="85%" alt="Mori CLI Preview">
+  <img src="assets/cli.webp" width="85%" alt="Donwl-Team CLI Preview">
 </p>
 
 ```bash
 # Run directly without installation
-npx @coflyn/mori
+npx @cahy120Hz/donwl-team
 
 # Download any link directly
-npx @coflyn/mori <URL>
+npx @cahy120Hz/donwl-team <URL>
 
 # Download audio stream only (MP3)
-npx @coflyn/mori <URL> -a
+npx @cahy120Hz/donwl-team <URL> -a
 
 # Compile photo album directly into PDF
-npx @coflyn/mori <URL> -p
+npx @cahy120Hz/donwl-team <URL> -p
 ```
 
 Or install globally:
 
 ```bash
-npm install -g @coflyn/mori
-mori
+npm install -g @cahy120Hz/donwl-team
+donwl-team
 ```
 
 CLI features:
 - Interactive terminal prompts with arrow-key navigation and slash commands (`/history`, `/play <num>`, `/delete <num>`, `/config`, `/stats`, `/update`, `/clear`).
 - Automatic version check on launch alerts you when a newer release is published on npm.
 - Concurrent downloads for photo carousels and albums with in-place progress bars.
-- In-CLI updates via `mori --update` or `/update`.
+- In-CLI updates via `donwl-team --update` or `/update`.
 - See the [CLI documentation (cli/README.md)](cli/README.md) for full commands and flags.
 
 ## Features
 
 - Downloads watermark-free videos, photos, and audio from 18 platforms (TikTok, Instagram, YouTube, Twitter/X, Spotify, Apple Music, SoundCloud, Pinterest, Facebook, Threads, Bandcamp, Pixiv, Bilibili, Douyin, RedNote, Weibo, Reddit, TeraBox).
-- Pasted Chinese cloud-drive captions (Quark, UC, Baidu, Xunlei, 115, 123, Lanzou, Aliyun, and similar) keep the link and extraction code. Mori does not download those drives yet.
+- Pasted Chinese cloud-drive captions (Quark, UC, Baidu, Xunlei, 115, 123, Lanzou, Aliyun, and similar) keep the link and extraction code. Donwl-Team does not download those drives yet.
 - Clean Home screen: paste a link, preview the result, rename the title inline, and download, with Gallery, Tools, and the download manager one tap away from the bottom menu.
 - Built-in media tools including a video compressor, FPS converter, offline audio extractor, image converter, PDF compressor, Images to PDF, PDF to Images, browser stream sniffer, link resolver, username availability checker, and anime scene search.
 - In-app APK updates directly through GitHub Releases with localized changelogs.
@@ -152,7 +152,7 @@ CLI features:
 - Diagnostics page with endpoint health checks for every scraper and a copyable report.
 - Background downloads with wake-lock support.
 - Available in 11 languages (English, Indonesian, Japanese, Korean, Simplified Chinese, Arabic & Kurdish with RTL layout, Russian, Tagalog, Hindi, Spanish).
-- No accounts, ads, or tracking, and no Mori server. [PRIVACY.md](PRIVACY.md) lists which links go to third-party services.
+- No accounts, ads, or tracking, and no Donwl-Team server. [PRIVACY.md](PRIVACY.md) lists which links go to third-party services.
 
 ---
 
@@ -224,10 +224,10 @@ To set up the development environment, contribute translations, or build locally
 ### Project Structure
 
 ```
-Mori/
+Donwl-Team/
 ├── android/                    # Capacitor Android native project
 │   ├── app/src/main/
-│   │   ├── java/com/mori/downloader/
+│   │   ├── java/com/donwl-team/downloader/
 │   │   │   ├── DownloadForegroundService.java # Background download persistent service & wake-lock
 │   │   │   ├── MainActivity.java   # Main Activity + native HTTP bridge & frame extractor
 │   │   │   └── ShareActivity.java  # Native Quick Save Share overlay & MediaStore indexer
@@ -346,33 +346,33 @@ Scrapers are bundled into `public/js/scrapers/bundle.js` using esbuild as an IIF
 
 ## Disclaimer
 
-- Personal and educational use only: Mori is intended for personal media archiving and research. Users are responsible for complying with local copyright laws and the terms of service of each platform.
-- No media hosting: Mori does not host, cache, or redistribute media files on external servers. All downloads execute directly on the user's device.
-- Upstream services: Mori queries public web endpoints. If you operate an upstream service and want an endpoint removed, open a GitHub issue or contact riazrepo@gmail.com.
+- Personal and educational use only: Donwl-Team is intended for personal media archiving and research. Users are responsible for complying with local copyright laws and the terms of service of each platform.
+- No media hosting: Donwl-Team does not host, cache, or redistribute media files on external servers. All downloads execute directly on the user's device.
+- Upstream services: Donwl-Team queries public web endpoints. If you operate an upstream service and want an endpoint removed, open a GitHub issue or contact riazrepo@gmail.com.
 
 ---
 
 ## License
 
-Mori is licensed under the [GNU General Public License v3.0 (GPL-3.0)](LICENSE).
+Donwl-Team is licensed under the [GNU General Public License v3.0 (GPL-3.0)](LICENSE).
 
 - Anyone modifying or redistributing this software must release the complete corresponding source code under GPL-3.0.
-- Commercial redistribution, rebranding, or distributing closed-source builds of Mori without adhering to GPL-3.0 is not permitted.
-- The Mori name and project logo belong to the original author. Derivative projects must use distinct branding.
+- Commercial redistribution, rebranding, or distributing closed-source builds of Donwl-Team without adhering to GPL-3.0 is not permitted.
+- The Donwl-Team name and project logo belong to the original author. Derivative projects must use distinct branding.
 
 ---
 
 ## Star History
 
 <p align="center">
-  <a href="https://star-history.com/#coflyn/Mori&Date">
-    <img src="https://api.star-history.com/svg?repos=coflyn/Mori&type=Date" alt="Star History Chart" width="100%" />
+  <a href="https://star-history.com/#cahy120Hz/donwl-team&Date">
+    <img src="https://api.star-history.com/svg?repos=cahy120Hz/donwl-team&type=Date" alt="Star History Chart" width="100%" />
   </a>
 </p>
 
 ---
 
-Developed by coflyn.  
+Developed by cahy144hz.  
 WhatsApp Channel: https://whatsapp.com/channel/0029VbDXoqs6mYPSVp4UcT2A  
-GitHub: https://github.com/coflyn  
+GitHub: https://github.com/cahy144hz  
 Instagram: @\_coflyn

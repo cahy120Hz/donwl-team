@@ -1,5 +1,5 @@
 export default {
-  "about-text": "Donwl Team adalah pengunduh media lokal yang cepat dan mendukung 18+ platform (TikTok, Instagram, YouTube, SoundCloud, Weibo, dll.) lengkap dengan History offline, Gallery, dan Tools. Dibuat oleh coflyn.<br><br>Catatan: Video berdurasi panjang (30+ menit, seperti YouTube atau Bilibili) bisa sangat lambat atau gagal/tidak sanggup diunduh karena keterbatasan memori perangkat & HTTP single-request.",
+  "about-text": "Donwl Team adalah pengunduh media lokal yang cepat dan mendukung 18+ platform (TikTok, Instagram, YouTube, SoundCloud, Weibo, dll.) lengkap dengan History offline, Gallery, dan Tools. Dibuat oleh cahy144hz.<br><br>Catatan: Video berdurasi panjang (30+ menit, seperti YouTube atau Bilibili) bisa sangat lambat atau gagal/tidak sanggup diunduh karena keterbatasan memori perangkat & HTTP single-request.",
   "anim-fast": "Cepat",
   "anim-normal": "Normal",
   "anim-off": "Mati",
@@ -416,7 +416,7 @@ export default {
   "share-err-failed": "Gagal memproses tautan.",
   "share-err-no-links": "Tidak ada tautan unduhan ditemukan.",
   "share-err-unsupported": "Tautan platform tidak didukung.",
-  "share-msg": "Cobain Donwl Team, aplikasi keren untuk mengunduh media dari mana saja! https://github.com/coflyn/Donwl Team",
+  "share-msg": "Cobain Donwl Team, aplikasi keren untuk mengunduh media dari mana saja! https://github.com/cahy120Hz/donwl-team",
   "share-panel-sub": "Konfigurasi & unduh media",
   "share-panel-title": "Donwl Team Simpan Cepat",
   "sound-chime": "Modern Chime",

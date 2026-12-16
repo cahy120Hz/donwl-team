@@ -1,5 +1,5 @@
 name: 🐛 Bug Report
-description: Report a broken scraper, UI bug, or crash in Mori
+description: Report a broken scraper, UI bug, or crash in Donwl-Team
 labels: ["bug"]
 body:
   - type: markdown
@@ -20,7 +20,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Mori Version & OS
+      label: Donwl-Team Version & OS
       description: e.g. v4.8.0, Android 14, iOS 17, or OS for CLI (macOS, Linux, Windows)
       placeholder: v4.8.0
     validations:

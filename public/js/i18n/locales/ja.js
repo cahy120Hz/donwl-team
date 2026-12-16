@@ -1,6 +1,6 @@
  export default {
   "about-text":
-    "Donwl Team は 18 以上のプラットフォーム（TikTok、Instagram、YouTube、SoundCloud、Weibo など）に対応した高速なローカルメディアダウンローダーです。coflyn 制作。<br><br>注意：30分以上の長時間動画（YouTubeやBilibiliなど）は端末メモリや単一リクエストの制限により非常に遅くなるか失敗する場合があります。",
+    "Donwl Team は 18 以上のプラットフォーム（TikTok、Instagram、YouTube、SoundCloud、Weibo など）に対応した高速なローカルメディアダウンローダーです。cahy144hz 制作。<br><br>注意：30分以上の長時間動画（YouTubeやBilibiliなど）は端末メモリや単一リクエストの制限により非常に遅くなるか失敗する場合があります。",
   "anim-fast": "速い",
   "anim-normal": "普通",
   "anim-off": "オフ",
@@ -436,7 +436,7 @@
   "share-err-no-links": "ダウンロードリンクが見つかりませんでした。",
   "share-err-unsupported": "サポートされていないプラットフォームのリンクです。",
   "share-msg":
-    "どこからでもメディアをダウンロードできる素晴らしいアプリ、Moriをチェックしてください！ https://github.com/coflyn/Donwl Team",
+    "どこからでもメディアをダウンロードできる素晴らしいアプリ、Moriをチェックしてください！ https://github.com/cahy120Hz/donwl-team",
   "share-panel-sub": "メディアの設定とダウンロード",
   "share-panel-title": "Donwl Team クイック保存",
   "sound-chime": "モダンチャイム",

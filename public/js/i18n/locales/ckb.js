@@ -1,5 +1,5 @@
 export default {
-  "about-text": "Donwl Team دابەزێنەرێکی خێرای ناوخۆییە بۆ زیاتر لە ١٨ پلاتفۆرم (TikTok، Instagram، YouTube، SoundCloud، Weibo و هتد) لەگەڵ مێژووی ئۆفلاین، گەلەری و ئامرازەکان. لەلایەن coflyn دروست کراوە.<br><br>تێبینی: ڤیدیۆ درێژەکان (٣٠+ خولەک وەک YouTube یان Bilibili) لەوانەیە زۆر هێواش بن یان سەرکەوتوو نەبن بەهۆی سنووری بیرگەی ئامێر.",
+  "about-text": "Donwl Team دابەزێنەرێکی خێرای ناوخۆییە بۆ زیاتر لە ١٨ پلاتفۆرم (TikTok، Instagram، YouTube، SoundCloud، Weibo و هتد) لەگەڵ مێژووی ئۆفلاین، گەلەری و ئامرازەکان. لەلایەن cahy144hz دروست کراوە.<br><br>تێبینی: ڤیدیۆ درێژەکان (٣٠+ خولەک وەک YouTube یان Bilibili) لەوانەیە زۆر هێواش بن یان سەرکەوتوو نەبن بەهۆی سنووری بیرگەی ئامێر.",
   "anim-fast": "خێرا",
   "anim-normal": "ئاسایی",
   "anim-off": "کوژاوە",
@@ -385,7 +385,7 @@ export default {
   "share-err-failed": "شیکردنەوەی لینک سەرکەوتوو نەبوو.",
   "share-err-no-links": "هیچ لینکێکی دابەزاندن نەدۆزرایەوە.",
   "share-err-unsupported": "لینکی پلاتفۆرمی پشتگیرینەکراو.",
-  "share-msg": "سەیری مۆری بکە، ئەپێکی ناوازەیە بۆ دابەزاندنی میدیا لە هەر شوێنێکەوە! https://github.com/coflyn/Donwl Team",
+  "share-msg": "سەیری مۆری بکە، ئەپێکی ناوازەیە بۆ دابەزاندنی میدیا لە هەر شوێنێکەوە! https://github.com/cahy120Hz/donwl-team",
   "share-panel-sub": "میدیا ڕێکبخە و دایبەزێنە",
   "share-panel-title": "پاشەکەوتی خێرای مۆری",
   "sound-chime": "زەنگی مۆدێرن",

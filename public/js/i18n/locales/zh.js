@@ -1,5 +1,5 @@
 export default {
-  "about-text": "Donwl Team 是一款快速且本地优先的媒体下载器，支持 18+ 平台（TikTok、Instagram、YouTube、SoundCloud、微博等），自带离线历史、相册与工具。由 coflyn 开发。<br><br>提示：30 分钟以上的长视频（如 YouTube 或 Bilibili）因设备内存和单次请求限制，下载可能很慢或失败。",
+  "about-text": "Donwl Team 是一款快速且本地优先的媒体下载器，支持 18+ 平台（TikTok、Instagram、YouTube、SoundCloud、微博等），自带离线历史、相册与工具。由 cahy144hz 开发。<br><br>提示：30 分钟以上的长视频（如 YouTube 或 Bilibili）因设备内存和单次请求限制，下载可能很慢或失败。",
   "anim-fast": "快速",
   "anim-normal": "正常",
   "anim-off": "关闭",
@@ -416,7 +416,7 @@ export default {
   "share-err-failed": "解析链接失败。",
   "share-err-no-links": "未找到下载链接。",
   "share-err-unsupported": "不支持的平台链接。",
-  "share-msg": "快来看看 Donwl Team，这是一款超棒的媒体下载应用！https://github.com/coflyn/Donwl Team",
+  "share-msg": "快来看看 Donwl Team，这是一款超棒的媒体下载应用！https://github.com/cahy120Hz/donwl-team",
   "share-panel-sub": "配置并下载媒体",
   "share-panel-title": "Donwl Team 快速保存",
   "sound-chime": "清脆风铃",

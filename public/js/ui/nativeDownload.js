@@ -237,7 +237,7 @@ async function runNativeDownload(
   const isMultiDownload =
     window._moriPlaylistDownloading || window._moriActiveDownloadsCount > 1;
 
-  let effectiveTitle = title || "Mori Media";
+  let effectiveTitle = title || "Donwl-Team Media";
   const dlId = `dl_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
   let itemCancelled = false;
   let progressListener = null;
@@ -443,16 +443,16 @@ async function runNativeDownload(
       ? window.MoriMainBridge.hasAllFilesPermission()
       : true;
 
-    const defaultVideoFolder = "Download/Mori";
-    const defaultMusicFolder = isAndroid ? "Download/Mori/Music" : "Music/Mori";
+    const defaultVideoFolder = "Download/Donwl-Team";
+    const defaultMusicFolder = isAndroid ? "Download/Donwl-Team/Music" : "Music/Donwl-Team";
 
     let targetFolder = isAudio
       ? (rawMusicFolder || defaultMusicFolder)
       : (rawVideoFolder || defaultVideoFolder);
 
-    if (targetFolder === "Mori") {
+    if (targetFolder === "Donwl-Team") {
       targetFolder = defaultVideoFolder;
-    } else if (targetFolder === "Mori/Music") {
+    } else if (targetFolder === "Donwl-Team/Music") {
       targetFolder = defaultMusicFolder;
     }
 
@@ -461,10 +461,10 @@ async function runNativeDownload(
       (isAudio ? defaultMusicFolder : defaultVideoFolder);
 
     // Android Scoped Storage fallback:
-    // If All Files Access is not granted, automatically save into Download/Mori default
+    // If All Files Access is not granted, automatically save into Download/Donwl-Team default
     if (isAndroid && !hasAllFiles) {
       if (!targetFolder.toLowerCase().startsWith("download")) {
-        targetFolder = isAudio ? "Download/Mori/Music" : "Download/Mori";
+        targetFolder = isAudio ? "Download/Donwl-Team/Music" : "Download/Donwl-Team";
       }
     }
 

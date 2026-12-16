@@ -33,16 +33,16 @@ export function formatPathDisplay(pathStr) {
 
 export let customPath = (() => {
   const p = localStorage.getItem("mori_download_path");
-  if (!p || p === "Mori") return "Download/Mori";
+  if (!p || p === "Donwl-Team") return "Download/Donwl-Team";
   return normalizeSavedPath(p);
 })();
 
 export let customMusicPath = (() => {
   const p = localStorage.getItem("mori_music_path");
-  if (!p || p === "Mori/Music" || p === "Music/Mori") {
+  if (!p || p === "Donwl-Team/Music" || p === "Music/Donwl-Team") {
     const isAndroid = window.Capacitor?.getPlatform?.() === "android";
-    if (isAndroid) return "Download/Mori/Music";
-    return p || "Music/Mori";
+    if (isAndroid) return "Download/Donwl-Team/Music";
+    return p || "Music/Donwl-Team";
   }
   return normalizeSavedPath(p);
 })();
@@ -85,8 +85,8 @@ export async function updateStorageInfo() {
     let totalSize = 0;
     if (Filesystem) {
       totalSize += await getFolderSize("", "CACHE");
-      const vPath = customPath || "Download/Mori";
-      const mPath = customMusicPath || "Music/Mori";
+      const vPath = customPath || "Download/Donwl-Team";
+      const mPath = customMusicPath || "Music/Donwl-Team";
       const primaryV = await getFolderSize(vPath, "EXTERNAL_STORAGE");
       const legacyV = await getFolderSize(vPath, "EXTERNAL");
       totalSize += Math.max(primaryV, legacyV);
@@ -188,21 +188,21 @@ export function initStorageSettings() {
       chip.textContent = granted
         ? (lang["status-granted"] || "Granted")
         : (lang["status-not-granted"] || "Not Granted");
-      chip.className = "mori-status-chip " + (granted ? "granted" : "warning");
+      chip.className = "donwl-team-status-chip " + (granted ? "granted" : "warning");
     }
 
-    // If permission is revoked / not granted, immediately fallback any outside path to Download/Mori
+    // If permission is revoked / not granted, immediately fallback any outside path to Download/Donwl-Team
     if (!granted) {
       let changed = false;
       const currentVideo = (localStorage.getItem("mori_download_path") || customPath || "").trim();
       if (
         currentVideo &&
         !currentVideo.toLowerCase().startsWith("download") &&
-        currentVideo !== "Mori"
+        currentVideo !== "Donwl-Team"
       ) {
-        customPath = "Download/Mori";
-        localStorage.setItem("mori_download_path", "Download/Mori");
-        if (pathVal) pathVal.textContent = formatPathDisplay("Download/Mori");
+        customPath = "Download/Donwl-Team";
+        localStorage.setItem("mori_download_path", "Download/Donwl-Team");
+        if (pathVal) pathVal.textContent = formatPathDisplay("Download/Donwl-Team");
         changed = true;
       }
 
@@ -210,11 +210,11 @@ export function initStorageSettings() {
       if (
         currentMusic &&
         !currentMusic.toLowerCase().startsWith("download") &&
-        currentMusic !== "Mori/Music"
+        currentMusic !== "Donwl-Team/Music"
       ) {
-        customMusicPath = "Download/Mori/Music";
-        localStorage.setItem("mori_music_path", "Download/Mori/Music");
-        if (musicPathVal) musicPathVal.textContent = formatPathDisplay("Download/Mori/Music");
+        customMusicPath = "Download/Donwl-Team/Music";
+        localStorage.setItem("mori_music_path", "Download/Donwl-Team/Music");
+        if (musicPathVal) musicPathVal.textContent = formatPathDisplay("Download/Donwl-Team/Music");
         changed = true;
       }
 
@@ -246,16 +246,16 @@ export function initStorageSettings() {
   // Helper for preset chips
   const getVideoPresets = () => {
     if (isAndroid) {
-      return ["Download/Mori", "Movies/Mori", "DCIM/Mori", "Download"];
+      return ["Download/Donwl-Team", "Movies/Donwl-Team", "DCIM/Donwl-Team", "Download"];
     }
-    return ["Mori", "Videos"];
+    return ["Donwl-Team", "Videos"];
   };
 
   const getMusicPresets = () => {
     if (isAndroid) {
-      return ["Download/Mori/Music", "Music/Mori", "Download/Mori"];
+      return ["Download/Donwl-Team/Music", "Music/Donwl-Team", "Download/Donwl-Team"];
     }
-    return ["Music", "Mori/Music"];
+    return ["Music", "Donwl-Team/Music"];
   };
 
   // 3. Video Download Path Picker
@@ -287,9 +287,9 @@ export function initStorageSettings() {
          ${permBannerHtml}
          <div class="path-input-wrapper">
            <span class="path-label-sm">${lang["label-custom-directory"] || "Target Directory"}</span>
-           <div class="mori-input-with-icon">
+           <div class="donwl-team-input-with-icon">
              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
-             <input type="text" id="customPathInput" class="mori-input-noborder" value="${customPath}" placeholder="e.g. Movies/Mori" spellcheck="false" autocomplete="off">
+             <input type="text" id="customPathInput" class="donwl-team-input-noborder" value="${customPath}" placeholder="e.g. Movies/Donwl-Team" spellcheck="false" autocomplete="off">
            </div>
          </div>
          <span class="path-label-sm">${lang["label-path-presets"] || "Presets"}</span>
@@ -311,10 +311,10 @@ export function initStorageSettings() {
             : true;
 
           if (isAndroid && !hasPerm && !newPath.toLowerCase().startsWith("download")) {
-            showToast(lang["desc-all-files-access"] || "All Files Access required. Reverted to Download/Mori.");
-            customPath = "Download/Mori";
-            localStorage.setItem("mori_download_path", "Download/Mori");
-            if (pathVal) pathVal.textContent = formatPathDisplay("Download/Mori");
+            showToast(lang["desc-all-files-access"] || "All Files Access required. Reverted to Download/Donwl-Team.");
+            customPath = "Download/Donwl-Team";
+            localStorage.setItem("mori_download_path", "Download/Donwl-Team");
+            if (pathVal) pathVal.textContent = formatPathDisplay("Download/Donwl-Team");
           } else {
             customPath = newPath;
             localStorage.setItem("mori_download_path", newPath);
@@ -371,7 +371,7 @@ export function initStorageSettings() {
 
       document.getElementById("resetPathBtn")?.addEventListener("click", () => {
         if (input) {
-          input.value = isAndroid ? "Download/Mori" : "Movies/Mori";
+          input.value = isAndroid ? "Download/Donwl-Team" : "Movies/Donwl-Team";
           updateActiveChips();
           input.focus();
         }
@@ -412,9 +412,9 @@ export function initStorageSettings() {
          ${permBannerHtml}
          <div class="path-input-wrapper">
            <span class="path-label-sm">${lang["label-custom-directory"] || "Target Directory"}</span>
-           <div class="mori-input-with-icon">
+           <div class="donwl-team-input-with-icon">
              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
-             <input type="text" id="customMusicPathInput" class="mori-input-noborder" value="${customMusicPath}" placeholder="e.g. Music/Mori" spellcheck="false" autocomplete="off">
+             <input type="text" id="customMusicPathInput" class="donwl-team-input-noborder" value="${customMusicPath}" placeholder="e.g. Music/Donwl-Team" spellcheck="false" autocomplete="off">
            </div>
          </div>
          <span class="path-label-sm">${lang["label-path-presets"] || "Presets"}</span>
@@ -436,10 +436,10 @@ export function initStorageSettings() {
             : true;
 
           if (isAndroid && !hasPerm && !newPath.toLowerCase().startsWith("download")) {
-            showToast(lang["desc-all-files-access"] || "All Files Access required. Reverted to Download/Mori.");
-            customMusicPath = "Download/Mori/Music";
-            localStorage.setItem("mori_music_path", "Download/Mori/Music");
-            if (musicPathVal) musicPathVal.textContent = formatPathDisplay("Download/Mori/Music");
+            showToast(lang["desc-all-files-access"] || "All Files Access required. Reverted to Download/Donwl-Team.");
+            customMusicPath = "Download/Donwl-Team/Music";
+            localStorage.setItem("mori_music_path", "Download/Donwl-Team/Music");
+            if (musicPathVal) musicPathVal.textContent = formatPathDisplay("Download/Donwl-Team/Music");
           } else {
             customMusicPath = newPath;
             localStorage.setItem("mori_music_path", newPath);
@@ -496,7 +496,7 @@ export function initStorageSettings() {
 
       document.getElementById("resetMusicPathBtn")?.addEventListener("click", () => {
         if (input) {
-          input.value = "Music/Mori";
+          input.value = "Music/Donwl-Team";
           updateActiveChips();
           input.focus();
         }
