@@ -741,5 +741,16 @@ export default {
   "label-lock-scope": "锁定范围",
   "lock-scope-both": "相册与历史",
   "lock-scope-gallery": "仅相册",
-  "lock-scope-history": "仅历史"
+  "lock-scope-history": "仅历史",
+  "glass-neo-liquid": "Neo × Liquid (Default)",
+  "glass-neo": "Neo-Brutalism",
+  "label-bg-video": "Video Background (15s)",
+  "btn-upload-bg-video": "Choose Video",
+  "btn-reset-bg-video": "Default",
+  "toast-bg-video-updated": "Custom background video applied!",
+  "toast-bg-video-reset": "Background video reset to default",
+  "tool-scraperhub-title": "Scraper Hub & Studio (57+)",
+  "tool-scraperhub-desc": "ML/FF/GitHub Stalker, TempMail, Canvas Studio & 57 Scraper Modules",
+  "smart-clip-detected": "Link detected",
+  "smart-clip-action": "Paste & Analyze",
 };

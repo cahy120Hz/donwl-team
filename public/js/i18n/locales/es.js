@@ -741,5 +741,16 @@ export default {
   "label-lock-scope": "Alcance del bloqueo",
   "lock-scope-both": "Galería e Historial",
   "lock-scope-gallery": "Solo Galería",
-  "lock-scope-history": "Solo Historial"
+  "lock-scope-history": "Solo Historial",
+  "glass-neo-liquid": "Neo × Liquid (Default)",
+  "glass-neo": "Neo-Brutalism",
+  "label-bg-video": "Video Background (15s)",
+  "btn-upload-bg-video": "Choose Video",
+  "btn-reset-bg-video": "Default",
+  "toast-bg-video-updated": "Custom background video applied!",
+  "toast-bg-video-reset": "Background video reset to default",
+  "tool-scraperhub-title": "Scraper Hub & Studio (57+)",
+  "tool-scraperhub-desc": "ML/FF/GitHub Stalker, TempMail, Canvas Studio & 57 Scraper Modules",
+  "smart-clip-detected": "Link detected",
+  "smart-clip-action": "Paste & Analyze",
 };
