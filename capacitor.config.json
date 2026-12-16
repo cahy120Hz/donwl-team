@@ -1,0 +1,13 @@
+{
+  "appId": "com.cahydeveloper.download",
+  "appName": "Donwl Team",
+  "webDir": "public",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "CapacitorCookies": {
+      "enabled": true
+    }
+  }
+}
