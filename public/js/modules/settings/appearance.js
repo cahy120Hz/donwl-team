@@ -178,7 +178,7 @@ export function applyGlassmorphism() {
 
 export function applyUiCorner() {
   if (!document.body) return;
-  const corner = localStorage.getItem("cahy144hz_ui_corner") || "modern";
+  const corner = localStorage.getItem("cahy144hz_ui_corner") || "sharp";
   document.body.classList.remove(
     "corner-sharp",
     "corner-modern",
