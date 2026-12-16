@@ -69,7 +69,7 @@ import { sanitizeFilename, getNonCollidingPath, downloadMediaFile } from "../cli
 // The YouTube converters only follow https links on the converter's own host
 {
   (0, eval)(fs.readFileSync(new URL("../public/js/scrapers/bundle.js", import.meta.url), "utf8"));
-  const { trustedConverterUrl } = globalThis.__MoriCoreScrapers;
+  const { trustedConverterUrl } = globalThis.__cahy144hzCoreScrapers;
   const isGamma = (h) => h.endsWith(".gammacloud.net");
   assert.equal(trustedConverterUrl("https://a.gammacloud.net/x", isGamma), "https://a.gammacloud.net/x");
   assert.equal(trustedConverterUrl("//a.gammacloud.net/x", isGamma), "https://a.gammacloud.net/x");

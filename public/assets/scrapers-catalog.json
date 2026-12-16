@@ -1,0 +1,515 @@
+[
+  {
+    "file": "canvas-TopGlobalML.js",
+    "id": "canvas-TopGlobalML",
+    "title": "Canvas Top Global ML V1",
+    "category": "Canvas",
+    "base": "",
+    "desc": "Ya intinya canvas",
+    "size": 34535
+  },
+  {
+    "file": "canvas-fakeCh.js",
+    "id": "canvas-fakeCh",
+    "title": "Canvas fake channel WhatsApp versi android",
+    "category": "Canvas",
+    "base": "-",
+    "desc": "Canvas fake channel lah intinya.",
+    "size": 85246
+  },
+  {
+    "file": "canvas-globalMLV2.js",
+    "id": "canvas-globalMLV2",
+    "title": "Canvas Top Global ML V2",
+    "category": "Canvas",
+    "base": "",
+    "desc": "Ya intinya canvas",
+    "size": 55540
+  },
+  {
+    "file": "canvas-kataTimothy.js",
+    "id": "canvas-kataTimothy",
+    "title": "Canvas Kata Timothy",
+    "category": "Canvas",
+    "base": "",
+    "desc": "Ya gitulah intinya",
+    "size": 164637
+  },
+  {
+    "file": "canvas-memeKetagihan.js",
+    "id": "canvas-memeKetagihan",
+    "title": "Canvas Meme ketagihan (gk tau nama nya jir, jadi sebut aja meme ketagihan)",
+    "category": "Canvas",
+    "base": "",
+    "desc": "Meme ketagihan thumbnail dari channel youtube kok bisa?",
+    "size": 192397
+  },
+  {
+    "file": "canvas-tulis.js",
+    "id": "canvas-tulis",
+    "title": "Canvas Tulis",
+    "category": "Canvas",
+    "base": "",
+    "desc": "Ya gitulah intinya",
+    "size": 104357
+  },
+  {
+    "file": "scrape-NasaNameGenerator.js",
+    "id": "scrape-NasaNameGenerator",
+    "title": "scrape-nasaNameGenerator",
+    "category": "Downloader",
+    "base": "https://nasanamegenerator(.)com/",
+    "desc": "Mengubah nama menjadi ubin surat Landsat NASA dengan detail lokasi dan URL gambar/base64.",
+    "size": 15904
+  },
+  {
+    "file": "scrape-WebToPrompt.js",
+    "id": "scrape-WebToPrompt",
+    "title": "Web To Prompt",
+    "category": "AI & Image",
+    "base": "https://www.gitreverse.com",
+    "desc": "Mengubah situs web publik menjadi sebuah prompt dan sistem desain.",
+    "size": 8443
+  },
+  {
+    "file": "scrape-YoutubeMusik.js",
+    "id": "scrape-YoutubeMusik",
+    "title": "youtube-music",
+    "category": "Downloader",
+    "base": "https://music.youtube.com/",
+    "desc": "YouTube Music scraper for home, explore, charts, search, suggestions, artists, albums, playlists, songs, lyrics, related tracks, and direct ",
+    "size": 31841
+  },
+  {
+    "file": "scrape-aio.js",
+    "id": "scrape-aio",
+    "title": "All In One Downloader",
+    "category": "Downloader",
+    "base": "https://www(.)videodownloadertools(.)com/",
+    "desc": "layanan pengunduh video dan audio berbasis browser. Pengguna cukup memasukkan tautan media, kemudian layanan mencoba mengenali sumbernya, me",
+    "size": 17313
+  },
+  {
+    "file": "scrape-aio2.js",
+    "id": "scrape-aio2",
+    "title": "GetDL.space (All In One Downloader)",
+    "category": "Downloader",
+    "base": "https://getdl.space",
+    "desc": "Intinya ini adalah all in one downloader (AIO) platform pengunduh media online yang mendukung berbagai platform, seperti TikTok, Instagram, ",
+    "size": 22069
+  },
+  {
+    "file": "scrape-aio3.js",
+    "id": "scrape-aio3",
+    "title": "AIO (All In One Downloader)",
+    "category": "Downloader",
+    "base": "https://mm(.)vidssave(.)com",
+    "desc": "All In On Downloader dengan mendukung beberapa platform yang tersebut \"Facebook, Instagram, YouTube, Tiktok, Pinterest, Reddit, Threads, dan",
+    "size": 15036
+  },
+  {
+    "file": "scrape-amfinder.js",
+    "id": "scrape-amfinder",
+    "title": "AM finder (scrape web sendiri jir 😂)",
+    "category": "Stalker",
+    "base": "https://xzeerhpreset-amfinder.vercel.app",
+    "desc": "Temukan preset alight motion dari deskripsi sampai kolom komentar. cocok bagi yang kaum mager yang salin preset di deskripsi serta mager men",
+    "size": 13203
+  },
+  {
+    "file": "scrape-amfinderv2.js",
+    "id": "scrape-amfinderv2",
+    "title": "Preset AM Finder",
+    "category": "Stalker",
+    "base": "https://amfinder.web.id",
+    "desc": "mencari preset Alight Motion berdasarkan kata kunci, deskripsi, postingan, hingga isi kolom komentar. Membantu pengguna menemukan preset bes",
+    "size": 23129
+  },
+  {
+    "file": "scrape-animein.js",
+    "id": "scrape-animein",
+    "title": "scrape-animein",
+    "category": "Anime & Drama",
+    "base": "https://play.google.com/store/apps/details?id=okeko.animein.stream | https://animeinweb.com",
+    "desc": "AnimeIn scraper for homepage, schedule, search, detail, episodes, genres, stream embed, downloads, ongoing, latest, and complete.",
+    "size": 12792
+  },
+  {
+    "file": "scrape-bypass.js",
+    "id": "scrape-bypass",
+    "title": "rip-linkvertise-bypass",
+    "category": "Downloader",
+    "base": "https://rip.linkvertise.lol/",
+    "desc": "Menyelesaikan tautan Linkvertise, Work.ink, Lootlabs, LockR, dan AdMaven melalui penyelesai RIP.LINKVERTISE.LOL",
+    "size": 80780
+  },
+  {
+    "file": "scrape-clonewebsite.js",
+    "id": "scrape-clonewebsite",
+    "title": "clone website target",
+    "category": "Downloader",
+    "base": "https(.)copywebsitetarget(.)netlify(.)app",
+    "desc": "Mengambil \"source code\" sebuah website selengkap mungkin lalu mengemasnya menjadi struktur folder + file ZIP, dan menulis manifest JSON.",
+    "size": 24725
+  },
+  {
+    "file": "scrape-dramabox.js",
+    "id": "scrape-dramabox",
+    "title": "Dramabox",
+    "category": "Anime & Drama",
+    "base": "\"https://play.google.com/store/apps/details?id=com.storymatrix.drama\", \" https://www.dramaboxapp.com\"",
+    "desc": "DramaBox streaming drama pendek",
+    "size": 47368
+  },
+  {
+    "file": "scrape-editImg.js",
+    "id": "scrape-editImg",
+    "title": "scrape-editimg",
+    "category": "AI & Image",
+    "base": "https://unwatermark(.)ai/",
+    "desc": "Hanya mengambil data AI foto editor (edit image)",
+    "size": 30637
+  },
+  {
+    "file": "scrape-facebookDownloader.js",
+    "id": "scrape-facebookDownloader",
+    "title": "Facebook Downloader",
+    "category": "Downloader",
+    "base": "https://getfvido(.)com",
+    "desc": "Video Facebook Downloader Ekstrak MP4 HD/SD, semua format yang tersedia, dan tautan audio MP3 siap pakai dari URL video Facebook publik.",
+    "size": 5279
+  },
+  {
+    "file": "scrape-ffstalk.js",
+    "id": "scrape-ffstalk",
+    "title": "Free Fire Stalk",
+    "category": "Stalker",
+    "base": "-",
+    "desc": "Stalk akun ff",
+    "size": 381590
+  },
+  {
+    "file": "scrape-freeupscaler.js",
+    "id": "scrape-freeupscaler",
+    "title": "Free Upscaler Video/image",
+    "category": "AI & Image",
+    "base": "https://free(.)upscaler(.)video/id",
+    "desc": "Meningkatkan resolusi  dan kualitas video maupun gambar menggunakan teknologi AI.",
+    "size": 30614
+  },
+  {
+    "file": "scrape-githubdl.js",
+    "id": "scrape-githubdl",
+    "title": "Github Downloader",
+    "category": "Downloader",
+    "base": "https://github.com/",
+    "desc": "Singkat saja untuk mengunduh seluruh source code project dari repository GitHub menjadi file ZIP secara otomatis. Lu pada cukup memasukkan t",
+    "size": 14835
+  },
+  {
+    "file": "scrape-githubstalk.js",
+    "id": "scrape-githubstalk",
+    "title": "Github Stalk",
+    "category": "Stalker",
+    "base": "https://github.com",
+    "desc": "Intinya stalk akun github",
+    "size": 10699
+  },
+  {
+    "file": "scrape-igdl.js",
+    "id": "scrape-igdl",
+    "title": "Instagram Downloader",
+    "category": "Downloader",
+    "base": "https://fastdl.app/",
+    "desc": "Mengunduh media Instagram melalui tautan postingan, seperti video, foto, Reels, Story publik, Highlight, dan carousel. Pengguna cukup memasu",
+    "size": 21761
+  },
+  {
+    "file": "scrape-jultempmail.js",
+    "id": "scrape-jultempmail",
+    "title": "Tempmail (Scrape web nya si julexce, dia sendiri yang minta scrape in 🗿)",
+    "category": "TempMail",
+    "base": "https://julzaexce.my.id/tempmail",
+    "desc": "Julzaexce Temp Mail berfungsi untuk membuat alamat email sementara, memeriksa inbox, mengambil informasi email masuk seperti pengirim, subje",
+    "size": 29626
+  },
+  {
+    "file": "scrape-kuramanime.js",
+    "id": "scrape-kuramanime",
+    "title": "scrape-kuramanime",
+    "category": "Anime & Drama",
+    "base": "https://v20(.)kuramanime(.)ing",
+    "desc": "Streaming anime kuramanime",
+    "size": 39476
+  },
+  {
+    "file": "scrape-mailtm.js",
+    "id": "scrape-mailtm",
+    "title": "mailtm (buat email sementara)",
+    "category": "TempMail",
+    "base": "https://mail.tm/",
+    "desc": "Mailtm adalah layanan email sementara yang memungkinkan pengguna mendapatkan alamat email sekali pakai untuk menerima pesan, kode verifikasi",
+    "size": 18712
+  },
+  {
+    "file": "scrape-mediafiredl.js",
+    "id": "scrape-mediafiredl",
+    "title": "MediaFire Downloader",
+    "category": "Downloader",
+    "base": "https://www.mediafire.com",
+    "desc": "mengunduh berbagai jenis file melalui tautan",
+    "size": 13222
+  },
+  {
+    "file": "scrape-melolo.js",
+    "id": "scrape-melolo",
+    "title": "melolo-scraper",
+    "category": "Anime & Drama",
+    "base": "https://melolo.com (Melolo - com.worldance.drama)",
+    "desc": "Melolo short-drama scraper for homepage, genres, search, detail, episodes, signed streams, download info, dubbing languages and recommendati",
+    "size": 25098
+  },
+  {
+    "file": "scrape-omdown.js",
+    "id": "scrape-omdown",
+    "title": "omdown-fixed",
+    "category": "Downloader",
+    "base": "https://omdown(.)site",
+    "desc": "All-in-one omdown downloader resolver for every supported platform. Reverse engineered from the Next.js server action.",
+    "size": 13852
+  },
+  {
+    "file": "scrape-pinterestsearch.js",
+    "id": "scrape-pinterestsearch",
+    "title": "Pinterest search",
+    "category": "Downloader",
+    "base": "https://www.pinterest.com",
+    "desc": "Lengkap banget jir dari gambar, video dan gif, gw udah tes dari untuk gambar result nya sampai 50 (bisa disesuaikan), kalo video sampai 5, k",
+    "size": 13904
+  },
+  {
+    "file": "scrape-remini-video-hd.js",
+    "id": "scrape-remini-video-hd",
+    "title": "Remini Video HD",
+    "category": "AI & Image",
+    "base": "https://play.google.com/store/apps/details?id=com.bigwinepot.nwdn.international",
+    "desc": "versi meningkatkan/memperbaiki kualitas video",
+    "size": 26516
+  },
+  {
+    "file": "scrape-remini.js",
+    "id": "scrape-remini",
+    "title": "Remini",
+    "category": "AI & Image",
+    "base": "https://play.google.com/store/apps/details?id=com.bigwinepot.nwdn.international",
+    "desc": "meningkatkan/memperbaiki kualitas foto menggunakan berbasis AI",
+    "size": 12388
+  },
+  {
+    "file": "scrape-removebg.js",
+    "id": "scrape-removebg",
+    "title": "removebg",
+    "category": "AI & Image",
+    "base": "",
+    "desc": "Modul scraper scrape-removebg",
+    "size": 49205
+  },
+  {
+    "file": "scrape-scan-ai-slop.js",
+    "id": "scrape-scan-ai-slop",
+    "title": "hivedetect.ai (berfungsi menganalisa ai slop lewat upload image).",
+    "category": "AI & Image",
+    "base": "https://hivedetect.ai",
+    "desc": "intinya analisa gambar kalian apakah dari ai slop atau enggak dengan beberapa model yang tersedia, cocok untuk analisa web apakah slop ai at",
+    "size": 24878
+  },
+  {
+    "file": "scrape-spotifydownloader.js",
+    "id": "scrape-spotifydownloader",
+    "title": "Spotify Downloader",
+    "category": "Downloader",
+    "base": "https://spotidown.app/id7",
+    "desc": "Download musik spotify",
+    "size": 17798
+  },
+  {
+    "file": "scrape-spotifyplay.js",
+    "id": "scrape-spotifyplay",
+    "title": "Spotify Play Musik",
+    "category": "Downloader",
+    "base": "https://spotmp3.net",
+    "desc": "Intinya spotify play, dari mencari lagu berdasarkan query/judul, kemudian menampilkan hasil pencarian yang bisa diputar atau diunduh dalam f",
+    "size": 44446
+  },
+  {
+    "file": "scrape-spotifysearch.js",
+    "id": "scrape-spotifysearch",
+    "title": "Spotify Search",
+    "category": "Downloader",
+    "base": "https://spotmp3.net",
+    "desc": "Cari lagu spotify berdadarkan query/pencarian",
+    "size": 18711
+  },
+  {
+    "file": "scrape-spotifytrack.js",
+    "id": "scrape-spotifytrack",
+    "title": "Metadata Spotify",
+    "category": "Downloader",
+    "base": "https://open.spotify.com/intl-id",
+    "desc": "-",
+    "size": 29535
+  },
+  {
+    "file": "scrape-spotsaver.js",
+    "id": "scrape-spotsaver",
+    "title": "Spotsaver",
+    "category": "Downloader",
+    "base": "https://spotsaver(.)net",
+    "desc": "SpotSaver engine for search, track, playlist, album, artist, preview stream, and MP3 conversion.",
+    "size": 16126
+  },
+  {
+    "file": "scrape-stalk_snackvideo.js",
+    "id": "scrape-stalk_snackvideo",
+    "title": "cleanText(feed.user_name),",
+    "category": "Stalker",
+    "base": "",
+    "desc": "Modul scraper scrape-stalk_snackvideo",
+    "size": 29119
+  },
+  {
+    "file": "scrape-stalkml.js",
+    "id": "scrape-stalkml",
+    "title": "stalkml",
+    "category": "Stalker",
+    "base": "",
+    "desc": "Modul scraper scrape-stalkml",
+    "size": 45184
+  },
+  {
+    "file": "scrape-tikip.js",
+    "id": "scrape-tikip",
+    "title": "tikip us (intip data akun tiktok lewat @username)",
+    "category": "Downloader",
+    "base": "",
+    "desc": "Tikip.us adalah website untuk mencari dan menganalisis informasi akun TikTok berdasarkan username, seperti User ID, nickname, followers, fol",
+    "size": 16598
+  },
+  {
+    "file": "scrape-tikosaApp.js",
+    "id": "scrape-tikosaApp",
+    "title": "Tikosa Downloader (Tiktok Downloader)",
+    "category": "Downloader",
+    "base": "https://tikosa(.)app/",
+    "desc": "TikTok downloader engine (video, HD, watermark, audio, cover, photo).",
+    "size": 6995
+  },
+  {
+    "file": "scrape-tiktokSearch.js",
+    "id": "scrape-tiktokSearch",
+    "title": "tiktok Search",
+    "category": "Downloader",
+    "base": "https://www.tiktok.com/search",
+    "desc": "Scraper membuat sesi web asli, mengambil msToken/verifyFp, menandatangani setiap request dengan algoritma X-Dynosaur/X-Gnarly terbaru melalu",
+    "size": 23078
+  },
+  {
+    "file": "scrape-tiktokdownloader.js",
+    "id": "scrape-tiktokdownloader",
+    "title": "Tiktok downloader",
+    "category": "Downloader",
+    "base": "https://tikdown(.)com",
+    "desc": "Downloader tiktok",
+    "size": 32748
+  },
+  {
+    "file": "scrape-tiktokstiker.js",
+    "id": "scrape-tiktokstiker",
+    "title": "Tiktok stiker",
+    "category": "Downloader",
+    "base": "https://www.tiktok.com/",
+    "desc": "Mengambil stiker yang dikirim pengguna melalui kolom komentar video TikTok. Engine menerima URL video TikTok dari user, membaca komentar yan",
+    "size": 28699
+  },
+  {
+    "file": "scrape-toUrl.js",
+    "id": "scrape-toUrl",
+    "title": "catbox to url",
+    "category": "Downloader",
+    "base": "https://catbox(.)moe",
+    "desc": "Mengunggah gambar, video, audio, dokumen, atau file apa pun yang diizinkan ke Catbox dan mengembalikan URL langsung.",
+    "size": 14902
+  },
+  {
+    "file": "scrape-ttstalk.js",
+    "id": "scrape-ttstalk",
+    "title": "Tiktok Stalk",
+    "category": "Stalker",
+    "base": "https://www.tiktok.com",
+    "desc": "Stalk akun tiktok mantan lu",
+    "size": 15826
+  },
+  {
+    "file": "scrape-txt2img.js",
+    "id": "scrape-txt2img",
+    "title": "Text-To-Image AI",
+    "category": "AI & Image",
+    "base": "https://perchance.org/ai-text-to-image-generator",
+    "desc": "Perchance AI Text-to-Image Generator menghasilkan gambar menggunakan AI berdasarkan prompt teks. Lu pada cukup memasukkan deskripsi gambar, ",
+    "size": 35854
+  },
+  {
+    "file": "scrape-txtimg.js",
+    "id": "scrape-txtimg",
+    "title": "image.pollinations.ai (generate gambar lewat prompt)",
+    "category": "AI & Image",
+    "base": "https://image.pollinations.ai",
+    "desc": "Generate gambar lewat prompt, btw ini udah support 18+",
+    "size": 15919
+  },
+  {
+    "file": "scrape-unblurimg.js",
+    "id": "scrape-unblurimg",
+    "title": "Unblur AI",
+    "category": "AI & Image",
+    "base": "https://unblurimage.ai",
+    "desc": "Intinya unblurimage.ai adalah fitur AI untuk memperjelas gambar yang buram dengan meningkatkan ketajaman, detail, dan kejernihan gambar.",
+    "size": 26800
+  },
+  {
+    "file": "scrape-wink.js",
+    "id": "scrape-wink",
+    "title": "Wink AI Image Enhancer",
+    "category": "Downloader",
+    "base": "https://wink.ai/image-enhancer",
+    "desc": "Modul scraper scrape-wink",
+    "size": 48517
+  },
+  {
+    "file": "scrape-y2mate.js",
+    "id": "scrape-y2mate",
+    "title": "Converter YT mp3/mp4",
+    "category": "Downloader",
+    "base": "https://y2mate.gs",
+    "desc": "Pengonversi video,shorts YouTube menjadi file MP3 (audio) dan MP4 (video) secara online dengan cara memasukkan URL video, shorts lalu memili",
+    "size": 14851
+  },
+  {
+    "file": "scrape-ytdownloader.js",
+    "id": "scrape-ytdownloader",
+    "title": "YT Downloader",
+    "category": "Downloader",
+    "base": "https://www.snapyt.app/id/",
+    "desc": "Download video YouTube dan YouTube Shorts melalui eksekusi url. Pengguna dapat memasukkan URL video atau mencari berdasarkan kata kunci, use",
+    "size": 21734
+  },
+  {
+    "file": "scrape-ytmusik.js",
+    "id": "scrape-ytmusik",
+    "title": "Youtubr Music",
+    "category": "Downloader",
+    "base": "https://music.youtube.com/",
+    "desc": "Streaming musik",
+    "size": 72209
+  }
+]

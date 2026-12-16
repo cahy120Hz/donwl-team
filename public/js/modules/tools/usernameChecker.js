@@ -332,7 +332,7 @@ export const CHECKER_PLATFORMS = [
       const res = await scraperFetch(
         {
           url: `https://api.github.com/users/${encodeURIComponent(u)}`,
-          headers: { "User-Agent": "MoriApp" },
+          headers: { "User-Agent": "cahy144hz" },
           rawResponse: true,
           parseJson: false,
         },

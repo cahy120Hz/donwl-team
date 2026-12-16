@@ -8,17 +8,17 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/@cahydeveloper/donwl-team"><img src="https://img.shields.io/npm/v/@cahydeveloper/donwl-team?style=flat-square&color=blue" alt="NPM Version"></a>
   <a href="https://www.npmjs.com/package/@cahydeveloper/donwl-team"><img src="https://img.shields.io/npm/dm/@cahydeveloper/donwl-team?style=flat-square&color=green" alt="NPM Downloads"></a>
-  <a href="https://github.com/cahy120Hz/donwl-team"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="License"></a>
-  <a href="https://github.com/cahy120Hz/donwl-team"><img src="https://img.shields.io/badge/GitHub-cahy144hz%2FDonwl Team-black?style=flat-square&logo=github" alt="GitHub"></a>
+  <a href="https://github.com/cahydeveloper/donwl-team"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="License"></a>
+  <a href="https://github.com/cahydeveloper/donwl-team"><img src="https://img.shields.io/badge/GitHub-cahy144hz%2FDownl-Team-black?style=flat-square&logo=github" alt="GitHub"></a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cahy120Hz/donwl-team/main/assets/cli.webp" width="90%" alt="Donwl Team CLI Preview">
+  <img src="https://raw.githubusercontent.com/cahydeveloper/donwl-team/main/assets/cli.webp" width="90%" alt="Downl-Team CLI Preview">
 </p>
 
 ---
 
-Command-line interface for **[Donwl Team](https://github.com/cahy120Hz/donwl-team)**. Download watermark-free videos, photos, audio, full playlists, and compile photo galleries into PDF files across 27 platforms directly from your terminal.
+Command-line interface for **[Downl-Team](https://github.com/cahydeveloper/donwl-team)**. Download watermark-free videos, photos, audio, full playlists, and compile photo galleries into PDF files across 27 platforms directly from your terminal.
 
 ## Quick Start
 
@@ -71,7 +71,7 @@ USAGE:
   npx @cahydeveloper/donwl-team [URL] [OPTIONS]
 
 OPTIONS:
-  -o, --output <dir>              Download directory (default: ~/Downloads/Donwl Team)
+  -o, --output <dir>              Download directory (default: ~/Downloads/Downl-Team)
   -e, --engine <auto|donwl-team|scrapr> Scraper engine selector (default: auto)
   -s, --server <1|2>              Select server mirror (TikTok, IG, YouTube, X, Spotify)
   -a, --audio                     Download audio stream only (MP3/M4A)
@@ -99,10 +99,10 @@ Running `donwl-team` with no arguments starts the interactive prompt. Type a URL
 | `/play [num]` | — | Open downloaded file in your default system media player |
 | `/history [num]` | — | View history, re-download an item, or clear (`/history clear`) |
 | `/delete` | `/del`, `/rm` | Interactive multiselect deletion (remove from history or delete from disk) |
-| `/open` | — | Open Donwl Team download folder in Finder or File Explorer |
+| `/open` | — | Open Downl-Team download folder in Finder or File Explorer |
 | `/dir [path]` | — | View or change default download directory |
 | `/server` | — | Change default scraper server mirror |
-| `/engine` | — | Switch between Donwl Team Engine, Scrapr Engine, or Auto mode |
+| `/engine` | — | Switch between Downl-Team Engine, Scrapr Engine, or Auto mode |
 | `/rollback` | — | Revert scraper engine to an earlier commit or release |
 | `/info [url]` | `/inspect` | Print stream details without downloading |
 | `/retry` | `/again` | Re-run last processed download |
@@ -111,7 +111,7 @@ Running `donwl-team` with no arguments starts the interactive prompt. Type a URL
 | `/platforms` | `/platform` | List all 27 supported platforms |
 | `/config` | — | Print active configuration, directory paths, and versions |
 | `/update` | `/u` | Check for npm CLI updates and OTA scraper patches from GitHub |
-| `/reset` | — | Reset Donwl Team configuration and history to defaults |
+| `/reset` | — | Reset Downl-Team configuration and history to defaults |
 | `/clear` | `/cls` | Clear terminal screen |
 | `/help` | `/?` | Display commands reference |
 | `/exit` | `/quit`, `/q` | Exit CLI |
@@ -120,7 +120,7 @@ Running `donwl-team` with no arguments starts the interactive prompt. Type a URL
 
 ## Technical Details
 
-- **Dual-Engine Architecture**: Donwl Team uses an internal core scraper bundle and can fall back to the standalone Scrapr engine when upstream sites change their layouts.
+- **Dual-Engine Architecture**: Downl-Team uses an internal core scraper bundle and can fall back to the standalone Scrapr engine when upstream sites change their layouts.
 - **OTA Patching**: Scraper logic can update via GitHub commits without waiting for a new npm release. Run `/update` or `/rollback` to manage versions.
 - **Playlist & Album Queue**: Pasting a YouTube playlist, Spotify album, or Apple Music collection shows track numbers and titles, letting you download everything sequentially or pick individual tracks.
 - **Local Storage**: Configuration and history stay on your machine in `~/.donwl-team`. No analytics or telemetry.
@@ -129,5 +129,5 @@ Running `donwl-team` with no arguments starts the interactive prompt. Type a URL
 
 ## License
 
-Licensed under the [GNU General Public License v3.0](https://github.com/cahy120Hz/donwl-team/blob/main/LICENSE).  
-Part of the **[Donwl Team](https://github.com/cahy120Hz/donwl-team)** project.
+Licensed under the [GNU General Public License v3.0](https://github.com/cahydeveloper/donwl-team/blob/main/LICENSE).  
+Part of the **[Downl-Team](https://github.com/cahydeveloper/donwl-team)** project.

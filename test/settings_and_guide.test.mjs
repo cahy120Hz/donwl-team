@@ -13,13 +13,13 @@ const appearanceContent = fs.readFileSync(
 );
 assert.match(
   appearanceContent,
-  /localStorage\.getItem\("mori_text_size"\)\s*\|\|\s*"small"/,
-  "mori_text_size default in appearance.js must be 'small'"
+  /localStorage\.getItem\("cahy144hz_text_size"\)\s*\|\|\s*"small"/,
+  "cahy144hz_text_size default in appearance.js must be 'small'"
 );
 assert.match(
   appearanceContent,
-  /localStorage\.getItem\("mori_ui_corner"\)\s*\|\|\s*"sharp"/,
-  "mori_ui_corner default in appearance.js must be 'sharp'"
+  /localStorage\.getItem\("cahy144hz_ui_corner"\)\s*\|\|\s*"sharp"/,
+  "cahy144hz_ui_corner default in appearance.js must be 'sharp'"
 );
 
 // 2. Verify language.js defaults
@@ -29,23 +29,23 @@ const languageContent = fs.readFileSync(
 );
 assert.match(
   languageContent,
-  /storageKey === "mori_text_size"\s*\?\s*"small"/,
-  "setupCustomSelect mori_text_size default must be 'small'"
+  /storageKey === "cahy144hz_text_size"\s*\?\s*"small"/,
+  "setupCustomSelect cahy144hz_text_size default must be 'small'"
 );
 assert.match(
   languageContent,
-  /storageKey === "mori_ui_corner"\s*\?\s*"sharp"/,
-  "setupCustomSelect mori_ui_corner default must be 'sharp'"
+  /storageKey === "cahy144hz_ui_corner"\s*\?\s*"sharp"/,
+  "setupCustomSelect cahy144hz_ui_corner default must be 'sharp'"
 );
 assert.match(
   languageContent,
-  /localStorage\.getItem\("mori_text_size"\)\s*\|\|\s*"small"/,
-  "updateLanguageUI mori_text_size default must be 'small'"
+  /localStorage\.getItem\("cahy144hz_text_size"\)\s*\|\|\s*"small"/,
+  "updateLanguageUI cahy144hz_text_size default must be 'small'"
 );
 assert.match(
   languageContent,
-  /localStorage\.getItem\("mori_ui_corner"\)\s*\|\|\s*"sharp"/,
-  "updateLanguageUI mori_ui_corner default must be 'sharp'"
+  /localStorage\.getItem\("cahy144hz_ui_corner"\)\s*\|\|\s*"sharp"/,
+  "updateLanguageUI cahy144hz_ui_corner default must be 'sharp'"
 );
 
 // 3. Verify public/index.html elements
@@ -98,8 +98,8 @@ const storageContent = fs.readFileSync(
 );
 assert.match(
   storageContent,
-  /localStorage\.getItem\("mori_tools_auto_clean"\)\s*!==\s*"false"/,
-  "storage.js must check mori_tools_auto_clean default true"
+  /localStorage\.getItem\("cahy144hz_tools_auto_clean"\)\s*!==\s*"false"/,
+  "storage.js must check cahy144hz_tools_auto_clean default true"
 );
 assert.ok(
   storageContent.includes("clearToolsTempCache"),

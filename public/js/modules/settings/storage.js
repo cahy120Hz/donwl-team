@@ -32,17 +32,17 @@ export function formatPathDisplay(pathStr) {
 }
 
 export let customPath = (() => {
-  const p = localStorage.getItem("mori_download_path");
-  if (!p || p === "Donwl-Team") return "Download/Donwl-Team";
+  const p = localStorage.getItem("cahy144hz_download_path");
+  if (!p || p === "Downl-Team") return "Download/Downl-Team";
   return normalizeSavedPath(p);
 })();
 
 export let customMusicPath = (() => {
-  const p = localStorage.getItem("mori_music_path");
-  if (!p || p === "Donwl-Team/Music" || p === "Music/Donwl-Team") {
+  const p = localStorage.getItem("cahy144hz_music_path");
+  if (!p || p === "Downl-Team/Music" || p === "Music/Downl-Team") {
     const isAndroid = window.Capacitor?.getPlatform?.() === "android";
-    if (isAndroid) return "Download/Donwl-Team/Music";
-    return p || "Music/Donwl-Team";
+    if (isAndroid) return "Download/Downl-Team/Music";
+    return p || "Music/Downl-Team";
   }
   return normalizeSavedPath(p);
 })();
@@ -50,9 +50,9 @@ export let customMusicPath = (() => {
 export function updateDlStatsDisplay() {
   const el = document.getElementById("historyDlStatsVal");
   const historyEl = document.getElementById("historyItemsCountVal");
-  const history = JSON.parse(localStorage.getItem("mori_history") || "[]");
+  const history = JSON.parse(localStorage.getItem("cahy144hz_history") || "[]");
   const storedCount = parseInt(
-    localStorage.getItem("mori_dl_count") || "0",
+    localStorage.getItem("cahy144hz_dl_count") || "0",
     10,
   );
   const count = Math.max(storedCount, history.length);
@@ -85,8 +85,8 @@ export async function updateStorageInfo() {
     let totalSize = 0;
     if (Filesystem) {
       totalSize += await getFolderSize("", "CACHE");
-      const vPath = customPath || "Download/Donwl-Team";
-      const mPath = customMusicPath || "Music/Donwl-Team";
+      const vPath = customPath || "Download/Downl-Team";
+      const mPath = customMusicPath || "Music/Downl-Team";
       const primaryV = await getFolderSize(vPath, "EXTERNAL_STORAGE");
       const legacyV = await getFolderSize(vPath, "EXTERNAL");
       totalSize += Math.max(primaryV, legacyV);
@@ -108,7 +108,7 @@ export async function updateStorageInfo() {
 export async function clearCacheSilently() {
   if (!Filesystem) return;
   try {
-    const history = JSON.parse(localStorage.getItem("mori_history") || "[]");
+    const history = JSON.parse(localStorage.getItem("cahy144hz_history") || "[]");
     const activeThumbs = new Set(
       history
         .map((item) => item.thumbnail)
@@ -178,8 +178,8 @@ export function initStorageSettings() {
     if (!item || !isAndroid) return;
 
     item.style.display = "flex";
-    const granted = window.MoriMainBridge?.hasAllFilesPermission
-      ? window.MoriMainBridge.hasAllFilesPermission()
+    const granted = window.Cahy144hzMainBridge?.hasAllFilesPermission
+      ? window.Cahy144hzMainBridge.hasAllFilesPermission()
       : false;
 
     const lang = translations[currentLang] || translations.en;
@@ -191,30 +191,30 @@ export function initStorageSettings() {
       chip.className = "donwl-team-status-chip " + (granted ? "granted" : "warning");
     }
 
-    // If permission is revoked / not granted, immediately fallback any outside path to Download/Donwl-Team
+    // If permission is revoked / not granted, immediately fallback any outside path to Download/Downl-Team
     if (!granted) {
       let changed = false;
-      const currentVideo = (localStorage.getItem("mori_download_path") || customPath || "").trim();
+      const currentVideo = (localStorage.getItem("cahy144hz_download_path") || customPath || "").trim();
       if (
         currentVideo &&
         !currentVideo.toLowerCase().startsWith("download") &&
-        currentVideo !== "Donwl-Team"
+        currentVideo !== "Downl-Team"
       ) {
-        customPath = "Download/Donwl-Team";
-        localStorage.setItem("mori_download_path", "Download/Donwl-Team");
-        if (pathVal) pathVal.textContent = formatPathDisplay("Download/Donwl-Team");
+        customPath = "Download/Downl-Team";
+        localStorage.setItem("cahy144hz_download_path", "Download/Downl-Team");
+        if (pathVal) pathVal.textContent = formatPathDisplay("Download/Downl-Team");
         changed = true;
       }
 
-      const currentMusic = (localStorage.getItem("mori_music_path") || customMusicPath || "").trim();
+      const currentMusic = (localStorage.getItem("cahy144hz_music_path") || customMusicPath || "").trim();
       if (
         currentMusic &&
         !currentMusic.toLowerCase().startsWith("download") &&
-        currentMusic !== "Donwl-Team/Music"
+        currentMusic !== "Downl-Team/Music"
       ) {
-        customMusicPath = "Download/Donwl-Team/Music";
-        localStorage.setItem("mori_music_path", "Download/Donwl-Team/Music");
-        if (musicPathVal) musicPathVal.textContent = formatPathDisplay("Download/Donwl-Team/Music");
+        customMusicPath = "Download/Downl-Team/Music";
+        localStorage.setItem("cahy144hz_music_path", "Download/Downl-Team/Music");
+        if (musicPathVal) musicPathVal.textContent = formatPathDisplay("Download/Downl-Team/Music");
         changed = true;
       }
 
@@ -225,37 +225,37 @@ export function initStorageSettings() {
   };
   updateAllFilesUI();
   document.getElementById("allFilesAccessItem")?.addEventListener("click", () => {
-    if (window.MoriMainBridge?.requestAllFilesPermission) {
-      window.MoriMainBridge.requestAllFilesPermission();
+    if (window.Cahy144hzMainBridge?.requestAllFilesPermission) {
+      window.Cahy144hzMainBridge.requestAllFilesPermission();
     }
   });
-  window.addEventListener("mori_app_resumed", updateAllFilesUI);
+  window.addEventListener("cahy144hz_app_resumed", updateAllFilesUI);
 
   // 2. Listen for saved files to update stats live
-  window.addEventListener("mori_file_saved", () => {
-    const history = JSON.parse(localStorage.getItem("mori_history") || "[]");
+  window.addEventListener("cahy144hz_file_saved", () => {
+    const history = JSON.parse(localStorage.getItem("cahy144hz_history") || "[]");
     const storedCount = parseInt(
-      localStorage.getItem("mori_dl_count") || "0",
+      localStorage.getItem("cahy144hz_dl_count") || "0",
       10,
     );
     const newCount = Math.max(storedCount, history.length) + 1;
-    localStorage.setItem("mori_dl_count", newCount);
+    localStorage.setItem("cahy144hz_dl_count", newCount);
     updateDlStatsDisplay();
   });
 
   // Helper for preset chips
   const getVideoPresets = () => {
     if (isAndroid) {
-      return ["Download/Donwl-Team", "Movies/Donwl-Team", "DCIM/Donwl-Team", "Download"];
+      return ["Download/Downl-Team", "Movies/Downl-Team", "DCIM/Downl-Team", "Download"];
     }
-    return ["Donwl-Team", "Videos"];
+    return ["Downl-Team", "Videos"];
   };
 
   const getMusicPresets = () => {
     if (isAndroid) {
-      return ["Download/Donwl-Team/Music", "Music/Donwl-Team", "Download/Donwl-Team"];
+      return ["Download/Downl-Team/Music", "Music/Downl-Team", "Download/Downl-Team"];
     }
-    return ["Music", "Donwl-Team/Music"];
+    return ["Music", "Downl-Team/Music"];
   };
 
   // 3. Video Download Path Picker
@@ -263,8 +263,8 @@ export function initStorageSettings() {
     const lang = translations[currentLang] || translations.en;
     const presets = getVideoPresets();
     const canBrowse = isAndroid;
-    const hasPerm = isAndroid && window.MoriMainBridge?.hasAllFilesPermission
-      ? window.MoriMainBridge.hasAllFilesPermission()
+    const hasPerm = isAndroid && window.Cahy144hzMainBridge?.hasAllFilesPermission
+      ? window.Cahy144hzMainBridge.hasAllFilesPermission()
       : true;
 
     const permBannerHtml = !hasPerm
@@ -289,7 +289,7 @@ export function initStorageSettings() {
            <span class="path-label-sm">${lang["label-custom-directory"] || "Target Directory"}</span>
            <div class="donwl-team-input-with-icon">
              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
-             <input type="text" id="customPathInput" class="donwl-team-input-noborder" value="${customPath}" placeholder="e.g. Movies/Donwl-Team" spellcheck="false" autocomplete="off">
+             <input type="text" id="customPathInput" class="donwl-team-input-noborder" value="${customPath}" placeholder="e.g. Movies/Downl-Team" spellcheck="false" autocomplete="off">
            </div>
          </div>
          <span class="path-label-sm">${lang["label-path-presets"] || "Presets"}</span>
@@ -306,18 +306,18 @@ export function initStorageSettings() {
         const input = document.getElementById("customPathInput");
         if (input && input.value.trim()) {
           const newPath = normalizePathInput(input.value);
-          const hasPerm = isAndroid && window.MoriMainBridge?.hasAllFilesPermission
-            ? window.MoriMainBridge.hasAllFilesPermission()
+          const hasPerm = isAndroid && window.Cahy144hzMainBridge?.hasAllFilesPermission
+            ? window.Cahy144hzMainBridge.hasAllFilesPermission()
             : true;
 
           if (isAndroid && !hasPerm && !newPath.toLowerCase().startsWith("download")) {
-            showToast(lang["desc-all-files-access"] || "All Files Access required. Reverted to Download/Donwl-Team.");
-            customPath = "Download/Donwl-Team";
-            localStorage.setItem("mori_download_path", "Download/Donwl-Team");
-            if (pathVal) pathVal.textContent = formatPathDisplay("Download/Donwl-Team");
+            showToast(lang["desc-all-files-access"] || "All Files Access required. Reverted to Download/Downl-Team.");
+            customPath = "Download/Downl-Team";
+            localStorage.setItem("cahy144hz_download_path", "Download/Downl-Team");
+            if (pathVal) pathVal.textContent = formatPathDisplay("Download/Downl-Team");
           } else {
             customPath = newPath;
-            localStorage.setItem("mori_download_path", newPath);
+            localStorage.setItem("cahy144hz_download_path", newPath);
             if (pathVal) pathVal.textContent = formatPathDisplay(newPath);
             showToast(lang["toast-path-updated"] || "Path updated");
           }
@@ -364,14 +364,14 @@ export function initStorageSettings() {
       });
 
       document.getElementById("pathPermBanner")?.addEventListener("click", () => {
-        if (window.MoriMainBridge?.requestAllFilesPermission) {
-          window.MoriMainBridge.requestAllFilesPermission();
+        if (window.Cahy144hzMainBridge?.requestAllFilesPermission) {
+          window.Cahy144hzMainBridge.requestAllFilesPermission();
         }
       });
 
       document.getElementById("resetPathBtn")?.addEventListener("click", () => {
         if (input) {
-          input.value = isAndroid ? "Download/Donwl-Team" : "Movies/Donwl-Team";
+          input.value = isAndroid ? "Download/Downl-Team" : "Movies/Downl-Team";
           updateActiveChips();
           input.focus();
         }
@@ -388,8 +388,8 @@ export function initStorageSettings() {
     const lang = translations[currentLang] || translations.en;
     const presets = getMusicPresets();
     const canBrowse = isAndroid;
-    const hasPerm = isAndroid && window.MoriMainBridge?.hasAllFilesPermission
-      ? window.MoriMainBridge.hasAllFilesPermission()
+    const hasPerm = isAndroid && window.Cahy144hzMainBridge?.hasAllFilesPermission
+      ? window.Cahy144hzMainBridge.hasAllFilesPermission()
       : true;
 
     const permBannerHtml = !hasPerm
@@ -414,7 +414,7 @@ export function initStorageSettings() {
            <span class="path-label-sm">${lang["label-custom-directory"] || "Target Directory"}</span>
            <div class="donwl-team-input-with-icon">
              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
-             <input type="text" id="customMusicPathInput" class="donwl-team-input-noborder" value="${customMusicPath}" placeholder="e.g. Music/Donwl-Team" spellcheck="false" autocomplete="off">
+             <input type="text" id="customMusicPathInput" class="donwl-team-input-noborder" value="${customMusicPath}" placeholder="e.g. Music/Downl-Team" spellcheck="false" autocomplete="off">
            </div>
          </div>
          <span class="path-label-sm">${lang["label-path-presets"] || "Presets"}</span>
@@ -431,18 +431,18 @@ export function initStorageSettings() {
         const input = document.getElementById("customMusicPathInput");
         if (input && input.value.trim()) {
           const newPath = normalizePathInput(input.value);
-          const hasPerm = isAndroid && window.MoriMainBridge?.hasAllFilesPermission
-            ? window.MoriMainBridge.hasAllFilesPermission()
+          const hasPerm = isAndroid && window.Cahy144hzMainBridge?.hasAllFilesPermission
+            ? window.Cahy144hzMainBridge.hasAllFilesPermission()
             : true;
 
           if (isAndroid && !hasPerm && !newPath.toLowerCase().startsWith("download")) {
-            showToast(lang["desc-all-files-access"] || "All Files Access required. Reverted to Download/Donwl-Team.");
-            customMusicPath = "Download/Donwl-Team/Music";
-            localStorage.setItem("mori_music_path", "Download/Donwl-Team/Music");
-            if (musicPathVal) musicPathVal.textContent = formatPathDisplay("Download/Donwl-Team/Music");
+            showToast(lang["desc-all-files-access"] || "All Files Access required. Reverted to Download/Downl-Team.");
+            customMusicPath = "Download/Downl-Team/Music";
+            localStorage.setItem("cahy144hz_music_path", "Download/Downl-Team/Music");
+            if (musicPathVal) musicPathVal.textContent = formatPathDisplay("Download/Downl-Team/Music");
           } else {
             customMusicPath = newPath;
-            localStorage.setItem("mori_music_path", newPath);
+            localStorage.setItem("cahy144hz_music_path", newPath);
             if (musicPathVal) musicPathVal.textContent = formatPathDisplay(newPath);
             showToast(lang["toast-path-updated"] || "Path updated");
           }
@@ -489,14 +489,14 @@ export function initStorageSettings() {
       });
 
       document.getElementById("musicPathPermBanner")?.addEventListener("click", () => {
-        if (window.MoriMainBridge?.requestAllFilesPermission) {
-          window.MoriMainBridge.requestAllFilesPermission();
+        if (window.Cahy144hzMainBridge?.requestAllFilesPermission) {
+          window.Cahy144hzMainBridge.requestAllFilesPermission();
         }
       });
 
       document.getElementById("resetMusicPathBtn")?.addEventListener("click", () => {
         if (input) {
-          input.value = "Music/Donwl-Team";
+          input.value = "Music/Downl-Team";
           updateActiveChips();
           input.focus();
         }
@@ -553,10 +553,10 @@ export function initStorageSettings() {
   const toolsAutoCleanToggle = document.getElementById("toolsAutoCleanToggle");
   if (toolsAutoCleanToggle) {
     toolsAutoCleanToggle.checked =
-      localStorage.getItem("mori_tools_auto_clean") !== "false";
+      localStorage.getItem("cahy144hz_tools_auto_clean") !== "false";
     toolsAutoCleanToggle.addEventListener("change", (e) => {
       const isEnabled = e.target.checked;
-      localStorage.setItem("mori_tools_auto_clean", isEnabled);
+      localStorage.setItem("cahy144hz_tools_auto_clean", isEnabled);
       const lang = translations[currentLang] || translations.en;
       showToast(
         isEnabled
@@ -574,17 +574,17 @@ export function initStorageSettings() {
       lang["desc-wipedata"] || "This will reset all data and history. Proceed?",
       async () => {
         try {
-          const langPref = localStorage.getItem("mori_lang");
-          const theme = localStorage.getItem("mori_theme");
-          const vPath = localStorage.getItem("mori_download_path");
-          const mPath = localStorage.getItem("mori_music_path");
+          const langPref = localStorage.getItem("cahy144hz_lang");
+          const theme = localStorage.getItem("cahy144hz_theme");
+          const vPath = localStorage.getItem("cahy144hz_download_path");
+          const mPath = localStorage.getItem("cahy144hz_music_path");
 
           localStorage.clear();
 
-          if (langPref) localStorage.setItem("mori_lang", langPref);
-          if (theme) localStorage.setItem("mori_theme", theme);
-          if (vPath) localStorage.setItem("mori_download_path", vPath);
-          if (mPath) localStorage.setItem("mori_music_path", mPath);
+          if (langPref) localStorage.setItem("cahy144hz_lang", langPref);
+          if (theme) localStorage.setItem("cahy144hz_theme", theme);
+          if (vPath) localStorage.setItem("cahy144hz_download_path", vPath);
+          if (mPath) localStorage.setItem("cahy144hz_music_path", mPath);
 
           if (Filesystem) {
             try {

@@ -115,7 +115,7 @@ if (appVersionVal) appVersionVal.textContent = " " + APP_VERSION;
 
 // Run guide check on startup
 function initUserGuide() {
-  const isHidden = localStorage.getItem("mori_hide_guide") === "true";
+  const isHidden = localStorage.getItem("cahy144hz_hide_guide") === "true";
   if (!isHidden) {
     guideOverlay?.classList.remove("hidden");
   }
@@ -123,14 +123,14 @@ function initUserGuide() {
 
 closeGuideBtn?.addEventListener("click", () => {
   if (hideGuideCheckbox?.checked) {
-    localStorage.setItem("mori_hide_guide", "true");
+    localStorage.setItem("cahy144hz_hide_guide", "true");
   }
   guideOverlay?.classList.add("hidden");
 });
 
 guideToSettingsBtn?.addEventListener("click", () => {
   if (hideGuideCheckbox?.checked) {
-    localStorage.setItem("mori_hide_guide", "true");
+    localStorage.setItem("cahy144hz_hide_guide", "true");
   }
   guideOverlay?.classList.add("hidden");
   switchPage("settings");
@@ -203,14 +203,14 @@ function refreshHistoryIfVisible() {
     renderHistory(onHistoryItemClick, onHistoryDeleteClick);
   }
 }
-window.addEventListener("mori_download_started", refreshHistoryIfVisible);
-window.addEventListener("mori_download_ended", refreshHistoryIfVisible);
-window.addEventListener("mori_download_cancelled", refreshHistoryIfVisible);
+window.addEventListener("cahy144hz_download_started", refreshHistoryIfVisible);
+window.addEventListener("cahy144hz_download_ended", refreshHistoryIfVisible);
+window.addEventListener("cahy144hz_download_cancelled", refreshHistoryIfVisible);
 
 const pages = ["home", "gallery", "tools", "history", "settings"];
 
 // Leave a locked page when the app goes to background
-window.addEventListener("mori_auto_locked", () => {
+window.addEventListener("cahy144hz_auto_locked", () => {
   if (!getLockedPages().includes(document.body.dataset.page)) return;
   const galleryViewer = document.querySelector(".gallery-viewer");
   if (galleryViewer) {
@@ -223,10 +223,10 @@ window.addEventListener("mori_auto_locked", () => {
 });
 
 function getLockedPages() {
-  const isPrivacyOn = localStorage.getItem("mori_privacy_lock") === "true";
-  const lockType = localStorage.getItem("mori_lock_type") || "none";
+  const isPrivacyOn = localStorage.getItem("cahy144hz_privacy_lock") === "true";
+  const lockType = localStorage.getItem("cahy144hz_lock_type") || "none";
   if (!isPrivacyOn || lockType === "none") return [];
-  const lockScope = localStorage.getItem("mori_lock_scope") || "both";
+  const lockScope = localStorage.getItem("cahy144hz_lock_scope") || "both";
   const locked = ["settings"];
   if (lockScope === "both" || lockScope === "gallery") locked.push("gallery");
   if (lockScope === "both" || lockScope === "history") locked.push("history");
@@ -251,7 +251,7 @@ async function switchPage(pageId) {
 
   if (pageId === "history") {
     document.body?.classList.remove("has-unread-history");
-    localStorage.setItem("mori_unread_history", "false");
+    localStorage.setItem("cahy144hz_unread_history", "false");
   }
 
   if (pageId === "history" && !isHistoryUnlocked) {
@@ -336,7 +336,7 @@ async function switchPage(pageId) {
     if (!isInsideToolSubView()) {
       closeCurrentToolSubView();
     }
-  } else if (localStorage.getItem("mori_tools_auto_clean") !== "false") {
+  } else if (localStorage.getItem("cahy144hz_tools_auto_clean") !== "false") {
     clearToolsTempCache();
   }
 }
@@ -369,7 +369,7 @@ document.addEventListener("click", (e) => {
       }
       return;
     }
-    if (!e.target.closest("#moriLeftNav")) {
+    if (!e.target.closest("#cahy144hzLeftNav")) {
       dropupMenu.classList.add("hidden");
     }
   }
@@ -444,8 +444,8 @@ document.addEventListener(
 
 // Initial Auto-Paste & Auto-Download Check on App Open
 setTimeout(() => {
-  const autoPaste = localStorage.getItem("mori_auto_paste") !== "false";
-  const autoDownload = localStorage.getItem("mori_auto_download") === "true";
+  const autoPaste = localStorage.getItem("cahy144hz_auto_paste") !== "false";
+  const autoDownload = localStorage.getItem("cahy144hz_auto_download") === "true";
   if (autoPaste || autoDownload) {
     if (typeof handlePasteFromClipboard === "function") {
       handlePasteFromClipboard(true);
@@ -538,3 +538,55 @@ if (
     }
   });
 }
+
+
+// Smart Clipboard Auto-Detect Banner (Downl-Team)
+(function initSmartClipboardBanner() {
+  const banner = document.getElementById("clipboardSmartBanner");
+  const urlLabel = document.getElementById("clipboardSmartUrl");
+  if (!banner || !urlLabel) return;
+
+  let detectedUrl = "";
+  const urlRegex = /https?:\/\/[^\s]+/i;
+
+  async function checkClipboardSmart() {
+    if (!urlInput || urlInput.value.trim()) {
+      banner.classList.add("hidden");
+      return;
+    }
+    try {
+      let clipText = "";
+      if (window.Capacitor?.Plugins?.Clipboard?.read) {
+        const res = await window.Capacitor.Plugins.Clipboard.read();
+        clipText = res?.value || "";
+      } else if (navigator.clipboard?.readText) {
+        clipText = await navigator.clipboard.readText();
+      }
+      const match = String(clipText || "").match(urlRegex);
+      if (match && match[0]) {
+        detectedUrl = match[0];
+        urlLabel.textContent = detectedUrl;
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+    } catch (_) {
+      // Permission or focus restriction
+    }
+  }
+
+  banner.addEventListener("click", () => {
+    if (!detectedUrl || !urlInput) return;
+    triggerHaptic("medium");
+    urlInput.value = detectedUrl;
+    urlInput.dispatchEvent(new Event("input"));
+    banner.classList.add("hidden");
+    downloadBtn?.click();
+  });
+
+  window.addEventListener("focus", checkClipboardSmart);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") checkClipboardSmart();
+  });
+  setTimeout(checkClipboardSmart, 800);
+})();

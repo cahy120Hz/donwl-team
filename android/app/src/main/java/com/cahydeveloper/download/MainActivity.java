@@ -67,7 +67,7 @@ public class MainActivity extends BridgeActivity {
             try {
                 WebView webView = act.getBridge() != null ? act.getBridge().getWebView() : null;
                 if (webView != null) {
-                    webView.evaluateJavascript("if (window._moriCancelDownload) window._moriCancelDownload();", null);
+                    webView.evaluateJavascript("if (window._cahy144hzCancelDownload) window._cahy144hzCancelDownload();", null);
                 }
             } catch (Exception ignored) {}
         });
@@ -83,7 +83,7 @@ public class MainActivity extends BridgeActivity {
                 WebView webView = getBridge() != null ? getBridge().getWebView() : null;
                 if (webView != null) webView.evaluateJavascript(js, null);
             } catch (Exception e) {
-                Log.e("MoriMain", "evaluateJavascript error: " + e.getMessage());
+                Log.e("cahy144hzMain", "evaluateJavascript error: " + e.getMessage());
             }
         });
     }
@@ -93,14 +93,14 @@ public class MainActivity extends BridgeActivity {
             try {
                 WebView webView = getBridge() != null ? getBridge().getWebView() : null;
                 if (webView != null) {
-                    String js = "if (window.__moriFolderCallback && window.__moriFolderCallback['" + callbackId + "']) { " +
-                                "  window.__moriFolderCallback['" + callbackId + "'](" + JSONObject.quote(path != null ? path : "") + "); " +
-                                "  delete window.__moriFolderCallback['" + callbackId + "']; " +
+                    String js = "if (window.__cahy144hzFolderCallback && window.__cahy144hzFolderCallback['" + callbackId + "']) { " +
+                                "  window.__cahy144hzFolderCallback['" + callbackId + "'](" + JSONObject.quote(path != null ? path : "") + "); " +
+                                "  delete window.__cahy144hzFolderCallback['" + callbackId + "']; " +
                                 "}";
                     webView.evaluateJavascript(js, null);
                 }
             } catch (Exception e) {
-                Log.e("MoriMain", "sendFolderCallback error: " + e.getMessage());
+                Log.e("cahy144hzMain", "sendFolderCallback error: " + e.getMessage());
             }
         });
     }
@@ -154,7 +154,7 @@ public class MainActivity extends BridgeActivity {
         }
     }
 
-    public class MoriMainBridge {
+    public class cahy144hzMainBridge {
         private String lastPendingHistoryRead = null;
 
         // Hides Recents thumbnail without blocking screenshots
@@ -211,13 +211,13 @@ public class MainActivity extends BridgeActivity {
                 
                 if (dir == null || !dir.exists()) {
                     File downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
-                    String sub = "Donwl-Team";
+                    String sub = "Downl-Team";
                     if (folder != null && !folder.isEmpty()) {
                         String clean = folder.replaceFirst("^/+", "");
                         if (clean.toLowerCase().startsWith("download/")) {
                             sub = clean.substring(9).replaceFirst("^/+", "");
                         } else if (clean.equalsIgnoreCase("download")) {
-                            sub = "Donwl-Team";
+                            sub = "Downl-Team";
                         } else {
                             sub = "DonwlTeam/" + clean;
                         }
@@ -239,7 +239,7 @@ public class MainActivity extends BridgeActivity {
                 return true;
             } catch (Throwable e) {
                 // Throwable so OutOfMemoryError on big files falls back to JS instead of crashing
-                Log.e("MoriMain", "saveBase64File error: " + e);
+                Log.e("cahy144hzMain", "saveBase64File error: " + e);
                 if (targetFile != null) targetFile.delete();
                 return false;
             }
@@ -250,7 +250,7 @@ public class MainActivity extends BridgeActivity {
             synchronized (ShareActivity.PENDING_HISTORY_LOCK) {
                 try {
                     SharedPreferences prefs = getSharedPreferences("CapacitorStorage", Context.MODE_PRIVATE);
-                    lastPendingHistoryRead = prefs.getString("mori_pending_share_history_list", "[]");
+                    lastPendingHistoryRead = prefs.getString("cahy144hz_pending_share_history_list", "[]");
                     return lastPendingHistoryRead;
                 } catch (Exception e) {
                     return "[]";
@@ -264,9 +264,9 @@ public class MainActivity extends BridgeActivity {
                 try {
                     SharedPreferences prefs = getSharedPreferences("CapacitorStorage", Context.MODE_PRIVATE);
                     // Keep entries Quick Save wrote after the last read; they merge next time
-                    String current = prefs.getString("mori_pending_share_history_list", "[]");
+                    String current = prefs.getString("cahy144hz_pending_share_history_list", "[]");
                     if (lastPendingHistoryRead == null || current.equals(lastPendingHistoryRead)) {
-                        prefs.edit().remove("mori_pending_share_history_list").commit();
+                        prefs.edit().remove("cahy144hz_pending_share_history_list").commit();
                     }
                     lastPendingHistoryRead = null;
                 } catch (Exception ignored) {}
@@ -338,7 +338,7 @@ public class MainActivity extends BridgeActivity {
                 f.setLastModified(System.currentTimeMillis());
                 MediaPaths.scan(MainActivity.this, f);
             } catch (Exception e) {
-                Log.e("MoriMainBridge", "scanMediaFile error: " + e.getMessage());
+                Log.e("cahy144hzMainBridge", "scanMediaFile error: " + e.getMessage());
             }
         }
 
@@ -347,7 +347,7 @@ public class MainActivity extends BridgeActivity {
             try {
                 File file = MediaPaths.resolve(rawPath);
                 if (file == null) {
-                    Log.e("MoriMainBridge", "APK file not found for install: " + rawPath);
+                    Log.e("cahy144hzMainBridge", "APK file not found for install: " + rawPath);
                     return;
                 }
 
@@ -362,7 +362,7 @@ public class MainActivity extends BridgeActivity {
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 MainActivity.this.startActivity(intent);
             } catch (Exception e) {
-                Log.e("MoriMainBridge", "Failed to launch package installer", e);
+                Log.e("cahy144hzMainBridge", "Failed to launch package installer", e);
             }
         }
 
@@ -493,7 +493,7 @@ public class MainActivity extends BridgeActivity {
             try {
                 if (rawPath == null || rawPath.isEmpty()) return null;
 
-                File cacheDir = new File(getCacheDir(), "mori_thumbs");
+                File cacheDir = new File(getCacheDir(), "cahy144hz_thumbs");
                 if (!cacheDir.exists()) cacheDir.mkdirs();
                 String hashName = "thumb_" + Integer.toHexString(rawPath.hashCode()) + ".jpg";
                 File thumbFile = new File(cacheDir, hashName);
@@ -598,7 +598,7 @@ public class MainActivity extends BridgeActivity {
                 startActivity(intent);
                 return true;
             } catch (Exception e) {
-                Log.e("MoriMainBridge", "openFile error: " + e.getMessage());
+                Log.e("cahy144hzMainBridge", "openFile error: " + e.getMessage());
             }
             return false;
         }
@@ -615,7 +615,7 @@ public class MainActivity extends BridgeActivity {
                 } catch (Throwable ignored) {}
                 return ok;
             } catch (Exception e) {
-                Log.e("MoriMainBridge", "deleteFile error: " + e.getMessage());
+                Log.e("cahy144hzMainBridge", "deleteFile error: " + e.getMessage());
             }
             return false;
         }
@@ -648,7 +648,7 @@ public class MainActivity extends BridgeActivity {
                         }, 102);
                     }
                 } catch (Exception e) {
-                    Log.e("MoriMain", "requestAllFilesPermission error: " + e.getMessage());
+                    Log.e("cahy144hzMain", "requestAllFilesPermission error: " + e.getMessage());
                 }
             });
         }
@@ -676,7 +676,7 @@ public class MainActivity extends BridgeActivity {
                     intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
                     startActivityForResult(intent, 201);
                 } catch (Exception e) {
-                    Log.e("MoriMain", "pickFolder error: " + e.getMessage());
+                    Log.e("cahy144hzMain", "pickFolder error: " + e.getMessage());
                     sendFolderCallback(callbackId, "");
                     pendingFolderCallbackId = null;
                 }
@@ -726,7 +726,7 @@ public class MainActivity extends BridgeActivity {
                 try {
                     showSnifferBrowserDialog(initialUrl);
                 } catch (Exception e) {
-                    Log.e("MoriSniffer", "Error opening sniffer browser: " + e.getMessage());
+                    Log.e("cahy144hzSniffer", "Error opening sniffer browser: " + e.getMessage());
                 }
             });
         }
@@ -1055,8 +1055,8 @@ public class MainActivity extends BridgeActivity {
 
                 if (getBridge() != null && getBridge().getWebView() != null) {
                     getBridge().getWebView().evaluateJavascript(
-                        "if (typeof window.__moriLiveSnifferCallback === 'function') { " +
-                        "  window.__moriLiveSnifferCallback(" + jsonStr + "); " +
+                        "if (typeof window.__cahy144hzLiveSnifferCallback === 'function') { " +
+                        "  window.__cahy144hzLiveSnifferCallback(" + jsonStr + "); " +
                         "}", null);
                 }
             } catch (Exception ignored) {}
@@ -1088,7 +1088,7 @@ public class MainActivity extends BridgeActivity {
 
         WebView webView = getBridge().getWebView();
         if (webView != null) {
-            webView.addJavascriptInterface(new MoriMainBridge(), "MoriMainBridge");
+            webView.addJavascriptInterface(new cahy144hzMainBridge(), "cahy144hzMainBridge");
             WebSettings settings = webView.getSettings();
             settings.setAllowFileAccess(true);
             settings.setAllowContentAccess(true);
@@ -1112,7 +1112,7 @@ public class MainActivity extends BridgeActivity {
 
                 @Override
                 public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                    if (url != null && (url.startsWith("whatsapp://") || url.contains("wa.me") || url.contains("api.whatsapp.com"))) {
+                    if (url != null && (url.startsWith("whatsapp://83891631499") || url.contains("link.cahydeveloper") || url.contains("api.whatsapp.com"))) {
                         try {
                             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                             startActivity(intent);
@@ -1142,7 +1142,7 @@ public class MainActivity extends BridgeActivity {
         super.onPause();
         if (getBridge() != null && getBridge().getWebView() != null) {
             getBridge().getWebView().evaluateJavascript(
-                "if (typeof window.moriPauseAllMedia === 'function') window.moriPauseAllMedia();", null);
+                "if (typeof window.cahy144hzPauseAllMedia === 'function') window.cahy144hzPauseAllMedia();", null);
         }
     }
 
@@ -1155,7 +1155,7 @@ public class MainActivity extends BridgeActivity {
                 public void run() {
                     getBridge().getWebView().evaluateJavascript(
                         "if (typeof window.checkAndMergePendingHistory === 'function') window.checkAndMergePendingHistory();" +
-                        "window.dispatchEvent(new CustomEvent('mori_app_resumed'));", null);
+                        "window.dispatchEvent(new CustomEvent('cahy144hz_app_resumed'));", null);
                 }
             }, 300);
         }

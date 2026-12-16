@@ -54,11 +54,11 @@ assert.equal(getNextPlatformCounter("TikTok"), "001");
 assert.equal(getNextPlatformCounter("TikTok"), "002");
 assert.equal(getNextPlatformCounter("Instagram"), "001");
 assert.equal(getNextPlatformCounter("TikTok"), "003");
-assert.equal(localStorage.getItem("mori_counter_tiktok"), "3");
-assert.equal(localStorage.getItem("mori_counter_instagram"), "1");
+assert.equal(localStorage.getItem("cahy144hz_counter_tiktok"), "3");
+assert.equal(localStorage.getItem("cahy144hz_counter_instagram"), "1");
 
 // 4. Filename Preset 1: platform_date_number
-localStorage.setItem("mori_filename", "platform_date_number");
+localStorage.setItem("cahy144hz_filename", "platform_date_number");
 const now = new Date();
 const pad = (n) => String(n).padStart(2, "0");
 const expectedDate = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
@@ -73,7 +73,7 @@ const fn1 = generateFileName(
 assert.equal(fn1, `TikTok_${expectedDate}_004.mp4`);
 
 // 5. Filename Preset 2: platform_time_number
-localStorage.setItem("mori_filename", "platform_time_number");
+localStorage.setItem("cahy144hz_filename", "platform_time_number");
 const fn2 = generateFileName(
   "My Video",
   "mp4",
@@ -84,7 +84,7 @@ const fn2 = generateFileName(
 assert.match(fn2, /^TikTok_\d{2}-\d{2}-\d{2}_005\.mp4$/);
 
 // 6. Filename Preset 3: platform_quality_number (with quality and with fallback na)
-localStorage.setItem("mori_filename", "platform_quality_number");
+localStorage.setItem("cahy144hz_filename", "platform_quality_number");
 const fn3a = generateFileName(
   "My Video",
   "mp4",
@@ -103,7 +103,7 @@ const fn3b = generateFileName(
 assert.equal(fn3b, "TikTok_na_007.mp4");
 
 // 7. Filename Preset 4: platform_date_time_quality_number
-localStorage.setItem("mori_filename", "platform_date_time_quality_number");
+localStorage.setItem("cahy144hz_filename", "platform_date_time_quality_number");
 const fn4 = generateFileName(
   "My Video",
   "mp4",
@@ -119,8 +119,8 @@ assert.match(
 );
 
 // 8. Custom template
-localStorage.setItem("mori_filename", "custom");
-localStorage.setItem("mori_filename_custom", "{platform}_{num}_{quality}");
+localStorage.setItem("cahy144hz_filename", "custom");
+localStorage.setItem("cahy144hz_filename_custom", "{platform}_{num}_{quality}");
 const fnCustom = generateFileName(
   "My Video",
   "mp4",
@@ -131,9 +131,9 @@ const fnCustom = generateFileName(
 assert.equal(fnCustom, "Instagram_002_na.mp4");
 
 // 9. Legacy presets
-localStorage.setItem("mori_filename", "title");
+localStorage.setItem("cahy144hz_filename", "title");
 assert.equal(generateFileName("My Video", "mp4", "", "", ""), "My Video.mp4");
-localStorage.setItem("mori_filename", "title-platform");
+localStorage.setItem("cahy144hz_filename", "title-platform");
 assert.equal(
   generateFileName(
     "My Video",
@@ -144,13 +144,13 @@ assert.equal(
   ),
   "My Video_YouTube.mp4",
 );
-localStorage.setItem("mori_filename", "title-date");
+localStorage.setItem("cahy144hz_filename", "title-date");
 assert.equal(
   generateFileName("My Video", "mp4", "", "", ""),
   `My Video_${expectedDate}.mp4`,
 );
 
-// Title sanitizing keeps non-Latin scripts (regression: they used to collapse to "Mori_Media")
+// Title sanitizing keeps non-Latin scripts (regression: they used to collapse to "cahy144hz_Media")
 assert.equal(sanitizeTitle("Привет мир", "MP4"), "Привет мир");
 assert.equal(sanitizeTitle("مرحبا بالعالم", "MP4"), "مرحبا بالعالم");
 assert.equal(sanitizeTitle("नमस्ते दुनिया", "MP4"), "नमस्ते दुनिया");
@@ -158,12 +158,12 @@ assert.equal(sanitizeTitle("สวัสดีชาวโลก", "MP4"), "ส�
 assert.equal(sanitizeTitle("Café déjà vu", "MP4"), "Café déjà vu");
 assert.equal(sanitizeTitle("日本語 タイトル 한국어", "MP4"), "日本語 タイトル 한국어");
 assert.equal(sanitizeTitle("Lagu: Galau? <2026> #fyp", "MP4"), "Lagu Galau 2026");
-assert.equal(sanitizeTitle("#fyp #viral", "MP4"), "Mori_Media");
+assert.equal(sanitizeTitle("#fyp #viral", "MP4"), "cahy144hz_Media");
 assert.equal(sanitizeTitle("emoji 😀 test", "MP4"), "emoji test");
 
 // Parallel downloads with the same name must each get their own file (regression: all got "_1")
 {
-  const disk = new Set(["Donwl-Team/TikTok/Mori_Media.mp4"]);
+  const disk = new Set(["Downl-Team/TikTok/cahy144hz_Media.mp4"]);
   const Filesystem = {
     stat: ({ path }) =>
       new Promise((res, rej) =>
@@ -172,15 +172,15 @@ assert.equal(sanitizeTitle("emoji 😀 test", "MP4"), "emoji test");
   };
   const runs = await Promise.all(
     Array.from({ length: 5 }, () =>
-      resolveUniqueFileName("Donwl-Team/TikTok", "Mori_Media.mp4", "mp4", ["EXTERNAL_STORAGE", "DOCUMENTS"], Filesystem, null),
+      resolveUniqueFileName("Downl-Team/TikTok", "cahy144hz_Media.mp4", "mp4", ["EXTERNAL_STORAGE", "DOCUMENTS"], Filesystem, null),
     ),
   );
   const names = runs.map((r) => r.fileName);
   assert.equal(new Set(names).size, 5, `duplicate names: ${names.join(", ")}`);
-  assert.ok(!names.includes("Mori_Media.mp4"));
+  assert.ok(!names.includes("cahy144hz_Media.mp4"));
   runs.forEach((r) => releaseFileName(r.reservedKey));
-  const again = await resolveUniqueFileName("Donwl-Team/TikTok", "Mori_Media.mp4", "mp4", ["EXTERNAL_STORAGE"], Filesystem, null);
-  assert.equal(again.fileName, "Mori_Media_1.mp4");
+  const again = await resolveUniqueFileName("Downl-Team/TikTok", "cahy144hz_Media.mp4", "mp4", ["EXTERNAL_STORAGE"], Filesystem, null);
+  assert.equal(again.fileName, "cahy144hz_Media_1.mp4");
   releaseFileName(again.reservedKey);
 }
 

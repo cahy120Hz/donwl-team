@@ -35,7 +35,7 @@ async function fetchLatestRelease() {
       url: UPDATE_CHECK_URL,
       headers: {
         Accept: "application/vnd.github+json",
-        "User-Agent": "Donwl-Team-App",
+        "User-Agent": "Downl-Team-App",
       },
     });
     data = typeof res.data === "string" ? JSON.parse(res.data) : res.data;
@@ -132,14 +132,14 @@ async function downloadAndInstallApk(apkAsset, latest, btn) {
     window.Capacitor?.isNativePlatform?.() &&
     window.Capacitor?.getPlatform?.() === "android";
 
-  if (!isAndroid || !window.MoriMainBridge?.installApk || !Filesystem) {
+  if (!isAndroid || !window.Cahy144hzMainBridge?.installApk || !Filesystem) {
     openExternalUrl(apkAsset?.browser_download_url || REPO_URL);
     return;
   }
 
   const lang = translations[currentLang] || {};
-  const apkFileName = apkAsset.name || `Donwl-Team-v${latest}.apk`;
-  const targetPath = `Download/Donwl-Team/${apkFileName}`;
+  const apkFileName = apkAsset.name || `Downl-Team-v${latest}.apk`;
+  const targetPath = `Download/Downl-Team/${apkFileName}`;
   let progressListener = null;
 
   const dlPrefix = (
@@ -201,7 +201,7 @@ async function downloadAndInstallApk(apkAsset, latest, btn) {
       if (uriObj?.uri) apkUri = uriObj.uri;
     } catch (_) {}
 
-    window.MoriMainBridge.installApk(apkUri);
+    window.Cahy144hzMainBridge.installApk(apkUri);
   } catch (err) {
     console.error("In-app update download failed:", err);
     const failMsg = lang["toast-download-failed"] || "Download failed";
@@ -277,7 +277,7 @@ function showUpdateModal(data, latest, isManual = false) {
     </div>
   `;
 
-  const skipKey = `mori_skip_auto_update_v${latest}`;
+  const skipKey = `cahy144hz_skip_auto_update_v${latest}`;
   showInfoModal(title, msg, {
     showDontShow: !isManual,
     dontShowKey: skipKey,
@@ -340,12 +340,12 @@ export async function checkUpdate() {
 }
 
 export async function autoCheckUpdate() {
-  if (localStorage.getItem("mori_auto_update") === "false") return;
+  if (localStorage.getItem("cahy144hz_auto_update") === "false") return;
 
   try {
     const data = await fetchLatestRelease();
     const latest = (data?.tag_name || "").replace(/^v/i, "");
-    const skipKey = `mori_skip_auto_update_v${latest}`;
+    const skipKey = `cahy144hz_skip_auto_update_v${latest}`;
     if (localStorage.getItem(skipKey)) return;
 
     if (latest && isNewerVersion(latest, APP_VERSION)) {
@@ -376,17 +376,17 @@ shareAppBtn?.addEventListener("click", async () => {
   const lang = translations[currentLang];
   if (window.Capacitor?.isNativePlatform?.() && Share) {
     await Share.share({
-      title: "Donwl-Team App",
+      title: "Downl-Team App",
       text: lang["share-msg"],
-      url: "https://github.com/cahy120Hz/donwl-team",
-      dialogTitle: "Share Donwl-Team",
+      url: "https://github.com/cahydeveloper/donwl-team",
+      dialogTitle: "Share Downl-Team",
     });
   } else {
     if (navigator.share) {
       navigator.share({
-        title: "Donwl-Team App",
+        title: "Downl-Team App",
         text: lang["share-msg"],
-        url: "https://github.com/cahy120Hz/donwl-team",
+        url: "https://github.com/cahydeveloper/donwl-team",
       });
     } else {
       showToast(t("toast-share-not-supported"));

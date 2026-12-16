@@ -99,7 +99,7 @@ infoOverlay?.addEventListener("click", (e) => {
 
 // Modal close handling (delegated to this module)
 export const hideModal = () => {
-  window._moriIsModalOpen = false;
+  window._cahy144hzIsModalOpen = false;
   const fsPlayer = document.querySelector(
     ".donwl-team-player-container.donwl-team-fullscreen",
   );

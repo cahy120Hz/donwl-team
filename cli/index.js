@@ -232,7 +232,7 @@ function formatStreamItem(d, i, allDownloads = []) {
   };
 }
 
-const MORI_BANNER = [
+const cahy144hz_BANNER = [
   "███╗   ███╗ ██████╗ ██████╗ ██╗",
   "████╗ ████║██╔═══██╗██╔══██╗██║",
   "██╔████╔██║██║   ██║██████╔╝██║",
@@ -242,7 +242,7 @@ const MORI_BANNER = [
 ];
 
 function renderBanner() {
-  return MORI_BANNER.map(
+  return cahy144hz_BANNER.map(
     (l) =>
       "  " +
       l
@@ -271,16 +271,16 @@ function printBanner(coreVer, scraprVer) {
 }
 
 async function ensureEnginesInstalled() {
-  const moriInstalled = isDonwlTeamInstalled();
+  const cahy144hzInstalled = isDonwlTeamInstalled();
   const scraprInstalled = isScraprInstalled();
 
-  if (moriInstalled || scraprInstalled) {
+  if (cahy144hzInstalled || scraprInstalled) {
     return true;
   }
 
   p.note(
-    `Welcome to Donwl Team CLI!\n\n` +
-      `Donwl Team is a lightweight CLI wrapper without pre-bundled scraper engines.\n` +
+    `Welcome to Downl-Team CLI!\n\n` +
+      `Downl-Team is a lightweight CLI wrapper without pre-bundled scraper engines.\n` +
       `Choose which engine(s) you would like to download to get started:`,
     pc.bold("First-Time Engine Setup"),
   );
@@ -290,7 +290,7 @@ async function ensureEnginesInstalled() {
     options: [
       {
         value: "both",
-        label: "Both (Donwl Team Core + Scrapr) [Recommended]",
+        label: "Both (Downl-Team Core + Scrapr) [Recommended]",
         hint: "All 27 platforms: social media, audio, file hosts & unshorteners",
       },
       {
@@ -300,7 +300,7 @@ async function ensureEnginesInstalled() {
       },
       {
         value: "donwl-team",
-        label: "Donwl Team Engine only (~80 KB)",
+        label: "Downl-Team Engine only (~80 KB)",
         hint: "Ultra lightweight core scrapers (TikTok, IG, YouTube, Spotify, X, etc.)",
       },
       {
@@ -319,12 +319,12 @@ async function ensureEnginesInstalled() {
 
   if (choice === "both" || choice === "donwl-team") {
     const s = p.spinner();
-    s.start(pc.dim("Installing Donwl Team Core Engine (~80 KB)..."));
+    s.start(pc.dim("Installing Downl-Team Core Engine (~80 KB)..."));
     try {
       const res = await downloadDonwlTeamEngine();
-      s.stop(pc.bold(`✔ Donwl Team Core Engine installed (v${res.version}).`));
+      s.stop(pc.bold(`✔ Downl-Team Core Engine installed (v${res.version}).`));
     } catch (err) {
-      s.stop(pc.bold(`✕ Failed to install Donwl Team Engine: ${err.message}`));
+      s.stop(pc.bold(`✕ Failed to install Downl-Team Engine: ${err.message}`));
     }
   }
 
@@ -360,7 +360,7 @@ ${pc.bold("USAGE:")}
   ${pc.white("npx @cahydeveloper/donwl-team")} ${pc.dim("[URL]")} ${pc.dim("[OPTIONS]")}
 
 ${pc.bold("OPTIONS:")}
-  ${pc.white("-o, --output <dir>")}             Destination folder (default: ${pc.dim("~/Downloads/Donwl Team")})
+  ${pc.white("-o, --output <dir>")}             Destination folder (default: ${pc.dim("~/Downloads/Downl-Team")})
   ${pc.white("-e, --engine <auto|donwl-team|scrapr>")}  Scraper engine choice (default: ${pc.dim("auto")})
   ${pc.white("-s, --server <1|2>")}              Choose scraper server (TikTok, IG, YouTube, X, Spotify)
   ${pc.white("-a, --audio")}                     Download audio-only stream (MP3/M4A)
@@ -578,7 +578,7 @@ async function handleScrapeAndDownload(targetUrl, options) {
       ? media.fallbackFromDonwlTeam
         ? pc.yellow(`[Scrapr • Fallback${serverTag}]`)
         : pc.cyan(`[Scrapr Engine${serverTag}]`)
-      : pc.green(`[Donwl Team Engine${serverTag}]`);
+      : pc.green(`[Downl-Team Engine${serverTag}]`);
 
   // Direct Link / Resolver Platforms (catbox, pixeldrain, sfl.gl, mediafire, sfile, etc.)
   if (RESOLVER_LINK_PLATFORMS.has(media.platform)) {
@@ -1586,18 +1586,18 @@ async function handleSearchAndDownload(query, forcedType = null, options = {}) {
 
 async function handleRollbackDonwlTeam() {
   const s = p.spinner();
-  s.start(pc.dim("Fetching Donwl Team Engine commit history from GitHub..."));
+  s.start(pc.dim("Fetching Downl-Team Engine commit history from GitHub..."));
   const history = await fetchDonwlTeamEngineHistory();
   s.stop(pc.dim("History fetched."));
 
   if (history.length === 0) {
-    p.log.warn("No signed Donwl Team Core versions found (or GitHub is unreachable).");
+    p.log.warn("No signed Downl-Team Core versions found (or GitHub is unreachable).");
     return false;
   }
 
   const currentVer = getActiveScraperVersion();
   const commitChoice = await p.select({
-    message: `Select Donwl Team Core version / commit (Current: v${currentVer || "none"}):`,
+    message: `Select Downl-Team Core version / commit (Current: v${currentVer || "none"}):`,
     options: [
       ...history.map((h, idx) => ({
         value: h.fullSha,
@@ -1611,12 +1611,12 @@ async function handleRollbackDonwlTeam() {
   if (p.isCancel(commitChoice) || commitChoice === "cancel") return false;
 
   const dlSpin = p.spinner();
-  dlSpin.start(pc.dim("Downloading Donwl Team Core bundle..."));
+  dlSpin.start(pc.dim("Downloading Downl-Team Core bundle..."));
   try {
     const res = await downloadDonwlTeamEngineByCommit(commitChoice, (msg) => {
       dlSpin.message(pc.dim(msg));
     });
-    dlSpin.stop(pc.bold(`✔ Donwl Team Core Engine installed (v${res.version}). Pinned; run /update to return to latest.`));
+    dlSpin.stop(pc.bold(`✔ Downl-Team Core Engine installed (v${res.version}). Pinned; run /update to return to latest.`));
     return true;
   } catch (err) {
     dlSpin.stop(pc.bold(`✕ Installation failed: ${err.message}`));
@@ -1695,16 +1695,16 @@ async function main() {
     if (core) parts.push(`donwl-team core v${core}`);
     if (scrapr) parts.push(`scrapr v${scrapr}`);
     const engStr = parts.length > 0 ? ` (${parts.join(" • ")})` : " (no engines installed)";
-    console.log(`Donwl Team CLI v${APP_VERSION}${engStr}`);
+    console.log(`Downl-Team CLI v${APP_VERSION}${engStr}`);
     process.exit(0);
   }
 
   // Handle manual OTA update flag
   if (values.update) {
-    const moriInst = isDonwlTeamInstalled();
+    const cahy144hzInst = isDonwlTeamInstalled();
     const scraprInst = isScraprInstalled();
 
-    if (!moriInst && !scraprInst) {
+    if (!cahy144hzInst && !scraprInst) {
       p.log.warn("No scraper engines installed yet. Run 'donwl-team' to set up engines.");
       process.exit(0);
     }
@@ -1712,25 +1712,25 @@ async function main() {
     const s = p.spinner();
     s.start(pc.dim("Checking remote scraper updates..."));
     try {
-      const [moriRes, scraprRes] = await Promise.allSettled([
-        moriInst ? checkForOtaUpdate(true) : Promise.resolve({ notInstalled: true }),
+      const [cahy144hzRes, scraprRes] = await Promise.allSettled([
+        cahy144hzInst ? checkForOtaUpdate(true) : Promise.resolve({ notInstalled: true }),
         scraprInst ? checkForScraprOtaUpdate(true) : Promise.resolve({ notInstalled: true }),
       ]);
 
-      const moriUpdate = moriRes.status === "fulfilled" ? moriRes.value : null;
+      const cahy144hzUpdate = cahy144hzRes.status === "fulfilled" ? cahy144hzRes.value : null;
       const scraprUpdate =
         scraprRes.status === "fulfilled" ? scraprRes.value : null;
 
       const lines = [];
-      if (moriUpdate?.updated) {
+      if (cahy144hzUpdate?.updated) {
         lines.push(
-          pc.bold(`✔ Donwl Team Core updated to v${moriUpdate.newVersion}`) +
-            (moriUpdate.changelog ? pc.dim(` — ${moriUpdate.changelog}`) : ""),
+          pc.bold(`✔ Downl-Team Core updated to v${cahy144hzUpdate.newVersion}`) +
+            (cahy144hzUpdate.changelog ? pc.dim(` — ${cahy144hzUpdate.changelog}`) : ""),
         );
-      } else if (moriInst && moriUpdate) {
+      } else if (cahy144hzInst && cahy144hzUpdate) {
         lines.push(
           pc.dim(
-            `Donwl Team Core is up to date (v${moriUpdate.currentVersion || getActiveScraperVersion()}).`,
+            `Downl-Team Core is up to date (v${cahy144hzUpdate.currentVersion || getActiveScraperVersion()}).`,
           ),
         );
       }
@@ -1770,7 +1770,7 @@ async function main() {
         if (ota?.updated) {
           p.log.message(
             pc.dim(
-              `● New Donwl Team Core patch installed in background: v${ota.newVersion}`,
+              `● New Downl-Team Core patch installed in background: v${ota.newVersion}`,
             ),
           );
         }
@@ -2307,7 +2307,7 @@ async function main() {
           }
 
           case "engine": {
-            const moriInst = isDonwlTeamInstalled();
+            const cahy144hzInst = isDonwlTeamInstalled();
             const scraprInst = isScraprInstalled();
             const currentPref = getSavedConfig().defaultEngine || "auto";
 
@@ -2315,12 +2315,12 @@ async function main() {
               {
                 value: "auto",
                 label: "Auto (Recommended)",
-                hint: `Cascade engines • Donwl Team: ${moriInst ? "v" + (getActiveScraperVersion() || "installed") : "missing"} • Scrapr: ${scraprInst ? "v" + (getActiveScraprVersion() || "installed") : "missing"}`,
+                hint: `Cascade engines • Downl-Team: ${cahy144hzInst ? "v" + (getActiveScraperVersion() || "installed") : "missing"} • Scrapr: ${scraprInst ? "v" + (getActiveScraprVersion() || "installed") : "missing"}`,
               },
               {
                 value: "donwl-team",
-                label: "Donwl Team Engine",
-                hint: `Core browser scrapers ~80 KB • ${moriInst ? "Installed (v" + (getActiveScraperVersion() || "1.0.0") + ")" : "Not installed"}`,
+                label: "Downl-Team Engine",
+                hint: `Core browser scrapers ~80 KB • ${cahy144hzInst ? "Installed (v" + (getActiveScraperVersion() || "1.0.0") + ")" : "Not installed"}`,
               },
               {
                 value: "scrapr",
@@ -2329,11 +2329,11 @@ async function main() {
               },
             ];
 
-            if (!moriInst || !scraprInst) {
+            if (!cahy144hzInst || !scraprInst) {
               options.push({
                 value: "install_missing",
                 label: "Install Missing Engine...",
-                hint: !moriInst && !scraprInst ? "Both missing" : !moriInst ? "Install Donwl Team" : "Install Scrapr",
+                hint: !cahy144hzInst && !scraprInst ? "Both missing" : !cahy144hzInst ? "Install Downl-Team" : "Install Scrapr",
               });
             }
 
@@ -2352,12 +2352,12 @@ async function main() {
             if (p.isCancel(choice)) break;
 
             if (choice === "install_missing") {
-              if (!moriInst) {
+              if (!cahy144hzInst) {
                 const s = p.spinner();
-                s.start(pc.dim("Installing Donwl Team Core Engine (~80 KB)..."));
+                s.start(pc.dim("Installing Downl-Team Core Engine (~80 KB)..."));
                 try {
                   const res = await downloadDonwlTeamEngine();
-                  s.stop(pc.bold(`✔ Donwl Team Core Engine installed (v${res.version}).`));
+                  s.stop(pc.bold(`✔ Downl-Team Core Engine installed (v${res.version}).`));
                 } catch (err) {
                   s.stop(pc.bold(`✕ Failed: ${err.message}`));
                 }
@@ -2380,9 +2380,9 @@ async function main() {
                 message: "Engine Management:",
                 options: [
                   {
-                    value: "reinstall_mori",
-                    label: "Reinstall Latest Donwl Team Engine (~80 KB)",
-                    hint: moriInst ? "Re-fetch latest bundle" : "Install",
+                    value: "reinstall_cahy144hz",
+                    label: "Reinstall Latest Downl-Team Engine (~80 KB)",
+                    hint: cahy144hzInst ? "Re-fetch latest bundle" : "Install",
                   },
                   {
                     value: "reinstall_scrapr",
@@ -2390,8 +2390,8 @@ async function main() {
                     hint: scraprInst ? "Re-fetch latest bundle" : "Install",
                   },
                   {
-                    value: "version_mori",
-                    label: "Choose / Downgrade Donwl Team Core Version...",
+                    value: "version_cahy144hz",
+                    label: "Choose / Downgrade Downl-Team Core Version...",
                     hint: "Install specific commit from GitHub",
                   },
                   {
@@ -2399,11 +2399,11 @@ async function main() {
                     label: "Choose / Downgrade Scrapr Engine Version...",
                     hint: "Install specific release from NPM",
                   },
-                  ...(moriInst
+                  ...(cahy144hzInst
                     ? [
                         {
-                          value: "uninstall_mori",
-                          label: "Uninstall Donwl Team Engine",
+                          value: "uninstall_cahy144hz",
+                          label: "Uninstall Downl-Team Engine",
                           hint: "Delete ~/.donwl-team/scrapers-bundle.js",
                         },
                       ]
@@ -2423,12 +2423,12 @@ async function main() {
 
               if (p.isCancel(mgmtChoice) || mgmtChoice === "cancel") break;
 
-              if (mgmtChoice === "reinstall_mori") {
+              if (mgmtChoice === "reinstall_cahy144hz") {
                 const s = p.spinner();
-                s.start(pc.dim("Downloading Donwl Team Engine..."));
+                s.start(pc.dim("Downloading Downl-Team Engine..."));
                 try {
                   const res = await downloadDonwlTeamEngine();
-                  s.stop(pc.bold(`✔ Donwl Team Engine installed (v${res.version}).`));
+                  s.stop(pc.bold(`✔ Downl-Team Engine installed (v${res.version}).`));
                 } catch (err) {
                   s.stop(pc.bold(`✕ Failed: ${err.message}`));
                 }
@@ -2441,13 +2441,13 @@ async function main() {
                 } catch (err) {
                   s.stop(pc.bold(`✕ Failed: ${err.message}`));
                 }
-              } else if (mgmtChoice === "version_mori") {
+              } else if (mgmtChoice === "version_cahy144hz") {
                 await handleRollbackDonwlTeam();
               } else if (mgmtChoice === "version_scrapr") {
                 await handleRollbackScrapr();
-              } else if (mgmtChoice === "uninstall_mori") {
+              } else if (mgmtChoice === "uninstall_cahy144hz") {
                 uninstallDonwlTeamEngine();
-                p.log.message(pc.dim("✔ Donwl Team Engine uninstalled."));
+                p.log.message(pc.dim("✔ Downl-Team Engine uninstalled."));
               } else if (mgmtChoice === "uninstall_scrapr") {
                 uninstallScraprEngine();
                 p.log.message(pc.dim("✔ Scrapr Engine uninstalled."));
@@ -2456,17 +2456,17 @@ async function main() {
             }
 
             // If selected donwl-team but not installed
-            if (choice === "donwl-team" && !moriInst) {
+            if (choice === "donwl-team" && !cahy144hzInst) {
               const confirmDl = await p.confirm({
-                message: "Donwl Team Engine is not installed. Download now (~80 KB)?",
+                message: "Downl-Team Engine is not installed. Download now (~80 KB)?",
                 initialValue: true,
               });
               if (!p.isCancel(confirmDl) && confirmDl) {
                 const s = p.spinner();
-                s.start(pc.dim("Downloading Donwl Team Engine..."));
+                s.start(pc.dim("Downloading Downl-Team Engine..."));
                 try {
                   const res = await downloadDonwlTeamEngine();
-                  s.stop(pc.bold(`✔ Donwl Team Engine installed (v${res.version}).`));
+                  s.stop(pc.bold(`✔ Downl-Team Engine installed (v${res.version}).`));
                 } catch (err) {
                   s.stop(pc.bold(`✕ Failed: ${err.message}`));
                   break;
@@ -2511,7 +2511,7 @@ async function main() {
               options: [
                 {
                   value: "donwl-team",
-                  label: "Donwl Team Core Engine",
+                  label: "Downl-Team Core Engine",
                   hint: `Current: v${getActiveScraperVersion() || "not installed"}`,
                 },
                 {
@@ -2683,7 +2683,7 @@ async function main() {
               `${pc.bold("Default Engine:")} ${pc.white(cfg.defaultEngine || "auto")}`,
               `${pc.bold("Default Server:")} ${pc.white(cfg.defaultServer || "auto")}`,
               `${pc.bold("CLI Version   :")} ${pc.white(`v${APP_VERSION}`)}`,
-              `${pc.bold("Donwl Team Core Ver :")} ${pc.white(`v${getActiveScraperVersion()}`)}`,
+              `${pc.bold("Downl-Team Core Ver :")} ${pc.white(`v${getActiveScraperVersion()}`)}`,
               `${pc.bold("Scrapr Ver    :")} ${pc.white(`v${getActiveScraprVersion()}`)}`,
               `${pc.bold("Config Path   :")} ${pc.dim(CONFIG_PATH)}`,
             ];
@@ -2756,14 +2756,14 @@ async function main() {
               pc.bold("Platform Breakdown:"),
               breakdown,
             ];
-            p.note(statLines.join("\n"), pc.dim("Donwl Team Download Statistics"));
+            p.note(statLines.join("\n"), pc.dim("Downl-Team Download Statistics"));
             break;
           }
 
           case "reset": {
             const confirm = await p.confirm({
               message:
-                "Reset Donwl Team config, cached scrapers, and history to factory defaults?",
+                "Reset Downl-Team config, cached scrapers, and history to factory defaults?",
               initialValue: false,
             });
             if (p.isCancel(confirm) || !confirm) {
@@ -2775,7 +2775,7 @@ async function main() {
             currentOutputDir = DEFAULT_DOWNLOAD_DIR;
             p.log.message(
               pc.bold(
-                "✔ Donwl Team reset to default state (config, OTA cache, history cleared).",
+                "✔ Downl-Team reset to default state (config, OTA cache, history cleared).",
               ),
             );
             break;
@@ -2787,7 +2787,7 @@ async function main() {
             s.start(pc.dim("Checking for updates..."));
             try {
               const cliVer = await checkCliUpdate();
-              const [moriRes, scraprRes] = await Promise.allSettled([
+              const [cahy144hzRes, scraprRes] = await Promise.allSettled([
                 isDonwlTeamInstalled()
                   ? checkForOtaUpdate(true)
                   : Promise.resolve({ notInstalled: true }),
@@ -2810,26 +2810,26 @@ async function main() {
                 );
               }
 
-              const moriUpdate =
-                moriRes.status === "fulfilled" ? moriRes.value : null;
+              const cahy144hzUpdate =
+                cahy144hzRes.status === "fulfilled" ? cahy144hzRes.value : null;
               const scraprUpdate =
                 scraprRes.status === "fulfilled" ? scraprRes.value : null;
 
-              if (moriUpdate?.notInstalled) {
+              if (cahy144hzUpdate?.notInstalled) {
                 p.log.step(
-                  pc.dim("Donwl Team Engine: Not installed (install with /engine)."),
+                  pc.dim("Downl-Team Engine: Not installed (install with /engine)."),
                 );
-              } else if (moriUpdate?.updated) {
+              } else if (cahy144hzUpdate?.updated) {
                 p.log.step(
-                  pc.bold(`✔ Donwl Team Core updated to v${moriUpdate.newVersion}`) +
-                    (moriUpdate.changelog
-                      ? pc.dim(` — ${moriUpdate.changelog}`)
+                  pc.bold(`✔ Downl-Team Core updated to v${cahy144hzUpdate.newVersion}`) +
+                    (cahy144hzUpdate.changelog
+                      ? pc.dim(` — ${cahy144hzUpdate.changelog}`)
                       : ""),
                 );
-              } else if (moriUpdate) {
+              } else if (cahy144hzUpdate) {
                 p.log.step(
                   pc.dim(
-                    `Donwl Team Core is up to date (v${moriUpdate.currentVersion || getActiveScraperVersion()}).`,
+                    `Downl-Team Core is up to date (v${cahy144hzUpdate.currentVersion || getActiveScraperVersion()}).`,
                   ),
                 );
               }
@@ -2913,12 +2913,12 @@ async function main() {
               `${pc.bold("/history")}       Interactive download history & redownload picker`,
               `${pc.bold("/delete")}        Interactive bulk delete from disk & history (Space)`,
               `${pc.bold("/stats")}         View total downloads & storage statistics`,
-              `${pc.bold("/config")}        Show active Donwl Team configuration`,
+              `${pc.bold("/config")}        Show active Downl-Team configuration`,
               `${pc.bold("/update")}        Check and apply remote OTA scraper patches`,
               `${pc.bold("/rollback")}      Rollback or install specific engine versions`,
-              `${pc.bold("/reset")}         Factory reset Donwl Team config, cache, & history`,
+              `${pc.bold("/reset")}         Factory reset Downl-Team config, cache, & history`,
               `${pc.bold("/clear")}         Clear screen and reprint header`,
-              `${pc.bold("/exit, /q")}      Exit Donwl Team CLI`,
+              `${pc.bold("/exit, /q")}      Exit Downl-Team CLI`,
             ];
             p.note(cmds.join("\n"), pc.dim("Available Commands"));
             break;

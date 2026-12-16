@@ -21,7 +21,7 @@ export const UA_PRESETS = {
 export const SAFARI_MOBILE_UA = UA_PRESETS.safari;
 
 export function getUserAgent() {
-  const mode = localStorage.getItem("mori_user_agent") || "default";
+  const mode = localStorage.getItem("cahy144hz_user_agent") || "default";
   return UA_PRESETS[mode] || UA_PRESETS.default;
 }
 
@@ -142,12 +142,12 @@ export async function cleanupOrphanedTempFiles() {
   const directoriesToTry = ["EXTERNAL_STORAGE", "DOCUMENTS", "EXTERNAL"];
   const normalize = (val, fallback) => {
     const raw = (val || fallback).trim().replace(/^\/+/, "");
-    if (raw === "Donwl-Team") return "Download/Donwl-Team";
-    if (raw === "Donwl-Team/Music") return "Download/Donwl-Team/Music";
+    if (raw === "Downl-Team") return "Download/Downl-Team";
+    if (raw === "Downl-Team/Music") return "Download/Downl-Team/Music";
     return raw.toLowerCase().startsWith("download") ? raw : `Download/${raw}`;
   };
-  const videoPath = normalize(localStorage.getItem("mori_download_path"), "Download/Donwl-Team");
-  const musicPath = normalize(localStorage.getItem("mori_music_path"), "Download/Donwl-Team/Music");
+  const videoPath = normalize(localStorage.getItem("cahy144hz_download_path"), "Download/Downl-Team");
+  const musicPath = normalize(localStorage.getItem("cahy144hz_music_path"), "Download/Downl-Team/Music");
   const platforms = [
     "",
     "/TikTok",

@@ -25,7 +25,7 @@ export const translations = {
 };
 export const SUPPORTED_LANGS = [
   "en",
-  "ckb",  
+  "ckb",
   "id",
   "ja",
   "ko",
@@ -39,19 +39,20 @@ export const SUPPORTED_LANGS = [
 
 /**
  * Detects device/browser language mapped to supported locales.
- * @returns {string} Supported language code (default 'en')
+ * Defaults to Indonesian ('id') for Downl-Team.
+ * @returns {string} Supported language code (default 'id')
  */
 export function detectSystemLanguage() {
   const navLangs =
     typeof navigator !== "undefined" && Array.isArray(navigator.languages) && navigator.languages.length
       ? navigator.languages
-      : [typeof navigator !== "undefined" ? navigator.language : "en"];
+      : [typeof navigator !== "undefined" ? navigator.language : "id"];
 
   for (const raw of navLangs) {
     if (!raw) continue;
     const l = String(raw).toLowerCase();
-    if (l.startsWith("zh")) return "zh";
     if (l.startsWith("id") || l.startsWith("in")) return "id";
+    if (l.startsWith("zh")) return "zh";
     if (l.startsWith("ja")) return "ja";
     if (l.startsWith("ko")) return "ko";
     if (l.startsWith("ckb") || l.startsWith("ku")) return "ckb";
@@ -62,29 +63,28 @@ export function detectSystemLanguage() {
     if (l.startsWith("es")) return "es";
     if (l.startsWith("en")) return "en";
   }
-  return "en";
+  return "id";
 }
 
 /**
- * Gets initial language: stored preference or auto-detected system language.
- * Saves detected language to localStorage on first launch.
+ * Gets initial language: stored preference or defaults to Bahasa Indonesia ('id') on first launch.
  * @returns {string}
  */
 export function getInitialLanguage() {
   try {
-    let lang = localStorage.getItem("mori_lang");
+    let lang = localStorage.getItem("cahy144hz_lang");
     if (!lang || !translations[lang]) {
-      lang = detectSystemLanguage();
-      localStorage.setItem("mori_lang", lang);
+      lang = "id";
+      localStorage.setItem("cahy144hz_lang", lang);
     }
     return lang;
   } catch {
-    return detectSystemLanguage();
+    return "id";
   }
 }
 
 /**
- * Translates a given key with automatic fallback to English and variable interpolation.
+ * Translates a given key with automatic fallback to Indonesian/English and variable interpolation.
  *
  * @param {string} key - The translation key (e.g. "batch-download-all")
  * @param {Record<string, string|number>} [params] - Optional map of variables to replace (e.g. { count: 5 })
@@ -94,7 +94,10 @@ export function getInitialLanguage() {
 export function t(key, params = {}, lang = null) {
   const activeLang = lang || getInitialLanguage();
   let text =
-    translations[activeLang]?.[key] ?? translations["en"]?.[key] ?? key;
+    translations[activeLang]?.[key] ??
+    translations["id"]?.[key] ??
+    translations["en"]?.[key] ??
+    key;
 
   if (params && typeof params === "object") {
     for (const [k, v] of Object.entries(params)) {

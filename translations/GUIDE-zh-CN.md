@@ -1,4 +1,4 @@
-# Donwl-Team 安装与使用指南
+# Downl-Team 安装与使用指南
 
 其他语言：[English](../GUIDE.md) · [Bahasa Indonesia](GUIDE-id.md) · [Español](GUIDE-es.md)
 
@@ -6,37 +6,37 @@
 
 ## 下载版本
 
-从 [GitHub Releases](https://github.com/cahy120Hz/donwl-team/releases) 下载官方安装包，或通过 npm 安装。
+从 [GitHub Releases](https://github.com/cahydeveloper/donwl-team/releases) 下载官方安装包，或通过 npm 安装。
 
 | 平台 | 文件 | 安装方式 |
 | :--- | :--- | :--- |
-| Android | `Donwl-Team v{VERSION}.apk` | 直接安装 |
-| iOS | `Donwl-Team v{VERSION}.ipa` | 侧载（AltStore、TrollStore、Scarlet） |
-| 桌面 CLI | `@cahy120Hz/donwl-team` | `npx @cahy120Hz/donwl-team` 或 `npm i -g @cahy120Hz/donwl-team` |
+| Android | `Downl-Team v{VERSION}.apk` | 直接安装 |
+| iOS | `Downl-Team v{VERSION}.ipa` | 侧载（AltStore、TrollStore、Scarlet） |
+| 桌面 CLI | `@cahydeveloper/donwl-team` | `npx @cahydeveloper/donwl-team` 或 `npm i -g @cahydeveloper/donwl-team` |
 
 ## Android 安装
 
 ### 常规安装
-1. 下载 `Donwl-Team v{VERSION}.apk`。
+1. 下载 `Downl-Team v{VERSION}.apk`。
 2. 打开 APK 并点击安装。
 3. 按系统提示授予存储权限。
 
 ### Play 保护机制提示
-Donwl-Team 是开源应用，不通过 Google Play 商店分发，没有商业证书，因此 Play 保护机制可能会提示：
+Downl-Team 是开源应用，不通过 Google Play 商店分发，没有商业证书，因此 Play 保护机制可能会提示：
 1. 点击“了解详情”。
 2. 点击“仍然安装”。
 3. 安装前可将 APK 上传至 [VirusTotal](https://www.virustotal.com/) 扫描。
 
 ## 桌面 CLI
 
-在终端中直接运行 Donwl-Team：
+在终端中直接运行 Downl-Team：
 
 ```bash
 # 直接运行
-npx @cahy120Hz/donwl-team
+npx @cahydeveloper/donwl-team
 
 # 或全局安装
-npm install -g @cahy120Hz/donwl-team
+npm install -g @cahydeveloper/donwl-team
 donwl-team
 ```
 
@@ -44,12 +44,12 @@ donwl-team
 
 ## iOS 侧载
 
-通过以下任一工具安装 `Donwl-Team v{VERSION}.ipa`：
+通过以下任一工具安装 `Downl-Team v{VERSION}.ipa`：
 
 ### AltStore 或 Sideloadly
 适用于任意现代 iOS 版本（免越狱）。首次安装需要电脑。
 1. 在电脑上安装 [AltStore](https://altstore.io/) 或 [Sideloadly](https://sideloadly.io/)。
-2. 下载 `Donwl-Team v{VERSION}.ipa`。
+2. 下载 `Downl-Team v{VERSION}.ipa`。
 3. 用 USB 连接手机，使用免费 Apple ID 安装。
 4. AltStore 会在同一 Wi-Fi 下每 7 天自动刷新证书。
 
@@ -61,14 +61,14 @@ donwl-team
 ### Scarlet 或 Esign
 使用企业证书直接在手机上安装，无需电脑。
 1. 在 iPhone 上打开 Scarlet 或 Esign。
-2. 导入 `Donwl-Team v{VERSION}.ipa` 并点击签名安装。
+2. 导入 `Downl-Team v{VERSION}.ipa` 并点击签名安装。
 
 ## 使用方法
 
 1. 单链下载：
-   复制支持平台的链接，打开 Donwl-Team，点击解析，选择画质或格式后点击下载。
+   复制支持平台的链接，打开 Downl-Team，点击解析，选择画质或格式后点击下载。
 2. 分享菜单（Android）：
-   在 TikTok、Instagram 或 YouTube 中点击分享并选择 Donwl-Team，无需切出应用即可下载。
+   在 TikTok、Instagram 或 YouTube 中点击分享并选择 Downl-Team，无需切出应用即可下载。
 3. 批量下载：
    在输入框中粘贴多个链接（用换行或空格分隔）。
 4. 播放列表与专辑：
@@ -80,7 +80,7 @@ donwl-team
 
 ## 隐私
 
-Donwl-Team 无广告、无分析，也不含任何后台追踪代码。网络请求与文件保存均在本地设备运行。可在 [VirusTotal](https://www.virustotal.com/) 验证安装包安全性。
+Downl-Team 无广告、无分析，也不含任何后台追踪代码。网络请求与文件保存均在本地设备运行。可在 [VirusTotal](https://www.virustotal.com/) 验证安装包安全性。
 
 ---
 

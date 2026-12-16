@@ -2,12 +2,12 @@
 import { platformVal } from "../core.js";
 
 /**
- * Synchronizes a single Donwl-Team setting to Android SharedPreferences for background & share activities
+ * Synchronizes a single Downl-Team setting to Android SharedPreferences for background & share activities
  */
 export function syncSettingToNative(key, val) {
-  if (window.MoriMainBridge?.saveSetting) {
+  if (window.Cahy144hzMainBridge?.saveSetting) {
     try {
-      window.MoriMainBridge.saveSetting(key, String(val));
+      window.Cahy144hzMainBridge.saveSetting(key, String(val));
     } catch (e) {
       console.error("syncSettingToNative error", e);
     }
@@ -19,18 +19,18 @@ export function syncSettingToNative(key, val) {
  */
 export function syncAllSettingsToNative() {
   const keys = [
-    "mori_lang",
-    "mori_theme",
-    "mori_font",
-    "mori_prefer_server",
-    "mori_download_path",
-    "mori_music_path",
-    "mori_auto_folder",
-    "mori_filename",
-    "mori_filename_custom",
-    "mori_incognito",
-    "mori_auto_download",
-    "mori_wifi_only",
+    "cahy144hz_lang",
+    "cahy144hz_theme",
+    "cahy144hz_font",
+    "cahy144hz_prefer_server",
+    "cahy144hz_download_path",
+    "cahy144hz_music_path",
+    "cahy144hz_auto_folder",
+    "cahy144hz_filename",
+    "cahy144hz_filename_custom",
+    "cahy144hz_incognito",
+    "cahy144hz_auto_download",
+    "cahy144hz_wifi_only",
   ];
   keys.forEach((key) => {
     const val = localStorage.getItem(key);

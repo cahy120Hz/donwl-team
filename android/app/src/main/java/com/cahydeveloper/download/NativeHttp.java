@@ -27,7 +27,7 @@ import okhttp3.Response;
 
 /** Shared OkHttp client, cookie jar and JS request bridge for MainActivity and ShareActivity. */
 final class NativeHttp {
-    private static final String TAG = "MoriHttp";
+    private static final String TAG = "cahy144hzHttp";
 
     static final String DEFAULT_USER_AGENT =
             "Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36";
@@ -206,10 +206,10 @@ final class NativeHttp {
         String id = JSONObject.quote(reqId != null ? reqId : "");
         String val = JSONObject.quote(result != null ? result : "");
         return "(function(){var id=" + id + ";" +
-                "var cb=(window.__moriNativeCallbacks&&window.__moriNativeCallbacks[id])||" +
-                "(window.__moriShareCallbacks&&window.__moriShareCallbacks[id]);" +
-                "if(window.__moriNativeCallbacks)delete window.__moriNativeCallbacks[id];" +
-                "if(window.__moriShareCallbacks)delete window.__moriShareCallbacks[id];" +
+                "var cb=(window.__cahy144hzNativeCallbacks&&window.__cahy144hzNativeCallbacks[id])||" +
+                "(window.__cahy144hzShareCallbacks&&window.__cahy144hzShareCallbacks[id]);" +
+                "if(window.__cahy144hzNativeCallbacks)delete window.__cahy144hzNativeCallbacks[id];" +
+                "if(window.__cahy144hzShareCallbacks)delete window.__cahy144hzShareCallbacks[id];" +
                 "if(cb)cb(" + val + ");})();";
     }
 }

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="notif_channel_download">Donwl-Team 后台下载</string>
-    <string name="notif_channel_download_desc">下载媒体时保持 Donwl-Team 在后台运行</string>
-    <string name="notif_channel_complete">Donwl-Team 下载</string>
-    <string name="notif_channel_complete_desc">Donwl-Team 下载通知</string>
+    <string name="notif_channel_download">Downl-Team 后台下载</string>
+    <string name="notif_channel_download_desc">下载媒体时保持 Downl-Team 在后台运行</string>
+    <string name="notif_channel_complete">Downl-Team 下载</string>
+    <string name="notif_channel_complete_desc">Downl-Team 下载通知</string>
     <string name="notif_downloading">正在下载媒体…</string>
-    <string name="notif_downloader_title">Donwl-Team 下载器</string>
+    <string name="notif_downloader_title">Downl-Team 下载器</string>
     <string name="notif_complete">下载完成 ✓</string>
     <string name="notif_failed">下载失败</string>
     <string name="notif_media">媒体</string>

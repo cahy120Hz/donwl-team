@@ -1,8 +1,8 @@
 // core.js — konstanta, DOM refs, state bersama
 import { translations, getInitialLanguage } from "../i18n/index.js";
 
-export const APP_VERSION = "4.8.0";
-export const GITHUB_REPO = "cahy120Hz/donwl-team";
+export const APP_VERSION = "1.0.0";
+export const GITHUB_REPO = "cahydeveloper/donwl-team";
 export const UPDATE_CHECK_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 export const REPO_URL = `https://github.com/${GITHUB_REPO}`;
 

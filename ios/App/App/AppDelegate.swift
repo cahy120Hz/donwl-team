@@ -11,7 +11,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         DispatchQueue.main.async { [weak self] in
             if let bridgeVC = self?.window?.rootViewController as? CAPBridgeViewController {
-                MoriBridgeManager.shared.attach(to: bridgeVC)
+                Cahy144hzBridgeManager.shared.attach(to: bridgeVC)
             }
         }
         return true
@@ -32,9 +32,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 }
 
-// MARK: - Mori Native Bridge Manager
-final class MoriBridgeManager: NSObject, WKScriptMessageHandler {
-    static let shared = MoriBridgeManager()
+// MARK: - cahy144hz Native Bridge Manager
+final class Cahy144hzBridgeManager: NSObject, WKScriptMessageHandler {
+    static let shared = Cahy144hzBridgeManager()
     private weak var bridgeViewController: CAPBridgeViewController?
     private var hasAttached = false
 
@@ -45,25 +45,25 @@ final class MoriBridgeManager: NSObject, WKScriptMessageHandler {
         guard !hasAttached else { return }
         hasAttached = true
 
-        webView.configuration.userContentController.add(self, name: "moriNativeBridge")
+        webView.configuration.userContentController.add(self, name: "cahy144hzNativeBridge")
 
         let bridgeScript = """
         (function() {
-            window.MoriMainBridge = window.MoriMainBridge || {};
-            window.MoriMainBridge.openSnifferBrowser = function(url) {
-                if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.moriNativeBridge) {
-                    window.webkit.messageHandlers.moriNativeBridge.postMessage({ action: 'openSnifferBrowser', url: String(url || '') });
+            window.Cahy144hzMainBridge = window.Cahy144hzMainBridge || {};
+            window.Cahy144hzMainBridge.openSnifferBrowser = function(url) {
+                if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.cahy144hzNativeBridge) {
+                    window.webkit.messageHandlers.cahy144hzNativeBridge.postMessage({ action: 'openSnifferBrowser', url: String(url || '') });
                 }
             };
-            window.MoriMainBridge.saveToCameraRoll = function(path) {
-                if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.moriNativeBridge) {
-                    window.webkit.messageHandlers.moriNativeBridge.postMessage({ action: 'saveToCameraRoll', path: String(path || '') });
+            window.Cahy144hzMainBridge.saveToCameraRoll = function(path) {
+                if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.cahy144hzNativeBridge) {
+                    window.webkit.messageHandlers.cahy144hzNativeBridge.postMessage({ action: 'saveToCameraRoll', path: String(path || '') });
                 }
             };
-            window.MoriMainBridge.scanMediaFile = function(path) {
-                var enabled = localStorage.getItem('mori_save_to_photos') !== 'false';
-                if (enabled && window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.moriNativeBridge) {
-                    window.webkit.messageHandlers.moriNativeBridge.postMessage({ action: 'saveToCameraRoll', path: String(path || '') });
+            window.Cahy144hzMainBridge.scanMediaFile = function(path) {
+                var enabled = localStorage.getItem('cahy144hz_save_to_photos') !== 'false';
+                if (enabled && window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.cahy144hzNativeBridge) {
+                    window.webkit.messageHandlers.cahy144hzNativeBridge.postMessage({ action: 'saveToCameraRoll', path: String(path || '') });
                 }
             };
         })();
@@ -74,7 +74,7 @@ final class MoriBridgeManager: NSObject, WKScriptMessageHandler {
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard message.name == "moriNativeBridge",
+        guard message.name == "cahy144hzNativeBridge",
               let dict = message.body as? [String: Any],
               let action = dict["action"] as? String else { return }
 
@@ -87,7 +87,7 @@ final class MoriBridgeManager: NSObject, WKScriptMessageHandler {
 
     private func saveToCameraRoll(rawPath: String) {
         guard let fileUrl = resolveFileURL(from: rawPath) else {
-            print("[MoriBridge] saveToCameraRoll: file not found for path: \(rawPath)")
+            print("[Cahy144hzBridge] saveToCameraRoll: file not found for path: \(rawPath)")
             return
         }
 
@@ -96,7 +96,7 @@ final class MoriBridgeManager: NSObject, WKScriptMessageHandler {
         let isPhoto = ["jpg", "jpeg", "png", "webp", "gif", "heic", "bmp"].contains(ext)
 
         guard isVideo || isPhoto else {
-            print("[MoriBridge] saveToCameraRoll: skipping unsupported media extension: .\(ext)")
+            print("[Cahy144hzBridge] saveToCameraRoll: skipping unsupported media extension: .\(ext)")
             return
         }
 
@@ -109,9 +109,9 @@ final class MoriBridgeManager: NSObject, WKScriptMessageHandler {
                 }
             }) { success, error in
                 if success {
-                    print("[MoriBridge] Successfully saved \(fileUrl.lastPathComponent) to Camera Roll.")
+                    print("[Cahy144hzBridge] Successfully saved \(fileUrl.lastPathComponent) to Camera Roll.")
                 } else if let error = error {
-                    print("[MoriBridge] Failed to save to Camera Roll: \(error.localizedDescription)")
+                    print("[Cahy144hzBridge] Failed to save to Camera Roll: \(error.localizedDescription)")
                 }
             }
         }
@@ -121,7 +121,7 @@ final class MoriBridgeManager: NSObject, WKScriptMessageHandler {
                 if status == .authorized || status == .limited {
                     executeSave()
                 } else {
-                    print("[MoriBridge] Photo library authorization denied/restricted: \(status.rawValue)")
+                    print("[Cahy144hzBridge] Photo library authorization denied/restricted: \(status.rawValue)")
                 }
             }
         } else {
@@ -129,7 +129,7 @@ final class MoriBridgeManager: NSObject, WKScriptMessageHandler {
                 if status == .authorized {
                     executeSave()
                 } else {
-                    print("[MoriBridge] Photo library authorization denied: \(status.rawValue)")
+                    print("[Cahy144hzBridge] Photo library authorization denied: \(status.rawValue)")
                 }
             }
         }
@@ -196,8 +196,8 @@ final class MoriBridgeManager: NSObject, WKScriptMessageHandler {
 
     private func openSnifferBrowser(initialUrl: String) {
         guard let rootVC = bridgeViewController else { return }
-        let snifferVC = MoriSnifferViewController(initialUrl: initialUrl) { [weak self] resultJson in
-            let js = "if (window.__moriLiveSnifferCallback) { window.__moriLiveSnifferCallback(\(resultJson)); }"
+        let snifferVC = Cahy144hzSnifferViewController(initialUrl: initialUrl) { [weak self] resultJson in
+            let js = "if (window.__cahy144hzLiveSnifferCallback) { window.__cahy144hzLiveSnifferCallback(\(resultJson)); }"
             self?.bridgeViewController?.webView?.evaluateJavaScript(js, completionHandler: nil)
         }
         snifferVC.modalPresentationStyle = .fullScreen
@@ -206,7 +206,7 @@ final class MoriBridgeManager: NSObject, WKScriptMessageHandler {
 }
 
 // MARK: - In-App Live Browser Sniffer
-final class MoriSnifferViewController: UIViewController, WKNavigationDelegate, WKScriptMessageHandler {
+final class Cahy144hzSnifferViewController: UIViewController, WKNavigationDelegate, WKScriptMessageHandler {
     private let initialUrl: String
     private let onComplete: ((String) -> Void)?
 
@@ -250,7 +250,7 @@ final class MoriSnifferViewController: UIViewController, WKNavigationDelegate, W
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         webView.stopLoading()
-        webView.configuration.userContentController.removeScriptMessageHandler(forName: "moriMediaDetected")
+        webView.configuration.userContentController.removeScriptMessageHandler(forName: "cahy144hzMediaDetected")
         progressObserver?.invalidate()
     }
 
@@ -380,17 +380,17 @@ final class MoriSnifferViewController: UIViewController, WKNavigationDelegate, W
         config.preferences.javaScriptCanOpenWindowsAutomatically = true
 
         let userContentController = WKUserContentController()
-        userContentController.add(self, name: "moriMediaDetected")
+        userContentController.add(self, name: "cahy144hzMediaDetected")
 
         let snifferScriptSource = """
         (function() {
-            if (window.__moriSnifferActive) return;
-            window.__moriSnifferActive = true;
+            if (window.__cahy144hzSnifferActive) return;
+            window.__cahy144hzSnifferActive = true;
 
             function report(u, type) {
                 if (!u || typeof u !== 'string') return;
                 try {
-                    window.webkit.messageHandlers.moriMediaDetected.postMessage({ url: u, type: type || 'MEDIA' });
+                    window.webkit.messageHandlers.cahy144hzMediaDetected.postMessage({ url: u, type: type || 'MEDIA' });
                 } catch(e) {}
             }
 
@@ -510,7 +510,7 @@ final class MoriSnifferViewController: UIViewController, WKNavigationDelegate, W
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard message.name == "moriMediaDetected",
+        guard message.name == "cahy144hzMediaDetected",
               let dict = message.body as? [String: Any],
               let url = dict["url"] as? String else { return }
 

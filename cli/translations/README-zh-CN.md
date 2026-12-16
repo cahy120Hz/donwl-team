@@ -8,17 +8,17 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/@cahydeveloper/donwl-team"><img src="https://img.shields.io/npm/v/@cahydeveloper/donwl-team?style=flat-square&color=blue" alt="NPM 版本"></a>
   <a href="https://www.npmjs.com/package/@cahydeveloper/donwl-team"><img src="https://img.shields.io/npm/dm/@cahydeveloper/donwl-team?style=flat-square&color=green" alt="NPM 下载量"></a>
-  <a href="https://github.com/cahy120Hz/donwl-team"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="开源协议"></a>
-  <a href="https://github.com/cahy120Hz/donwl-team"><img src="https://img.shields.io/badge/GitHub-cahy144hz%2FDonwl Team-black?style=flat-square&logo=github" alt="GitHub"></a>
+  <a href="https://github.com/cahydeveloper/donwl-team"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="开源协议"></a>
+  <a href="https://github.com/cahydeveloper/donwl-team"><img src="https://img.shields.io/badge/GitHub-cahy144hz%2FDownl-Team-black?style=flat-square&logo=github" alt="GitHub"></a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cahy120Hz/donwl-team/main/assets/cli.webp" width="90%" alt="Donwl Team CLI 预览">
+  <img src="https://raw.githubusercontent.com/cahydeveloper/donwl-team/main/assets/cli.webp" width="90%" alt="Downl-Team CLI 预览">
 </p>
 
 ---
 
-**[Donwl Team](https://github.com/cahy120Hz/donwl-team)** 命令行工具。直接在终端中从 27 个主流平台下载无水印视频、高清原图、音频、整张播放列表，或将图集拼合编译为单份 PDF 文档。
+**[Downl-Team](https://github.com/cahydeveloper/donwl-team)** 命令行工具。直接在终端中从 27 个主流平台下载无水印视频、高清原图、音频、整张播放列表，或将图集拼合编译为单份 PDF 文档。
 
 ## 快速上手
 
@@ -71,7 +71,7 @@ donwl-team
   npx @cahydeveloper/donwl-team [URL] [参数]
 
 参数:
-  -o, --output <目录>             自定义下载目录 (默认: ~/Downloads/Donwl Team)
+  -o, --output <目录>             自定义下载目录 (默认: ~/Downloads/Downl-Team)
   -e, --engine <auto|donwl-team|scrapr> 解析引擎选择 (默认: auto)
   -s, --server <1|2>              选择服务器镜像 (TikTok, IG, YouTube, X, Spotify)
   -a, --audio                     仅提取并下载音频流 (MP3/M4A)
@@ -102,7 +102,7 @@ donwl-team
 | `/open` | — | 在访达 (Finder) 或文件资源管理器中打开下载目录 |
 | `/dir [路径]` | — | 查看或永久修改默认下载目录 |
 | `/server` | — | 切换默认爬虫镜像服务器 |
-| `/engine` | — | 在 Donwl Team 引擎、Scrapr 引擎或自动模式间切换 |
+| `/engine` | — | 在 Downl-Team 引擎、Scrapr 引擎或自动模式间切换 |
 | `/rollback` | — | 将解析引擎回滚至指定历史提交或版本 |
 | `/info [url]` | `/inspect` | 打印媒体详细参数与流列表，不执行下载 |
 | `/retry` | `/again` | 重新下载上次处理的链接 |
@@ -129,5 +129,5 @@ donwl-team
 
 ## 开源协议
 
-遵循 [GNU General Public License v3.0](https://github.com/cahy120Hz/donwl-team/blob/main/LICENSE) 开源协议。  
-属于 **[Donwl Team](https://github.com/cahy120Hz/donwl-team)** 项目的一部分。
+遵循 [GNU General Public License v3.0](https://github.com/cahydeveloper/donwl-team/blob/main/LICENSE) 开源协议。  
+属于 **[Downl-Team](https://github.com/cahydeveloper/donwl-team)** 项目的一部分。

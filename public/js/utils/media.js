@@ -4,7 +4,7 @@ import { Filesystem } from "./plugins.js";
 
 // Android native thumbnail off the UI thread; resolves null when unavailable
 export function getNativeVideoThumbnail(path) {
-  const bridge = typeof window !== "undefined" ? window.MoriMainBridge : null;
+  const bridge = typeof window !== "undefined" ? window.Cahy144hzMainBridge : null;
   if (!path || !bridge?.getVideoThumbnail) return Promise.resolve(null);
   if (!bridge.getVideoThumbnailAsync) {
     try {
@@ -15,12 +15,12 @@ export function getNativeVideoThumbnail(path) {
   }
   return new Promise((resolve) => {
     const id = "vt_" + Math.random().toString(36).slice(2, 11) + "_" + Date.now();
-    if (!window.__moriNativeCallbacks) window.__moriNativeCallbacks = {};
+    if (!window.__cahy144hzNativeCallbacks) window.__cahy144hzNativeCallbacks = {};
     const timer = setTimeout(() => {
-      delete window.__moriNativeCallbacks[id];
+      delete window.__cahy144hzNativeCallbacks[id];
       resolve(null);
     }, 20000);
-    window.__moriNativeCallbacks[id] = (val) => {
+    window.__cahy144hzNativeCallbacks[id] = (val) => {
       clearTimeout(timer);
       resolve(val || null);
     };
@@ -177,8 +177,8 @@ export function stopAllMedia(rootEl = document) {
 }
 
 if (typeof window !== "undefined") {
-  window.moriPauseAllMedia = () => pauseAllMedia(document);
-  window.moriStopAllMedia = () => stopAllMedia(document);
+  window.cahy144hzPauseAllMedia = () => pauseAllMedia(document);
+  window.cahy144hzStopAllMedia = () => stopAllMedia(document);
 
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") {

@@ -1,6 +1,6 @@
 /* Liquid (beta) glass preset. Loaded last: it turns the surface tokens into clear glass. */
 
-body.glass-liquid {
+body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) {
   --surface: rgba(255, 255, 255, 0.5);
   --surface-high: rgba(var(--primary-rgb), 0.08);
   --card-border: rgba(var(--primary-rgb), 0.14);
@@ -22,25 +22,25 @@ body.glass-liquid {
 }
 
 /* Corner Style still applies, on a rounder scale because the lens needs a curve to bend around */
-body.glass-liquid.corner-sharp {
+body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid).corner-sharp {
   --liquid-card: 12px;
   --liquid-control: 10px;
   --liquid-pill: 12px;
 }
 
-body.glass-liquid.corner-round {
+body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid).corner-round {
   --liquid-card: 30px;
   --liquid-control: 18px;
 }
 
-html body.glass-liquid {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) {
   --radius-m: var(--liquid-control);
   --radius-l: var(--liquid-card);
   --radius-lg: var(--liquid-card);
   --radius-xl: var(--liquid-card);
 }
 
-[data-theme="dark"] body.glass-liquid {
+[data-theme="dark"] body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) {
   --surface: rgba(255, 255, 255, 0.07);
   --card-border: rgba(255, 255, 255, 0.14);
   --liquid-float: rgba(var(--bg-rgb), 0.55);
@@ -54,7 +54,7 @@ html body.glass-liquid {
 }
 
 /* Light and shade from the current palette, so the glass has tone behind it without extra colors */
-body.glass-liquid::before {
+body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid)::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -68,12 +68,12 @@ body.glass-liquid::before {
     var(--bg-color);
 }
 
-html body.glass-liquid {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) {
   background: transparent;
 }
 
 /* Cards in the page: clear fill and bright rim. No blur, because only the soft backdrop is behind them. */
-html body.glass-liquid
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid)
   :is(
     #inputWrapper,
     .chip,
@@ -119,7 +119,7 @@ html body.glass-liquid
   box-shadow: var(--liquid-rim) !important;
 }
 
-html body.glass-liquid
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid)
   :is(
     .media-card,
     .settings-list,
@@ -132,16 +132,16 @@ html body.glass-liquid
   border-radius: var(--liquid-card) !important;
 }
 
-html body.glass-liquid
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid)
   :is(.custom-select, .dropdown-menu, .donwl-team-input-with-icon, .menu-icon, .tool-card-icon, .action-btn, .btn, .path-display-pill, input[type="text"], textarea) {
   border-radius: var(--liquid-control) !important;
 }
 
-html body.glass-liquid #inputWrapper {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) #inputWrapper {
   border-radius: var(--liquid-card) !important;
 }
 
-html body.glass-liquid
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid)
   :is(
     .platform-chips .chip,
     .gallery-chip,
@@ -154,39 +154,39 @@ html body.glass-liquid
   border-radius: var(--liquid-pill) !important;
 }
 
-html body.glass-liquid
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid)
   :is(.menu-icon, .tool-card-icon, .custom-select, .donwl-team-input-with-icon, .tool-input-wrapper input, .guide-icon, .guide-channel-item) {
   background: rgba(var(--primary-rgb), 0.06) !important;
   border-color: transparent !important;
 }
 
-html body.glass-liquid :is(.chip, .tool-card, .settings-menu-item, .gallery-item, .history-item):active {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) :is(.chip, .tool-card, .settings-menu-item, .gallery-item, .history-item):active {
   transform: scale(0.97);
 }
 
-html body.glass-liquid .toggle-switch label::before {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) .toggle-switch label::before {
   background-color: #fff;
 }
 
 /* The link box is the glass, so its field and label sit clear on it */
-html body.glass-liquid #inputWrapper :is(input[type="text"], .batch-url-textarea) {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) #inputWrapper :is(input[type="text"], .batch-url-textarea) {
   background: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
 }
 
-html body.glass-liquid #inputWrapper:focus-within {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) #inputWrapper:focus-within {
   box-shadow: var(--liquid-rim), 0 0 0 2px var(--primary) !important;
 }
 
-html body.glass-liquid .donwl-team-input-label {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) .donwl-team-input-label {
   background: transparent;
   top: -18px;
 }
 
 /* Floating controls: the lens bends what is behind their edge (--lens is set by liquid.js) */
-html body.glass-liquid :is(.donwl-team-dropup-menu, .donwl-team-fab-tonal, .download-bubble-btn, .custom-toast),
-html body.glass-liquid .bottom-nav::before {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) :is(.donwl-team-dropup-menu, .donwl-team-fab-tonal, .download-bubble-btn, .custom-toast),
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) .bottom-nav::before {
   background: var(--liquid-float) !important;
   backdrop-filter: var(--lens,) var(--liquid-blur) !important;
   -webkit-backdrop-filter: var(--lens,) var(--liquid-blur) !important;
@@ -194,45 +194,45 @@ html body.glass-liquid .bottom-nav::before {
   box-shadow: var(--liquid-rim) !important;
 }
 
-html body.glass-liquid :is(.donwl-team-dropup-item:not(.active), .donwl-team-fab-tonal) {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) :is(.donwl-team-dropup-item:not(.active), .donwl-team-fab-tonal) {
   color: var(--text-main);
 }
 
-html body.glass-liquid .donwl-team-dropup-menu {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) .donwl-team-dropup-menu {
   border-radius: min(var(--liquid-pill), 26px);
 }
 
-html body.glass-liquid .donwl-team-dropup-item {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) .donwl-team-dropup-item {
   border-radius: min(var(--liquid-pill), 22px);
 }
 
-html body.glass-liquid .custom-toast {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) .custom-toast {
   --liquid-float: var(--liquid-sheet);
   border-radius: var(--liquid-pill);
 }
 
 /* Menus open over text, and cannot blur it from inside a card, so they stay solid */
-html body.glass-liquid :is(.dropdown-menu, .gallery-sort-menu, .download-bubble-dropup) {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) :is(.dropdown-menu, .gallery-sort-menu, .download-bubble-dropup) {
   background: var(--liquid-menu) !important;
   border-color: transparent !important;
   box-shadow: var(--liquid-rim), 0 14px 36px rgba(0, 0, 0, 0.18) !important;
 }
 
 /* The overlay already blurs the page behind sheets */
-html body.glass-liquid .modal-overlay {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) .modal-overlay {
   background: rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
 
-html body.glass-liquid :is(.modal-content, .confirm-modal, .guide-modal, .pin-modal, .quick-action-sheet, .action-sheet) {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) :is(.modal-content, .confirm-modal, .guide-modal, .pin-modal, .quick-action-sheet, .action-sheet) {
   background: var(--liquid-sheet) !important;
   border-color: transparent !important;
   box-shadow: var(--liquid-rim) !important;
 }
 
 /* The primary action stays dark so its label keeps contrast */
-html body.glass-liquid #downloadBtn {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) #downloadBtn {
   background:
     linear-gradient(160deg, rgba(255, 255, 255, 0.2), transparent 55%),
     rgba(var(--primary-rgb), 0.9) !important;
@@ -244,7 +244,7 @@ html body.glass-liquid #downloadBtn {
 }
 
 /* Classic navbar: a floating capsule. Its glass sits on ::before so the drop can bend the icons too. */
-html body.glass-liquid .bottom-nav {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) .bottom-nav {
   left: 12px;
   right: 12px;
   bottom: calc(10px + env(safe-area-inset-bottom, 0px));
@@ -260,14 +260,14 @@ html body.glass-liquid .bottom-nav {
   touch-action: none;
 }
 
-html body.glass-liquid .bottom-nav::before {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) .bottom-nav::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
 }
 
-html body.glass-liquid .nav-item {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) .nav-item {
   position: relative;
   z-index: 1;
   padding: 8px 2px;
@@ -276,7 +276,7 @@ html body.glass-liquid .nav-item {
 }
 
 /* Two live lenses at once drop frames, so the bar rests its own while the drop is held */
-html body.glass-liquid .bottom-nav:has(.lifted)::before {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) .bottom-nav:has(.lifted)::before {
   backdrop-filter: var(--liquid-blur) !important;
   -webkit-backdrop-filter: var(--liquid-blur) !important;
 }
@@ -285,7 +285,7 @@ html body.glass-liquid .bottom-nav:has(.lifted)::before {
   display: none;
 }
 
-html body.glass-liquid .liquid-drop {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) .liquid-drop {
   display: block;
   position: absolute;
   top: 5px;
@@ -299,7 +299,7 @@ html body.glass-liquid .liquid-drop {
 }
 
 /* Held: the drop rises above the icons and becomes a clear lens */
-html body.glass-liquid .liquid-drop.lifted {
+html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) .liquid-drop.lifted {
   z-index: 2;
   background: rgba(255, 255, 255, 0.06);
   backdrop-filter: var(--lens,) blur(0.4px);
@@ -315,7 +315,7 @@ html body.glass-liquid .liquid-drop.lifted {
 
 /* Less transparency requested by the system: solid surfaces */
 @media (prefers-reduced-transparency: reduce) {
-  html body.glass-liquid {
+  html body:is(.glass-liquid, .theme-liquid, .theme-neo-liquid) {
     --surface: rgb(var(--surface-rgb));
     --liquid-float: var(--bg-color);
     --liquid-menu: var(--bg-color);

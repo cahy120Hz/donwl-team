@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to **Donwl-Team** will be documented in this file.
+All notable changes to **Downl-Team** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Redesigned Home**: left-aligned header with quick Settings (top left) and History (top right) buttons, a loading spinner next to the Donwl-Team title, an outlined "Media link" input, and a bottom-left menu with a dropup for Gallery, Tools, and the Downloads bubble (red dot while downloads are active).
+- **Redesigned Home**: left-aligned header with quick Settings (top left) and History (top right) buttons, a loading spinner next to the Downl-Team title, an outlined "Media link" input, and a bottom-left menu with a dropup for Gallery, Tools, and the Downloads bubble (red dot while downloads are active).
 - **Split Paste / Analyze FAB**: a single 52px Paste button when the input is empty; once a link is entered, Paste shrinks to a 40px compact button above the Analyze button.
 - **Rename Title**: pencil button next to Copy Caption turns the title into an inline input (Enter/blur or ✓ to save, Esc to cancel). The new title is used for filenames (single, Download All, PDF), copy caption, and History, with a confirmation toast (#36).
 - **SoundCloud & Weibo Support** (18 platforms total):
@@ -24,7 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Unread History Dot**: red dot on the History icon when a new download is saved, cleared when History is opened.
 - **Lock Scope** for Privacy Lock: lock Gallery & History, Gallery only, or History only.
 - **Download Settings**: Clean Filename, Skip Duplicate URL, and Download Notifications toggles, plus Concurrent Downloads 10 and 20 at once.
-- **Android Download Notification**: progress bar, size and speed info, silent updates, tap to open Donwl-Team, and a Cancel action that also clears the bubble and progress UI.
+- **Android Download Notification**: progress bar, size and speed info, silent updates, tap to open Downl-Team, and a Cancel action that also clears the bubble and progress UI.
 - **Request Feature** link in About & Help; Report a Bug and Request Feature can be sent through GitHub Issues or WhatsApp.
 - Buy Me a Coffee link in About & Help and `.github/FUNDING.yml` (Buy Me a Coffee & SociaBuzz).
 
@@ -36,7 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Analyze skeleton now matches the real result card.
 - User Guide, Choose Server, confirm dialogs, Batch modal, History buttons, Gallery toolbar, Download Bubble, update popup, and `share.html` restyled with the Home design tokens.
 - Sentence case across the UI: removed 47 `text-transform` rules and converted ALL-CAPS strings in 5 locales.
-- User Guide, How to Use, and About Donwl-Team updated for the new Home layout in all 11 languages, with a warning about long (30+ minute) videos.
+- User Guide, How to Use, and About Downl-Team updated for the new Home layout in all 11 languages, with a warning about long (30+ minute) videos.
 - Instagram: Server 1 tries direct embed extraction before falling back, `k_exp` token expiry is validated, more URL variants are detected (`instagr.am`, `ddinstagram.com`), and the SaveVid/SnapSave label is renamed to FastDL.
 - Bandcamp extracts `data-tralbum` directly from `*.bandcamp.com` before falling back to bandcampdownloader.app.
 - Scrollbars are hidden globally while scrolling still works.
@@ -100,7 +100,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed iOS automatic page zoom when tapping input or paste bar (#31).
 - Fixed Bilibili stream download failures and 403 access denied responses (#31).
 - Fixed History and Gallery memory usage and UI freezing with disk-cached thumbnails and paginated rendering.
-- Fixed playlist downloads and dynamic package version resolution in Donwl-Team CLI (`v1.2.2`).
+- Fixed playlist downloads and dynamic package version resolution in Downl-Team CLI (`v1.2.2`).
 
 ---
 
@@ -133,7 +133,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Preserved `?p=` episode parameter when sanitizing Bilibili URLs so multi-part video links aren't deduped into part 1 during batch downloads.
 - **Concurrent Downloads & Share History (#24)**:
   - Fixed Android foreground service and wake-lock terminating prematurely when multiple downloads run concurrently.
-  - Aligned ShareActivity history truncation with user-configured `mori_history_limit` so favorited items are preserved.
+  - Aligned ShareActivity history truncation with user-configured `cahy144hz_history_limit` so favorited items are preserved.
   - Fixed missing `pauseAllMedia` import throwing ReferenceError when app enters background.
   - Automatically purged stale OTA patches on newer app versions.
 - **Preview Modal Missing File Status**:
@@ -148,7 +148,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Batch Media Format Setting**:
-  - Added user preference under Settings -> Behavior Settings (`mori_batch_format`) to select default media format during batch downloads: "Video (Best Available)" or "Audio Only (MP3)".
+  - Added user preference under Settings -> Behavior Settings (`cahy144hz_batch_format`) to select default media format during batch downloads: "Video (Best Available)" or "Audio Only (MP3)".
   - Full localization support across all 9 supported languages (English, Indonesian, Japanese, Chinese, Korean, Russian, Tagalog, Arabic, Hindi).
 - **Pure Audio Batch Handling**:
   - Added dedicated audio post handling in batch downloader for pure audio sources (Spotify, Apple Music, Bandcamp) so songs download directly without entering photo carousel or PDF merge logic.
@@ -174,11 +174,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed & Removed
 
-- **Desktop Tauri GUI Retirement & Donwl-Team CLI Consolidation**:
-  - Retired standalone desktop GUI builds (`.dmg`, `.exe`, `.msi`) previously built with Tauri in favor of the universal standalone **Donwl-Team CLI** (`@cahy120Hz/donwl-team` / `npx @cahy120Hz/donwl-team`).
+- **Desktop Tauri GUI Retirement & Downl-Team CLI Consolidation**:
+  - Retired standalone desktop GUI builds (`.dmg`, `.exe`, `.msi`) previously built with Tauri in favor of the universal standalone **Downl-Team CLI** (`@cahydeveloper/donwl-team` / `npx @cahydeveloper/donwl-team`).
   - Removed `src-tauri/` desktop Rust engine, `@tauri-apps/cli` dependencies, and desktop CI build workflows.
   - Cleaned up obsolete Tauri runtime invocations (`tauriInvoke`, `tauriConvertFileSrc`, `tauri_http_request`) across web, player, and gallery modules.
-  - Replaced legacy desktop download cards on the landing page with the official Donwl-Team CLI runner.
+  - Replaced legacy desktop download cards on the landing page with the official Downl-Team CLI runner.
 
 ---
 
@@ -191,7 +191,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Synchronize initial detected language directly to Settings dropdown, active UI texts, and native Android `SharedPreferences`.
   - Added native `Locale.getDefault()` fallback detection in `ShareActivity.java` for Android Share Sheet.
 - **Gallery Tab Visibility Toggle**:
-  - Added option to toggle "Show Gallery Tab" under Settings -> Look & Feel (`mori_show_gallery`).
+  - Added option to toggle "Show Gallery Tab" under Settings -> Look & Feel (`cahy144hz_show_gallery`).
   - Hides Gallery from bottom navigation and completely bypasses background disk scanning to save RAM and battery on lower-end devices.
   - Prevents swipe navigation and routing into gallery view when disabled.
 - **TikTok `tt.site` Shortlink Recognition**:
@@ -210,16 +210,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Enabled R8 full minification and resource shrinking in Android `build.gradle` with tuned ProGuard rules for a leaner APK footprint.
   - Configured Tauri release profile in `Cargo.toml` (`opt-level = "z"`, LTO, symbol stripping, `codegen-units = 1`) to reduce desktop binary sizes and optimize runtime performance.
 - **Asset Updates**:
-  - Converted all screenshot previews to high-resolution WebP and added Donwl-Team CLI mockup to documentation.
+  - Converted all screenshot previews to high-resolution WebP and added Downl-Team CLI mockup to documentation.
 
 ## [4.5.0] - 2026-10-15
 
 ### Added
 
 - **Local Media Gallery Module (`gallery.js`)**:
-  - Scans downloaded media across Donwl-Team directories (`Download/Donwl-Team`, `Music/Donwl-Team`, `Pictures/Donwl-Team`, `Documents/Donwl-Team`).
+  - Scans downloaded media across Downl-Team directories (`Download/Downl-Team`, `Music/Downl-Team`, `Pictures/Downl-Team`, `Documents/Downl-Team`).
   - Categorizes media into Video (MP4, MKV, MOV, WebM), Audio (MP3, M4A, AAC, Opus, FLAC, WAV), Image (JPG, PNG, WebP, GIF), and PDF documents with filter chips and real-time item counts.
-  - Sorting engine supporting Newest, Oldest, Name A-Z, Largest, and Smallest with persistent preference storage (`mori_gallery_sort`).
+  - Sorting engine supporting Newest, Oldest, Name A-Z, Largest, and Smallest with persistent preference storage (`cahy144hz_gallery_sort`).
   - Dedicated Gallery tab on bottom navigation bar with responsive grid layout and custom glassmorphic sort dropdown.
 - **In-App Native PDF Viewer**:
   - Bundled offline `pdfjs-dist@3.11.174` legacy UMD build (`public/js/vendor/`), enabling direct high-DPI (2x DPR) canvas rendering inside the gallery modal.
@@ -229,13 +229,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **High-Resolution 640px Thumbnails**:
   - Upgraded Android native frame extraction (`MainActivity.java`), web canvas generator, and PDF cover generator to 640px max dimension and 85% JPEG quality.
   - Replaced heavy video elements in the grid with lightweight `<img>` architecture backed by a sequential processing queue (`enqueueThumbTask`) to prevent hardware decoder exhaustion.
-  - Added cache versioning (`GALLERY_THUMB_VER = "6"`) in `localStorage` (`mori_gallery_thumbs`) to purge legacy low-res cached thumbnails.
+  - Added cache versioning (`GALLERY_THUMB_VER = "6"`) in `localStorage` (`cahy144hz_gallery_thumbs`) to purge legacy low-res cached thumbnails.
 - **Audio Gallery Cover Previews & Grid Thumbnails**:
   - History-style audio presentation in Gallery viewer with album artwork (`getThumbFromHistory`), track title, and native HTML5 controls with local Tauri binary reading (`tauri_read_file_bytes`) and Capacitor fallback.
   - Display album artwork directly on audio cards in the Gallery grid, complete with hover play badge.
 - **Gallery Favorites Priority**:
-  - Cross-references items against `mori_history` records; favorited media automatically floats to the top of the grid with a red heart badge (`.gallery-fav-badge`) and card border accent (`.is-favorite`).
-  - Instant synchronization via `mori_favorite_toggled` and `mori_history_updated` listeners across tabs without requiring app restarts.
+  - Cross-references items against `cahy144hz_history` records; favorited media automatically floats to the top of the grid with a red heart badge (`.gallery-fav-badge`) and card border accent (`.is-favorite`).
+  - Instant synchronization via `cahy144hz_favorite_toggled` and `cahy144hz_history_updated` listeners across tabs without requiring app restarts.
 - **In-App Cross-Platform File Deletion**:
   - Delete files via card trash button, card long-press (550ms with haptic feedback), or viewer modal header.
   - Native file deletion on Android (`MediaScannerConnection` index purge), Desktop Tauri (`tauri_delete_file`), and Capacitor `Filesystem` fallback.
@@ -250,7 +250,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Reduced cold start and app resume paste delay to 300ms for instant clipboard link detection.
   - Added native `paste` event listener on URL input: pasting via keyboard (Ctrl+V / Cmd+V) or mobile context menu immediately triggers analysis when auto-analyze is enabled.
 - **Privacy & Security Integration**:
-  - Integrated Gallery page with Donwl-Team Privacy Lock system, requiring PIN or biometric authentication if enabled.
+  - Integrated Gallery page with Downl-Team Privacy Lock system, requiring PIN or biometric authentication if enabled.
   - Auto-locks gallery on app pause/minimize via session state tracking.
 
 ### Changed
@@ -265,7 +265,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Video Aspect Ratio & Zoom in Viewer**: Fixed portrait (9:16) videos appearing cropped in gallery viewer modal by enforcing `object-fit: contain` and responsive bounds.
 - **Auto-Loop Stalls on Local Media**: Synchronized HTML `loop` attribute alongside IDL property in `player.js` and added `ended` event fallback (`video.currentTime = 0; video.play()`) to prevent loop stalls on local Android WebView media.
 - **Error & Exception Auto-Clear**: Integrated `autoClearInputBox()` into scrape error branches and catch blocks in `download.js` to ensure broken URLs clear automatically when auto-clear is enabled.
-- **Share Overlay Download Auto-Sync**: Added `mori_app_resumed` listener in `gallery.js` and dispatched `mori_download_ended` upon merging ShareActivity history, allowing media saved via the Share Overlay to appear in Gallery immediately.
+- **Share Overlay Download Auto-Sync**: Added `cahy144hz_app_resumed` listener in `gallery.js` and dispatched `cahy144hz_download_ended` upon merging ShareActivity history, allowing media saved via the Share Overlay to appear in Gallery immediately.
 
 ---
 
@@ -295,7 +295,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **History Card Thumbnails**: Fixed broken thumbnail icons on History cards for downloaded multi-photo sets via Capacitor URI mapping.
 - **Offline History Playback**: Enforced strictly offline media playback, suppressing remote network fallback and remote poster requests when viewing downloaded items.
 - **False Missing File Status**: Guarded `showMissingStatus()` in result modals to prevent false missing warnings on un-downloaded items.
-- **Nested Directory Prefix**: Resolved duplicate directory prefixes (`Download/Download/Donwl-Team` -> `Download/Donwl-Team`) in PDF export and temp file cleanup.
+- **Nested Directory Prefix**: Resolved duplicate directory prefixes (`Download/Download/Downl-Team` -> `Download/Downl-Team`) in PDF export and temp file cleanup.
 
 ---
 
@@ -313,7 +313,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Native Security Architecture**: Precompiled native binaries (`morisec.obj`, `libmorisec.a`, `morisec.xcframework`) linked via native FFI across Windows, macOS, and iOS.
+- **Native Security Architecture**: Precompiled native binaries (`cahy144hzsec.obj`, `libcahy144hzsec.a`, `cahy144hzsec.xcframework`) linked via native FFI across Windows, macOS, and iOS.
 - **Deterministic Scraper Versioning**: Engine version now only increments when extractor source logic changes.
 - **Safe-Mode Auto Recovery**: Automatically purges invalid patches and falls back to bundled core without crashes.
 - **Localization**: Added full translation support across all 9 languages for scraper updates and reset confirmation.
@@ -374,7 +374,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Playlist & Batch Downloads**: Fixed progress toast desync and race conditions during multi-item downloads.
 - **Filename Sanitization**: Resolved Android `EACCES`/`ENOENT` file path errors caused by special Unicode characters or oversized post titles.
-- **iOS Local Media**: Resolved WKWebView local media file URI playback in MoriPlayer.
+- **iOS Local Media**: Resolved WKWebView local media file URI playback in cahy144hzPlayer.
 - **Scrapers**: Fixed YouTube Shorts extraction and Facebook audio streaming.
 - **Twitter & Spotify**: Fixed video download streams and improved media gallery indexing.
 - **Desktop (Tauri)**: Fixed crash on rapid sequential downloads and corrected Unicode preview rendering.
@@ -467,7 +467,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Desktop Support (macOS & Windows)**: Powered by Tauri with native Rust binary helpers (`tauri_fetch_bytes`, `tauri_save_bytes_file`).
 - **External URL Handling**: Native browser opener (`tauri_open_url`) for documentation, bug reports, and GitHub repository links in default browsers.
 - **Smart Update Checker**: Semver version comparison (`isNewerVersion`) preventing redundant update prompts when app is up-to-date.
-- **Desktop PDF Gallery Export**: Direct export of scraped photo sets into `~/Downloads/Donwl-Team`.
+- **Desktop PDF Gallery Export**: Direct export of scraped photo sets into `~/Downloads/Downl-Team`.
 - **Standardized Filename Templates**: Streamlined filename options ("Title Only" set as default).
 
 ### Fixed
@@ -699,7 +699,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fixed redundant toast notifications on Android 13+.
 - Filtered external logos and site assets from Instagram thumbnail previews.
-- Unified all export paths into `Download/Donwl-Team`.
+- Unified all export paths into `Download/Downl-Team`.
 
 ---
 
@@ -707,7 +707,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **MoriPlayer**: Custom-built media player engine with double-tap seeking and smart gesture controls.
+- **cahy144hzPlayer**: Custom-built media player engine with double-tap seeking and smart gesture controls.
 - **Native Gesture Navigation**: Fluid swipe gestures to switch between Home, History, and Settings.
 - **Music UI**: Vertical stacking layout with thumbnail display in History modal.
 - **Interactive Tactility**: Interactive shadow animations on supported platform chips.

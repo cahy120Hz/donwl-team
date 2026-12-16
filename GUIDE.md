@@ -1,4 +1,4 @@
-# Donwl-Team installation and user guide
+# Downl-Team installation and user guide
 
 Translations: [简体中文](translations/GUIDE-zh-CN.md) · [Bahasa Indonesia](translations/GUIDE-id.md) · [Español](translations/GUIDE-es.md)
 
@@ -6,37 +6,37 @@ Updates and announcements: [WhatsApp Channel](https://whatsapp.com/channel/0029V
 
 ## Download releases
 
-Download binaries from [GitHub Releases](https://github.com/cahy120Hz/donwl-team/releases) or install via npm.
+Download binaries from [GitHub Releases](https://github.com/cahydeveloper/donwl-team/releases) or install via npm.
 
 | Platform | File | Method |
 | :--- | :--- | :--- |
-| Android | `Donwl-Team v{VERSION}.apk` | Direct install |
-| iOS | `Donwl-Team v{VERSION}.ipa` | Sideload (AltStore, TrollStore, Scarlet) |
-| Desktop CLI | `@cahy120Hz/donwl-team` | `npx @cahy120Hz/donwl-team` or `npm i -g @cahy120Hz/donwl-team` |
+| Android | `Downl-Team v{VERSION}.apk` | Direct install |
+| iOS | `Downl-Team v{VERSION}.ipa` | Sideload (AltStore, TrollStore, Scarlet) |
+| Desktop CLI | `@cahydeveloper/donwl-team` | `npx @cahydeveloper/donwl-team` or `npm i -g @cahydeveloper/donwl-team` |
 
 ## Android installation
 
 ### Standard install
-1. Download `Donwl-Team v{VERSION}.apk`.
+1. Download `Downl-Team v{VERSION}.apk`.
 2. Open the APK and tap Install.
 3. Grant storage permissions when prompted.
 
 ### Blocked by Play Protect
-Donwl-Team is distributed outside Google Play without commercial certificates, so Play Protect may show a warning:
+Downl-Team is distributed outside Google Play without commercial certificates, so Play Protect may show a warning:
 1. Tap More Details.
 2. Tap Install Anyway.
 3. You can verify the APK on [VirusTotal](https://www.virustotal.com/) before installing.
 
 ## Desktop CLI
 
-Run Donwl-Team from the terminal:
+Run Downl-Team from the terminal:
 
 ```bash
 # Run directly
-npx @cahy120Hz/donwl-team
+npx @cahydeveloper/donwl-team
 
 # Or install globally
-npm install -g @cahy120Hz/donwl-team
+npm install -g @cahydeveloper/donwl-team
 donwl-team
 ```
 
@@ -44,12 +44,12 @@ See [CLI documentation](cli/README.md) for available commands and flags.
 
 ## iOS sideloading
 
-Install `Donwl-Team v{VERSION}.ipa` using one of these tools:
+Install `Downl-Team v{VERSION}.ipa` using one of these tools:
 
 ### AltStore or Sideloadly
 Works on any iOS version without jailbreak. Requires a computer for setup.
 1. Install [AltStore](https://altstore.io/) or [Sideloadly](https://sideloadly.io/) on your computer.
-2. Download `Donwl-Team v{VERSION}.ipa`.
+2. Download `Downl-Team v{VERSION}.ipa`.
 3. Connect your iPhone via USB and install the IPA with your Apple ID.
 4. AltStore refreshes signatures every 7 days over Wi-Fi.
 
@@ -61,14 +61,14 @@ For iOS 14.0 to 16.6.1 and iOS 17.0.
 ### Scarlet or Esign
 Direct on-device install using enterprise certificates, no computer required.
 1. Open Scarlet or Esign on your iPhone.
-2. Import `Donwl-Team v{VERSION}.ipa` and tap Sign & Install.
+2. Import `Downl-Team v{VERSION}.ipa` and tap Sign & Install.
 
 ## Usage
 
 1. One-tap download:
-   Copy a link from any supported platform, open Donwl-Team, tap Analyze, select format, then tap Download.
+   Copy a link from any supported platform, open Downl-Team, tap Analyze, select format, then tap Download.
 2. Share sheet (Android):
-   Tap Share in TikTok, Instagram, or YouTube, then select Donwl-Team to download without leaving the app.
+   Tap Share in TikTok, Instagram, or YouTube, then select Downl-Team to download without leaving the app.
 3. Batch downloads:
    Paste multiple URLs separated by newlines or spaces into the input box.
 4. Playlists and albums:
@@ -80,7 +80,7 @@ Direct on-device install using enterprise certificates, no computer required.
 
 ## Privacy
 
-Donwl-Team has no ads, analytics, or background tracking. Network requests and file saving run on your device. You can verify any release binary on [VirusTotal](https://www.virustotal.com/).
+Downl-Team has no ads, analytics, or background tracking. Network requests and file saving run on your device. You can verify any release binary on [VirusTotal](https://www.virustotal.com/).
 
 ---
 

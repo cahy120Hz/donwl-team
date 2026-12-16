@@ -8,17 +8,17 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/@cahydeveloper/donwl-team"><img src="https://img.shields.io/npm/v/@cahydeveloper/donwl-team?style=flat-square&color=blue" alt="Versi NPM"></a>
   <a href="https://www.npmjs.com/package/@cahydeveloper/donwl-team"><img src="https://img.shields.io/npm/dm/@cahydeveloper/donwl-team?style=flat-square&color=green" alt="Total Download NPM"></a>
-  <a href="https://github.com/cahy120Hz/donwl-team"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="Lisensi"></a>
-  <a href="https://github.com/cahy120Hz/donwl-team"><img src="https://img.shields.io/badge/GitHub-cahy144hz%2FDonwl Team-black?style=flat-square&logo=github" alt="GitHub"></a>
+  <a href="https://github.com/cahydeveloper/donwl-team"><img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="Lisensi"></a>
+  <a href="https://github.com/cahydeveloper/donwl-team"><img src="https://img.shields.io/badge/GitHub-cahy144hz%2FDownl-Team-black?style=flat-square&logo=github" alt="GitHub"></a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cahy120Hz/donwl-team/main/assets/cli.webp" width="90%" alt="Pratinjau Donwl Team CLI">
+  <img src="https://raw.githubusercontent.com/cahydeveloper/donwl-team/main/assets/cli.webp" width="90%" alt="Pratinjau Downl-Team CLI">
 </p>
 
 ---
 
-Antarmuka baris perintah (CLI) untuk **[Donwl Team](https://github.com/cahy120Hz/donwl-team)**. Download video tanpa watermark, foto beresolusi penuh, audio, seluruh isi playlist, serta satukan galeri foto menjadi file PDF dari 27 platform langsung lewat terminal.
+Antarmuka baris perintah (CLI) untuk **[Downl-Team](https://github.com/cahydeveloper/donwl-team)**. Download video tanpa watermark, foto beresolusi penuh, audio, seluruh isi playlist, serta satukan galeri foto menjadi file PDF dari 27 platform langsung lewat terminal.
 
 ## Cara Pakai Cepat
 
@@ -71,7 +71,7 @@ PENGGUNAAN:
   npx @cahydeveloper/donwl-team [URL] [OPSI]
 
 OPSI:
-  -o, --output <folder>           Tentukan folder download (default: ~/Downloads/Donwl Team)
+  -o, --output <folder>           Tentukan folder download (default: ~/Downloads/Downl-Team)
   -e, --engine <auto|donwl-team|scrapr> Pilih engine scraper (default: auto)
   -s, --server <1|2>              Pilih mirror server (TikTok, IG, YouTube, X, Spotify)
   -a, --audio                     Ambil stream audio saja (MP3/M4A)
@@ -102,7 +102,7 @@ Menjalankan `donwl-team` tanpa argumen akan membuka antarmuka terminal interakti
 | `/open` | — | Buka folder hasil download di Finder atau File Explorer |
 | `/dir [path]` | — | Cek atau ubah lokasi folder download default |
 | `/server` | — | Ganti server mirror scraper default |
-| `/engine` | — | Ganti mode engine (Donwl Team Engine, Scrapr Engine, atau Auto) |
+| `/engine` | — | Ganti mode engine (Downl-Team Engine, Scrapr Engine, atau Auto) |
 | `/rollback` | — | Kembalikan engine scraper ke versi atau commit sebelumnya |
 | `/info [url]` | `/inspect` | Tampilkan detail stream tanpa mendownload file |
 | `/retry` | `/again` | Download ulang link yang terakhir diproses |
@@ -111,7 +111,7 @@ Menjalankan `donwl-team` tanpa argumen akan membuka antarmuka terminal interakti
 | `/platforms` | `/platform` | Tampilkan daftar 27 platform yang didukung |
 | `/config` | — | Lihat konfigurasi aktif, lokasi penyimpanan, dan versi engine |
 | `/update` | `/u` | Cek pembaruan CLI di npm dan patch OTA scraper dari GitHub |
-| `/reset` | — | Kembalikan pengaturan dan riwayat Donwl Team ke setelan awal |
+| `/reset` | — | Kembalikan pengaturan dan riwayat Downl-Team ke setelan awal |
 | `/clear` | `/cls` | Bersihkan layar terminal |
 | `/help` | `/?` | Tampilkan ringkasan perintah |
 | `/exit` | `/quit`, `/q` | Keluar dari CLI |
@@ -120,7 +120,7 @@ Menjalankan `donwl-team` tanpa argumen akan membuka antarmuka terminal interakti
 
 ## Detail Teknis
 
-- **Arsitektur Dual-Engine**: Donwl Team memakai modul scraper internal dan otomatis beralih ke engine Scrapr jika struktur halaman platform target berubah.
+- **Arsitektur Dual-Engine**: Downl-Team memakai modul scraper internal dan otomatis beralih ke engine Scrapr jika struktur halaman platform target berubah.
 - **Pembaruan OTA (Over-The-Air)**: Logika scraper bisa diperbarui lewat commit GitHub tanpa harus menunggu rilis paket baru di npm. Gunakan `/update` atau `/rollback` untuk mengatur versi.
 - **Antrean Playlist & Album**: Menempelkan playlist YouTube, album Spotify, atau daftar lagu Apple Music akan memunculkan nomor serta judul lagu asli. Kamu bisa memilih download semua secara berurutan atau hanya lagu tertentu.
 - **Penyimpanan Lokal**: Seluruh konfigurasi dan riwayat download tersimpan di perangkat kamu (`~/.donwl-team`). Tidak ada telemetri maupun analitik.
@@ -129,5 +129,5 @@ Menjalankan `donwl-team` tanpa argumen akan membuka antarmuka terminal interakti
 
 ## Lisensi
 
-Didistribusikan di bawah [Lisensi GNU General Public License v3.0](https://github.com/cahy120Hz/donwl-team/blob/main/LICENSE).  
-Bagian dari proyek **[Donwl Team](https://github.com/cahy120Hz/donwl-team)**.
+Didistribusikan di bawah [Lisensi GNU General Public License v3.0](https://github.com/cahydeveloper/donwl-team/blob/main/LICENSE).  
+Bagian dari proyek **[Downl-Team](https://github.com/cahydeveloper/donwl-team)**.

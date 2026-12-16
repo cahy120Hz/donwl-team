@@ -1,4 +1,4 @@
-# Panduan instalasi dan penggunaan Donwl-Team
+# Panduan instalasi dan penggunaan Downl-Team
 
 Bahasa lain: [English](../GUIDE.md) · [简体中文](GUIDE-zh-CN.md) · [Español](GUIDE-es.md)
 
@@ -6,37 +6,37 @@ Pembaruan dan info: [Saluran WhatsApp](https://whatsapp.com/channel/0029VbDXoqs6
 
 ## Download rilis
 
-Download file resmi dari [GitHub Releases](https://github.com/cahy120Hz/donwl-team/releases) atau pasang lewat npm.
+Download file resmi dari [GitHub Releases](https://github.com/cahydeveloper/donwl-team/releases) atau pasang lewat npm.
 
 | Platform | File | Cara pasang |
 | :--- | :--- | :--- |
-| Android | `Donwl-Team v{VERSION}.apk` | Install langsung |
-| iOS | `Donwl-Team v{VERSION}.ipa` | Sideload (AltStore, TrollStore, Scarlet) |
-| Desktop CLI | `@cahy120Hz/donwl-team` | `npx @cahy120Hz/donwl-team` atau `npm i -g @cahy120Hz/donwl-team` |
+| Android | `Downl-Team v{VERSION}.apk` | Install langsung |
+| iOS | `Downl-Team v{VERSION}.ipa` | Sideload (AltStore, TrollStore, Scarlet) |
+| Desktop CLI | `@cahydeveloper/donwl-team` | `npx @cahydeveloper/donwl-team` atau `npm i -g @cahydeveloper/donwl-team` |
 
 ## Instalasi Android
 
 ### Instalasi standar
-1. Download `Donwl-Team v{VERSION}.apk`.
+1. Download `Downl-Team v{VERSION}.apk`.
 2. Buka file APK dan pilih Install.
 3. Berikan izin penyimpanan saat diminta.
 
 ### Peringatan Play Protect
-Donwl-Team didistribusikan di luar Google Play Store tanpa sertifikat komersial, jadi Play Protect mungkin memunculkan peringatan:
+Downl-Team didistribusikan di luar Google Play Store tanpa sertifikat komersial, jadi Play Protect mungkin memunculkan peringatan:
 1. Pilih Detail Lainnya (More Details).
 2. Pilih Tetap Install (Install Anyway).
 3. Kamu bisa cek file APK di [VirusTotal](https://www.virustotal.com/) sebelum memasang.
 
 ## Desktop CLI
 
-Jalankan Donwl-Team langsung lewat terminal:
+Jalankan Downl-Team langsung lewat terminal:
 
 ```bash
 # Langsung jalankan
-npx @cahy120Hz/donwl-team
+npx @cahydeveloper/donwl-team
 
 # Atau install global
-npm install -g @cahy120Hz/donwl-team
+npm install -g @cahydeveloper/donwl-team
 donwl-team
 ```
 
@@ -44,12 +44,12 @@ Lihat [dokumentasi CLI](../cli/README.md) untuk daftar perintah lengkap.
 
 ## Sideload iOS
 
-Pasang `Donwl-Team v{VERSION}.ipa` menggunakan salah satu alat ini:
+Pasang `Downl-Team v{VERSION}.ipa` menggunakan salah satu alat ini:
 
 ### AltStore atau Sideloadly
 Bisa untuk semua versi iOS tanpa jailbreak. Memerlukan komputer untuk pemasangan awal.
 1. Pasang [AltStore](https://altstore.io/) atau [Sideloadly](https://sideloadly.io/) di komputer.
-2. Download `Donwl-Team v{VERSION}.ipa`.
+2. Download `Downl-Team v{VERSION}.ipa`.
 3. Sambungkan iPhone lewat kabel USB dan pasang IPA memakai Apple ID.
 4. AltStore memperbarui sertifikat tiap 7 hari lewat Wi-Fi.
 
@@ -61,14 +61,14 @@ Untuk iOS 14.0 sampai 16.6.1 dan iOS 17.0.
 ### Scarlet atau Esign
 Pasang langsung di HP memakai sertifikat enterprise tanpa komputer.
 1. Buka Scarlet atau Esign di iPhone.
-2. Masukkan `Donwl-Team v{VERSION}.ipa` lalu pilih Sign & Install.
+2. Masukkan `Downl-Team v{VERSION}.ipa` lalu pilih Sign & Install.
 
 ## Cara pakai
 
 1. Download cepat:
-   Salin link dari platform yang didukung, buka Donwl-Team, pilih Analisis, tentukan format, lalu pilih Download.
+   Salin link dari platform yang didukung, buka Downl-Team, pilih Analisis, tentukan format, lalu pilih Download.
 2. Menu berbagi (Android):
-   Pilih opsi Bagikan (Share) di TikTok, Instagram, atau YouTube, lalu pilih Donwl-Team untuk mengunduh tanpa keluar aplikasi.
+   Pilih opsi Bagikan (Share) di TikTok, Instagram, atau YouTube, lalu pilih Downl-Team untuk mengunduh tanpa keluar aplikasi.
 3. Mode batch:
    Tempel beberapa URL sekaligus (pisahkan dengan baris baru atau spasi) di kolom input.
 4. Playlist dan album:
@@ -80,7 +80,7 @@ Pasang langsung di HP memakai sertifikat enterprise tanpa komputer.
 
 ## Privasi
 
-Donwl-Team tidak memiliki iklan, analitik, atau pelacak latar belakang. Pemrosesan link dan penyimpanan file berjalan langsung di perangkat kamu. File rilis bisa diperiksa di [VirusTotal](https://www.virustotal.com/).
+Downl-Team tidak memiliki iklan, analitik, atau pelacak latar belakang. Pemrosesan link dan penyimpanan file berjalan langsung di perangkat kamu. File rilis bisa diperiksa di [VirusTotal](https://www.virustotal.com/).
 
 ---
 

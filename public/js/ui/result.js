@@ -36,7 +36,7 @@ export function renderMediaSlides(container, items, resultThumbnail) {
   });
   container.innerHTML = "";
 
-  const isDataSaver = localStorage.getItem("mori_data_saver") === "true";
+  const isDataSaver = localStorage.getItem("cahy144hz_data_saver") === "true";
 
   items.forEach((dl, index) => {
     const slide = document.createElement("div");
@@ -184,13 +184,13 @@ export function renderMediaSlides(container, items, resultThumbnail) {
       const audio = document.createElement("audio");
       audio.controls = true;
       audio.style.width = "100%";
-      const autoPlaySetting = localStorage.getItem("mori_autoplay") !== "false";
-      const loopSetting = localStorage.getItem("mori_loop") !== "false";
+      const autoPlaySetting = localStorage.getItem("cahy144hz_autoplay") !== "false";
+      const loopSetting = localStorage.getItem("cahy144hz_loop") !== "false";
       audio.autoplay = false;
       audio.loop = loopSetting;
       if (loopSetting) audio.setAttribute("loop", "");
       audio.addEventListener("ended", () => {
-        if (localStorage.getItem("mori_loop") !== "false") {
+        if (localStorage.getItem("cahy144hz_loop") !== "false") {
           audio.currentTime = 0;
           audio.play().catch(() => {});
         }
@@ -294,7 +294,7 @@ export function renderMediaSlides(container, items, resultThumbnail) {
               audio.src = URL.createObjectURL(blob);
               audio.load();
               slide.dispatchEvent(
-                new CustomEvent("mori_media_loaded", { bubbles: true }),
+                new CustomEvent("cahy144hz_media_loaded", { bubbles: true }),
               );
               if (
                 autoPlaySetting &&
@@ -325,7 +325,7 @@ export function renderMediaSlides(container, items, resultThumbnail) {
 
         audio.style.display = "none";
         slide.dispatchEvent(
-          new CustomEvent("mori_media_load_error", { bubbles: true }),
+          new CustomEvent("cahy144hz_media_load_error", { bubbles: true }),
         );
       };
 
@@ -570,8 +570,8 @@ export function updateSliderUI() {
       ) {
         playerContainer._tryAutoPlay();
       } else if (media) {
-        media.loop = localStorage.getItem("mori_loop") !== "false";
-        if (localStorage.getItem("mori_autoplay") !== "false") {
+        media.loop = localStorage.getItem("cahy144hz_loop") !== "false";
+        if (localStorage.getItem("cahy144hz_autoplay") !== "false") {
           if (media.paused) {
             const playPromise = media.play();
             if (playPromise !== undefined) {
@@ -984,8 +984,8 @@ export function renderResult(result, originalUrl) {
 
         isDownloadingAll = true;
         playlistCancelled = false;
-        window._moriDownloadCancelled = false;
-        window._moriPlaylistDownloading = true;
+        window._cahy144hzDownloadCancelled = false;
+        window._cahy144hzPlaylistDownloading = true;
         allBtn.disabled = false; // keep enabled to act as Cancel
 
         // Keep screen awake throughout playlist download
@@ -1015,16 +1015,16 @@ export function renderResult(result, originalUrl) {
         let currentFailedIndices = [];
 
         // Start Foreground Service notification
-        if (window.MoriMainBridge?.startDownloadService) {
+        if (window.Cahy144hzMainBridge?.startDownloadService) {
           try {
-            window.MoriMainBridge.startDownloadService(
+            window.Cahy144hzMainBridge.startDownloadService(
               `Downloading Playlist (1/${indicesToProcess.length})...`,
             );
           } catch (_) {}
         }
 
         const concurrentSetting =
-          parseInt(localStorage.getItem("mori_concurrent") || "1", 10) || 1;
+          parseInt(localStorage.getItem("cahy144hz_concurrent") || "1", 10) || 1;
         // Honor full concurrent limit up to 5 without capping audio/playlist to 3
         const concurrentLimit = Math.max(1, Math.min(5, concurrentSetting));
 
@@ -1086,9 +1086,9 @@ export function renderResult(result, originalUrl) {
                   titleSpan.textContent = `${progressStr} ${completedCount}/${indicesToProcess.length}`;
                 }
 
-                if (window.MoriMainBridge?.startDownloadService) {
+                if (window.Cahy144hzMainBridge?.startDownloadService) {
                   try {
-                    window.MoriMainBridge.startDownloadService(
+                    window.Cahy144hzMainBridge.startDownloadService(
                       `Downloading (${completedCount}/${indicesToProcess.length}): ${cleanLabel || result.title}`,
                     );
                   } catch (_) {}
@@ -1126,12 +1126,12 @@ export function renderResult(result, originalUrl) {
             }
           }
         } finally {
-          window._moriPlaylistDownloading = false;
+          window._cahy144hzPlaylistDownloading = false;
           releaseWakeLock();
 
-          if (window.MoriMainBridge?.stopDownloadService) {
+          if (window.Cahy144hzMainBridge?.stopDownloadService) {
             try {
-              window.MoriMainBridge.stopDownloadService();
+              window.Cahy144hzMainBridge.stopDownloadService();
             } catch (_) {}
           }
         }
@@ -1166,11 +1166,11 @@ export function renderResult(result, originalUrl) {
             showToast(completeMsg);
 
             if (
-              localStorage.getItem("mori_notifications") !== "false" &&
-              window.MoriMainBridge?.showCompleteNotification
+              localStorage.getItem("cahy144hz_notifications") !== "false" &&
+              window.Cahy144hzMainBridge?.showCompleteNotification
             ) {
               try {
-                window.MoriMainBridge.showCompleteNotification(
+                window.Cahy144hzMainBridge.showCompleteNotification(
                   result.title || "Playlist",
                   t("notif-all-downloaded", { total }),
                 );
@@ -1338,9 +1338,9 @@ export async function exportGalleryToPdf(
   try {
     // Acquire Wake Lock & Start Native Foreground Service for background protection
     if (typeof requestWakeLock === "function") requestWakeLock();
-    if (window.MoriMainBridge?.startDownloadService) {
+    if (window.Cahy144hzMainBridge?.startDownloadService) {
       try {
-        window.MoriMainBridge.startDownloadService("Exporting PDF Gallery...");
+        window.Cahy144hzMainBridge.startDownloadService("Exporting PDF Gallery...");
       } catch (e) {}
     }
 
@@ -1529,12 +1529,12 @@ export async function exportGalleryToPdf(
 
     // Dynamic folder structure for PDF exports
     let pdfSubfolder = (
-      localStorage.getItem("mori_download_path") || "Download/Donwl-Team"
+      localStorage.getItem("cahy144hz_download_path") || "Download/Downl-Team"
     ).trim();
-    if (pdfSubfolder === "Donwl-Team") {
-      pdfSubfolder = "Download/Donwl-Team";
+    if (pdfSubfolder === "Downl-Team") {
+      pdfSubfolder = "Download/Downl-Team";
     }
-    if (localStorage.getItem("mori_auto_folder") !== "false") {
+    if (localStorage.getItem("cahy144hz_auto_folder") !== "false") {
       const firstUrl = (items[0]?.url || "").toLowerCase();
       let platformFolder = "Other";
       if (
@@ -1630,7 +1630,7 @@ export async function exportGalleryToPdf(
             sourceUrl ||
             `donwl-team-tool://pdf-gallery/${Date.now()}/${encodeURIComponent(fileName)}`;
           window.dispatchEvent(
-            new CustomEvent("mori_file_saved", {
+            new CustomEvent("cahy144hz_file_saved", {
               detail: {
                 url: itemUrl,
                 sourceUrl: itemUrl,
@@ -1644,11 +1644,11 @@ export async function exportGalleryToPdf(
           );
 
           if (
-            localStorage.getItem("mori_notifications") !== "false" &&
-            window.MoriMainBridge?.showCompleteNotification
+            localStorage.getItem("cahy144hz_notifications") !== "false" &&
+            window.Cahy144hzMainBridge?.showCompleteNotification
           ) {
             try {
-              window.MoriMainBridge.showCompleteNotification(
+              window.Cahy144hzMainBridge.showCompleteNotification(
                 "PDF Gallery Complete ✓",
                 targetPdfPath,
               );
@@ -1684,7 +1684,7 @@ export async function exportGalleryToPdf(
         sourceUrl ||
         `donwl-team-tool://pdf-gallery/${Date.now()}/${encodeURIComponent(fileName)}`;
       window.dispatchEvent(
-        new CustomEvent("mori_file_saved", {
+        new CustomEvent("cahy144hz_file_saved", {
           detail: {
             url: itemUrl,
             sourceUrl: itemUrl,
@@ -1706,18 +1706,18 @@ export async function exportGalleryToPdf(
         (err.message.includes("memory") ? "Out of memory" : err.message),
     );
     if (
-      localStorage.getItem("mori_notifications") !== "false" &&
-      window.MoriMainBridge?.showFailedNotification
+      localStorage.getItem("cahy144hz_notifications") !== "false" &&
+      window.Cahy144hzMainBridge?.showFailedNotification
     ) {
       try {
-        window.MoriMainBridge.showFailedNotification("PDF Export", err.message);
+        window.Cahy144hzMainBridge.showFailedNotification("PDF Export", err.message);
       } catch (e) {}
     }
   } finally {
     if (typeof releaseWakeLock === "function") releaseWakeLock();
-    if (window.MoriMainBridge?.stopDownloadService) {
+    if (window.Cahy144hzMainBridge?.stopDownloadService) {
       try {
-        window.MoriMainBridge.stopDownloadService();
+        window.Cahy144hzMainBridge.stopDownloadService();
       } catch (e) {}
     }
   }

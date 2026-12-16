@@ -18,10 +18,10 @@ globalThis.window = globalThis;
 globalThis.DOMParser = DOMParser;
 
 const mockStorage = new Map([
-  ["mori_request_timeout", "30"],
-  ["mori_header_spoofing", "true"],
-  ["mori_bypass_ssl", "false"],
-  ["mori_force_ipv4", "false"],
+  ["cahy144hz_request_timeout", "30"],
+  ["cahy144hz_header_spoofing", "true"],
+  ["cahy144hz_bypass_ssl", "false"],
+  ["cahy144hz_force_ipv4", "false"],
 ]);
 
 globalThis.localStorage = {
@@ -132,7 +132,7 @@ function extractFinalUrl(input) {
   return { url: raw, isRender };
 }
 
-globalThis.window.__moriDeps = {
+globalThis.window.__cahy144hzDeps = {
   utils: {
     CHROME_UA,
     CHROME_DESKTOP_UA,
@@ -166,7 +166,7 @@ export const HISTORY_PATH = path.join(CONFIG_DIR, "history.json");
 export const DEFAULT_DOWNLOAD_DIR = path.join(
   os.homedir(),
   "Downloads",
-  "Donwl Team",
+  "Downl-Team",
 );
 
 export function getSavedConfig() {
@@ -411,8 +411,8 @@ export function getStats() {
   };
 }
 
-// 3. OTA Hot-Patching Engine (Donwl Team Core + Scrapr Engine)
-const GITHUB_REPO = "cahy120Hz/donwl-team";
+// 3. OTA Hot-Patching Engine (Downl-Team Core + Scrapr Engine)
+const GITHUB_REPO = "cahydeveloper/donwl-team";
 const OTA_DIR = CONFIG_DIR;
 export const OTA_BUNDLE_PATH = path.join(OTA_DIR, "scrapers-bundle.js");
 export const OTA_META_PATH = path.join(OTA_DIR, "scrapers-meta.json");
@@ -489,13 +489,13 @@ async function fetchSignedBundle(bundleUrl, timeoutMs, userAgent) {
     fetch(bundleUrl, opts(timeoutMs)),
     fetch(`${bundleUrl}.sig`, opts(10000)),
   ]);
-  if (!bundleRes.ok) throw new Error(`Failed to download Donwl Team bundle (HTTP ${bundleRes.status})`);
-  if (!sigRes.ok) throw new Error("This Donwl Team Engine version is not signed. Refusing to install it.");
+  if (!bundleRes.ok) throw new Error(`Failed to download Downl-Team bundle (HTTP ${bundleRes.status})`);
+  if (!sigRes.ok) throw new Error("This Downl-Team Engine version is not signed. Refusing to install it.");
   const bundleText = await bundleRes.text();
   const sig = (await sigRes.text()).trim();
-  if (!bundleText || bundleText.length < 5000) throw new Error("Invalid Donwl Team bundle payload received.");
+  if (!bundleText || bundleText.length < 5000) throw new Error("Invalid Downl-Team bundle payload received.");
   if (!isBundleSignatureValid(bundleText, sig)) {
-    throw new Error("Donwl Team Engine signature check failed. Refusing to install it.");
+    throw new Error("Downl-Team Engine signature check failed. Refusing to install it.");
   }
   return { bundleText, sig };
 }
@@ -555,19 +555,19 @@ export function getActiveScraprVersion() {
 }
 
 /**
- * Downloads and installs Donwl Team Core Engine into ~/.donwl-team/
+ * Downloads and installs Downl-Team Core Engine into ~/.donwl-team/
  */
 export async function downloadDonwlTeamEngine(onProgress) {
-  if (onProgress) onProgress("Fetching Donwl Team version metadata...");
+  if (onProgress) onProgress("Fetching Downl-Team version metadata...");
   const metaRes = await fetch(OTA_VERSION_URL, {
     signal: AbortSignal.timeout(10000),
-    headers: { "User-Agent": "Donwl Team-CLI", "Cache-Control": "no-cache" },
+    headers: { "User-Agent": "Downl-Team-CLI", "Cache-Control": "no-cache" },
   });
-  if (!metaRes.ok) throw new Error(`Failed to fetch Donwl Team version (HTTP ${metaRes.status})`);
+  if (!metaRes.ok) throw new Error(`Failed to fetch Downl-Team version (HTTP ${metaRes.status})`);
   const meta = await metaRes.json();
 
-  if (onProgress) onProgress("Downloading Donwl Team Engine bundle (~80 KB)...");
-  const { bundleText, sig } = await fetchSignedBundle(OTA_BUNDLE_URL, 30000, "Donwl Team-CLI");
+  if (onProgress) onProgress("Downloading Downl-Team Engine bundle (~80 KB)...");
+  const { bundleText, sig } = await fetchSignedBundle(OTA_BUNDLE_URL, 30000, "Downl-Team-CLI");
   writeVerifiedBundle(bundleText, sig);
   fs.writeFileSync(
     OTA_META_PATH,
@@ -597,7 +597,7 @@ export async function downloadScraprEngine(onProgress) {
   try {
     const metaRes = await fetch(SCRAPR_VERSION_URL, {
       signal: AbortSignal.timeout(10000),
-      headers: { "User-Agent": "Donwl Team-CLI", "Cache-Control": "no-cache" },
+      headers: { "User-Agent": "Downl-Team-CLI", "Cache-Control": "no-cache" },
     });
     if (metaRes.ok) {
       const meta = await metaRes.json();
@@ -612,7 +612,7 @@ export async function downloadScraprEngine(onProgress) {
   try {
     const bundleRes = await fetch(SCRAPR_BUNDLE_URL, {
       signal: AbortSignal.timeout(45000),
-      headers: { "User-Agent": "Donwl Team-CLI", "Cache-Control": "no-cache" },
+      headers: { "User-Agent": "Downl-Team-CLI", "Cache-Control": "no-cache" },
     });
     if (bundleRes.ok) {
       bundleText = await bundleRes.text();
@@ -687,7 +687,7 @@ export async function fetchDonwlTeamEngineHistory() {
       `https://api.github.com/repos/${GITHUB_REPO}/commits?path=public/js/scrapers/bundle.js.sig&per_page=15`,
       {
         signal: AbortSignal.timeout(10000),
-        headers: { "User-Agent": "Donwl Team-CLI" },
+        headers: { "User-Agent": "Downl-Team-CLI" },
       },
     );
     if (!res.ok) return [];
@@ -706,17 +706,17 @@ export async function fetchDonwlTeamEngineHistory() {
 
 export async function downloadDonwlTeamEngineByCommit(commitSha, onProgress) {
   const shortSha = commitSha.slice(0, 7);
-  if (onProgress) onProgress(`Fetching Donwl Team Core bundle at commit ${shortSha}...`);
+  if (onProgress) onProgress(`Fetching Downl-Team Core bundle at commit ${shortSha}...`);
 
   const bundleUrl = `https://raw.githubusercontent.com/${GITHUB_REPO}/${commitSha}/public/js/scrapers/bundle.js`;
   const metaUrl = `https://raw.githubusercontent.com/${GITHUB_REPO}/${commitSha}/public/scrapers-version.json`;
 
   // Commits from before bundle signing have no .sig and are refused.
   const [{ bundleText, sig }, metaRes] = await Promise.all([
-    fetchSignedBundle(bundleUrl, 30000, "Donwl Team-CLI"),
+    fetchSignedBundle(bundleUrl, 30000, "Downl-Team-CLI"),
     fetch(metaUrl, {
       signal: AbortSignal.timeout(15000),
-      headers: { "User-Agent": "Donwl Team-CLI", "Cache-Control": "no-cache" },
+      headers: { "User-Agent": "Downl-Team-CLI", "Cache-Control": "no-cache" },
     }).catch(() => null),
   ]);
 
@@ -753,7 +753,7 @@ export async function fetchScraprEngineVersions() {
   try {
     const res = await fetch("https://registry.npmjs.org/@coflyn/scrapr", {
       signal: AbortSignal.timeout(10000),
-      headers: { "User-Agent": "Donwl Team-CLI" },
+      headers: { "User-Agent": "Downl-Team-CLI" },
     });
     if (!res.ok) return [];
     const data = await res.json();
@@ -778,7 +778,7 @@ export async function downloadScraprEngineVersion(targetVersion, onProgress) {
     try {
       const res = await fetch(u, {
         signal: AbortSignal.timeout(30000),
-        headers: { "User-Agent": "Donwl Team-CLI", "Cache-Control": "no-cache" },
+        headers: { "User-Agent": "Downl-Team-CLI", "Cache-Control": "no-cache" },
       });
       if (res.ok) {
         bundleText = await res.text();
@@ -815,7 +815,7 @@ export async function downloadScraprEngineVersion(targetVersion, onProgress) {
 }
 
 /**
- * Checks for Donwl Team Core OTA updates from GitHub raw.
+ * Checks for Downl-Team Core OTA updates from GitHub raw.
  */
 export async function checkForOtaUpdate(force = false) {
   if (!isDonwlTeamInstalled()) {
@@ -827,7 +827,7 @@ export async function checkForOtaUpdate(force = false) {
   try {
     const metaRes = await fetch(OTA_VERSION_URL, {
       signal: AbortSignal.timeout(force ? 8000 : 2500),
-      headers: { "User-Agent": "Donwl Team-CLI-OTA", "Cache-Control": "no-cache" },
+      headers: { "User-Agent": "Downl-Team-CLI-OTA", "Cache-Control": "no-cache" },
     });
     if (!metaRes.ok) return { updated: false, reason: "Fetch error" };
 
@@ -844,7 +844,7 @@ export async function checkForOtaUpdate(force = false) {
     ) {
       let signed;
       try {
-        signed = await fetchSignedBundle(OTA_BUNDLE_URL, 15000, "Donwl Team-CLI-OTA");
+        signed = await fetchSignedBundle(OTA_BUNDLE_URL, 15000, "Downl-Team-CLI-OTA");
       } catch (e) {
         return { updated: false, reason: e.message };
       }
@@ -895,7 +895,7 @@ export async function checkForScraprOtaUpdate(force = false) {
   try {
     const metaRes = await fetch(SCRAPR_VERSION_URL, {
       signal: AbortSignal.timeout(force ? 8000 : 2500),
-      headers: { "User-Agent": "Donwl Team-CLI-OTA", "Cache-Control": "no-cache" },
+      headers: { "User-Agent": "Downl-Team-CLI-OTA", "Cache-Control": "no-cache" },
     });
     if (!metaRes.ok) return { updated: false, reason: "Fetch error" };
 
@@ -905,7 +905,7 @@ export async function checkForScraprOtaUpdate(force = false) {
     if (remoteMeta.version && isNewerSemver(remoteMeta.version, currentVer)) {
       const bundleRes = await fetch(SCRAPR_BUNDLE_URL, {
         signal: AbortSignal.timeout(30000),
-        headers: { "User-Agent": "Donwl Team-CLI-OTA", "Cache-Control": "no-cache" },
+        headers: { "User-Agent": "Downl-Team-CLI-OTA", "Cache-Control": "no-cache" },
       });
       if (!bundleRes.ok)
         return { updated: false, reason: "Scrapr bundle download error" };
@@ -949,7 +949,7 @@ export async function checkForScraprOtaUpdate(force = false) {
   }
 }
 
-// 3. Load Scraper Core (Donwl Team Engine)
+// 3. Load Scraper Core (Downl-Team Engine)
 let cachedDonwlTeamScrapers = null;
 
 export function loadScraperEngine() {
@@ -997,10 +997,10 @@ export function loadScraperEngine() {
 
   if (hasCachedBundle && !cachedBundleSigned) {
     throw new Error(
-      "Installed Donwl Team Engine is not signed (installed by an older CLI). Run /update or /engine to reinstall it.",
+      "Installed Downl-Team Engine is not signed (installed by an older CLI). Run /update or /engine to reinstall it.",
     );
   }
-  throw new Error("Donwl Team Engine not installed. Use /engine to install.");
+  throw new Error("Downl-Team Engine not installed. Use /engine to install.");
 }
 
 // 3b. Load Scrapr Engine (Engine 2)
@@ -1281,7 +1281,7 @@ export function detectPlatform(rawUrl) {
   return null;
 }
 
-export const MORI_PLATFORM_SERVERS = {
+export const cahy144hz_PLATFORM_SERVERS = {
   tiktok: [
     { id: "auto", name: "Auto (Server 1 → Server 2 fallback)" },
     { id: "server1", name: "Server 1 (TikTokIO)" },
@@ -1366,14 +1366,14 @@ export function getPlatformServers(platform, engine = "auto") {
     return SCRAPR_PLATFORM_SERVERS[platform] || null;
   }
   if (engine === "donwl-team") {
-    return MORI_PLATFORM_SERVERS[platform] || null;
+    return cahy144hz_PLATFORM_SERVERS[platform] || null;
   }
-  return SCRAPR_PLATFORM_SERVERS[platform] || MORI_PLATFORM_SERVERS[platform] || null;
+  return SCRAPR_PLATFORM_SERVERS[platform] || cahy144hz_PLATFORM_SERVERS[platform] || null;
 }
 
-export const PLATFORM_SERVERS = MORI_PLATFORM_SERVERS;
+export const PLATFORM_SERVERS = cahy144hz_PLATFORM_SERVERS;
 
-// 5a. Engine 1: Donwl Team Scraper Core
+// 5a. Engine 1: Downl-Team Scraper Core
 export async function scrapeWithDonwlTeam(url, platform, serverPreference = "auto") {
   const scrapers = loadScraperEngine();
   let srv = serverPreference;
@@ -1959,14 +1959,14 @@ export async function scrapeUrl(
 ) {
   const platform = detectPlatform(url);
   if (!platform) {
-    throw new Error("URL is not supported by Donwl Team.");
+    throw new Error("URL is not supported by Downl-Team.");
   }
 
   const engine = (enginePreference || "auto").toLowerCase();
-  const moriInstalled = isDonwlTeamInstalled();
+  const cahy144hzInstalled = isDonwlTeamInstalled();
   const scraprInstalled = isScraprInstalled();
 
-  if (!moriInstalled && !scraprInstalled) {
+  if (!cahy144hzInstalled && !scraprInstalled) {
     throw new Error(
       "No scraper engine installed. Run 'donwl-team' or use /engine to install.",
     );
@@ -1992,30 +1992,30 @@ export async function scrapeUrl(
 
   // Engine 1 explicit
   if (engine === "donwl-team") {
-    if (!moriInstalled) {
-      throw new Error("Donwl Team engine is not installed. Install with /engine.");
+    if (!cahy144hzInstalled) {
+      throw new Error("Downl-Team engine is not installed. Install with /engine.");
     }
     return scrapeWithDonwlTeam(url, platform, serverPreference);
   }
 
   // Auto mode: single engine fallback
-  if (!moriInstalled && scraprInstalled) {
+  if (!cahy144hzInstalled && scraprInstalled) {
     return scrapeWithScrapr(url, platform, serverPreference);
   }
-  if (moriInstalled && !scraprInstalled) {
+  if (cahy144hzInstalled && !scraprInstalled) {
     return scrapeWithDonwlTeam(url, platform, serverPreference);
   }
 
-  // Both installed: Engine 1 (Donwl Team) first -> fallback to Engine 2 (Scrapr)
+  // Both installed: Engine 1 (Downl-Team) first -> fallback to Engine 2 (Scrapr)
   try {
     return await scrapeWithDonwlTeam(url, platform, serverPreference);
-  } catch (moriErr) {
+  } catch (cahy144hzErr) {
     try {
       const scraprRes = await scrapeWithScrapr(url, platform, serverPreference);
       scraprRes.fallbackFromDonwlTeam = true;
       return scraprRes;
     } catch (_) {
-      throw moriErr;
+      throw cahy144hzErr;
     }
   }
 }
@@ -2308,7 +2308,7 @@ export async function resolveUrl(url, onStatus) {
     const [ytId, format = "mp3", quality = "128"] = raw.split("|||");
     const { resolveYouTubeDownload } = loadScraperEngine();
     if (!resolveYouTubeDownload) {
-      throw new Error("This Donwl Team Engine is too old to convert YouTube tracks. Run /update.");
+      throw new Error("This Downl-Team Engine is too old to convert YouTube tracks. Run /update.");
     }
     const dlUrl = await resolveYouTubeDownload(ytId, format, quality, {
       onStatus: (n, max) => onStatus?.(`Converting YouTube audio... (${n}/${max})`),
@@ -2320,7 +2320,7 @@ export async function resolveUrl(url, onStatus) {
   if (url.startsWith("snapsave_render:")) {
     const { resolveSnapSaveRender } = loadScraperEngine();
     if (!resolveSnapSaveRender) {
-      throw new Error("This Donwl Team Engine is too old to render Facebook 1080p. Run /update.");
+      throw new Error("This Downl-Team Engine is too old to render Facebook 1080p. Run /update.");
     }
     if (onStatus) onStatus("Rendering via SnapSave...");
     return resolveSnapSaveRender(url.replace("snapsave_render:", ""), {
@@ -2538,7 +2538,7 @@ export function ensureJpegBuffer(buf) {
   if (!buf || buf.length < 4) return null;
   const tmpIn = path.join(
     os.tmpdir(),
-    `mori_convert_${Date.now()}_${Math.random().toString(36).slice(2)}.tmp`,
+    `cahy144hz_convert_${Date.now()}_${Math.random().toString(36).slice(2)}.tmp`,
   );
   const tmpOut = `${tmpIn}.jpg`;
   const converters = [

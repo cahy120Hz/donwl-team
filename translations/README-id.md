@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="../assets/icon.png" width="128" alt="Logo Donwl-Team">
+  <img src="../assets/icon.png" width="128" alt="Logo Downl-Team">
 </p>
 
-<h1 align="center">Donwl-Team</h1>
+<h1 align="center">Downl-Team</h1>
 <p align="center"><em>Download media apa saja, dari mana saja.</em></p>
 <p align="center"><a href="../README.md">English</a> · <a href="README-zh-CN.md">简体中文</a> · <strong>Bahasa Indonesia</strong> · <a href="README-es.md">Español</a></p>
 
 <p align="center">
-  <img src="https://shieldcn.dev/badge/Version-v4.8.0.svg" alt="Version">
-  <a href="https://www.npmjs.com/package/@cahy120Hz/donwl-team"><img src="https://shieldcn.dev/npm/@cahy120Hz/donwl-team.svg" alt="NPM Version"></a>
-  <img src="https://shieldcn.dev/github/downloads/cahy120Hz/donwl-team.svg" alt="Downloads">
-  <img src="https://shieldcn.dev/github/stars/cahy120Hz/donwl-team.svg" alt="Stars">
-  <img src="https://shieldcn.dev/github/license/cahy120Hz/donwl-team.svg" alt="License">
+  <img src="https://shieldcn.dev/badge/Version-v1.0.0.svg" alt="Version">
+  <a href="https://www.npmjs.com/package/@cahydeveloper/donwl-team"><img src="https://shieldcn.dev/npm/@cahydeveloper/donwl-team.svg" alt="NPM Version"></a>
+  <img src="https://shieldcn.dev/github/downloads/cahydeveloper/donwl-team.svg" alt="Downloads">
+  <img src="https://shieldcn.dev/github/stars/cahydeveloper/donwl-team.svg" alt="Stars">
+  <img src="https://shieldcn.dev/github/license/cahydeveloper/donwl-team.svg" alt="License">
   <img src="https://shieldcn.dev/badge/Platform-Android%20%7C%20iOS%20%7C%20CLI.svg" alt="Platform">
   <a href="https://whatsapp.com/channel/0029VbDXoqs6mYPSVp4UcT2A"><img src="https://shieldcn.dev/badge/WhatsApp-Channel.svg?icon=whatsapp" alt="Saluran WhatsApp"></a>
 </p>
@@ -25,28 +25,28 @@ Download video, foto, dan audio dari 18 platform tanpa watermark, tanpa login ak
 ## Tangkapan Layar
 
 <p align="center">
-  <img src="../assets/preview-1.webp" width="49%" alt="Donwl-Team preview 1">
-  <img src="../assets/preview-2.webp" width="49%" alt="Donwl-Team preview 2">
+  <img src="../assets/preview-1.webp" width="49%" alt="Downl-Team preview 1">
+  <img src="../assets/preview-2.webp" width="49%" alt="Downl-Team preview 2">
 </p>
 <p align="center">
-  <img src="../assets/preview-3.webp" width="49%" alt="Donwl-Team preview 3">
-  <img src="../assets/preview-4.webp" width="49%" alt="Donwl-Team preview 4">
+  <img src="../assets/preview-3.webp" width="49%" alt="Downl-Team preview 3">
+  <img src="../assets/preview-4.webp" width="49%" alt="Downl-Team preview 4">
 </p>
 <p align="center">
-  <img src="../assets/preview-5.webp" width="49%" alt="Donwl-Team preview 5">
-  <img src="../assets/preview-6.webp" width="49%" alt="Donwl-Team preview 6">
+  <img src="../assets/preview-5.webp" width="49%" alt="Downl-Team preview 5">
+  <img src="../assets/preview-6.webp" width="49%" alt="Downl-Team preview 6">
 </p>
 <p align="center">
-  <img src="../assets/preview-7.webp" width="49%" alt="Donwl-Team preview 7">
-  <img src="../assets/preview-8.webp" width="49%" alt="Donwl-Team preview 8">
+  <img src="../assets/preview-7.webp" width="49%" alt="Downl-Team preview 7">
+  <img src="../assets/preview-8.webp" width="49%" alt="Downl-Team preview 8">
 </p>
 <p align="center">
-  <img src="../assets/preview-9.webp" width="49%" alt="Donwl-Team preview 9">
-  <img src="../assets/preview-10.webp" width="49%" alt="Donwl-Team preview 10">
+  <img src="../assets/preview-9.webp" width="49%" alt="Downl-Team preview 9">
+  <img src="../assets/preview-10.webp" width="49%" alt="Downl-Team preview 10">
 </p>
 <p align="center">
-  <img src="../assets/preview-11.webp" width="49%" alt="Donwl-Team preview 11">
-  <img src="../assets/preview-12.webp" width="49%" alt="Donwl-Team preview 12">
+  <img src="../assets/preview-11.webp" width="49%" alt="Downl-Team preview 11">
+  <img src="../assets/preview-12.webp" width="49%" alt="Downl-Team preview 12">
 </p>
 
 ---
@@ -55,7 +55,7 @@ Download video, foto, dan audio dari 18 platform tanpa watermark, tanpa login ak
 
 1. [Cara Pakai](#cara-pakai)
 2. [Download dan Instalasi](#download-dan-instalasi)
-3. [Donwl-Team CLI (Terminal)](#donwl-team-cli-terminal)
+3. [Downl-Team CLI (Terminal)](#donwl-team-cli-terminal)
 4. [Fitur](#fitur)
 5. [Tools Bawaan](#tools-bawaan)
 6. [Platform yang Didukung](#platform-yang-didukung)
@@ -71,51 +71,51 @@ Download video, foto, dan audio dari 18 platform tanpa watermark, tanpa login ak
 Download media cuma butuh 3 langkah:
 
 1. Salin link video, foto, atau lagu dari aplikasi medsos mana saja yang didukung.
-2. Buka Donwl-Team. Aplikasi bakal otomatis mendeteksi link dari clipboard, atau tap tombol **Paste** (kanan bawah) lalu **Analyze**. Di Android, kamu juga bisa langsung klik tombol **Share** di postingan lalu pilih **Donwl-Team**.
+2. Buka Downl-Team. Aplikasi bakal otomatis mendeteksi link dari clipboard, atau tap tombol **Paste** (kanan bawah) lalu **Analyze**. Di Android, kamu juga bisa langsung klik tombol **Share** di postingan lalu pilih **Downl-Team**.
 3. Pilih resolusi atau format yang dimau, lalu klik **Download**. File langsung tersimpan di galeri atau folder musik HP kamu.
 
 ## Download dan Instalasi
 
-File instalasi resmi tersedia di [GitHub Releases](https://github.com/cahy120Hz/donwl-team/releases) dan [npm](https://www.npmjs.com/package/@cahy120Hz/donwl-team).
+File instalasi resmi tersedia di [GitHub Releases](https://github.com/cahydeveloper/donwl-team/releases) dan [npm](https://www.npmjs.com/package/@cahydeveloper/donwl-team).
 
 | Platform | File / Perintah | Panduan |
 | :--- | :--- | :--- |
-| <img src="https://cdn.simpleicons.org/android/3DDC84" width="16" /> Android | `Donwl-Team v...apk` | [Panduan Instalasi & Play Protect](GUIDE-id.md#instalasi-android--troubleshooting) |
-| <img src="https://cdn.simpleicons.org/apple/000000" width="16" /> iOS | `Donwl-Team v...ipa` | [Sideload via AltStore / TrollStore](GUIDE-id.md#panduan-sideload-ios) |
-| <img src="https://cdn.simpleicons.org/npm/CB3837" width="16" /> CLI (Desktop & Server) | `npx @cahy120Hz/donwl-team`<br>`npm install -g @cahy120Hz/donwl-team` | [Panduan Donwl-Team CLI](#donwl-team-cli-terminal) |
+| <img src="https://cdn.simpleicons.org/android/3DDC84" width="16" /> Android | `Downl-Team v...apk` | [Panduan Instalasi & Play Protect](GUIDE-id.md#instalasi-android--troubleshooting) |
+| <img src="https://cdn.simpleicons.org/apple/000000" width="16" /> iOS | `Downl-Team v...ipa` | [Sideload via AltStore / TrollStore](GUIDE-id.md#panduan-sideload-ios) |
+| <img src="https://cdn.simpleicons.org/npm/CB3837" width="16" /> CLI (Desktop & Server) | `npx @cahydeveloper/donwl-team`<br>`npm install -g @cahydeveloper/donwl-team` | [Panduan Downl-Team CLI](#donwl-team-cli-terminal) |
 
 > Buat langkah instalasi detail dan solusi kendala, cek [Buku Panduan (GUIDE-id.md)](GUIDE-id.md).
 
-> Catatan: Aplikasi desktop GUI digantikan oleh Donwl-Team CLI (`@cahy120Hz/donwl-team`) agar bisa langsung dipanggil lewat terminal dan update lebih gampang tanpa terhambat peringatan keamanan OS.
+> Catatan: Aplikasi desktop GUI digantikan oleh Downl-Team CLI (`@cahydeveloper/donwl-team`) agar bisa langsung dipanggil lewat terminal dan update lebih gampang tanpa terhambat peringatan keamanan OS.
 
 ---
 
-## Donwl-Team CLI (Terminal)
+## Downl-Team CLI (Terminal)
 
-Donwl-Team juga bisa dijalankan langsung dari terminal desktop:
+Downl-Team juga bisa dijalankan langsung dari terminal desktop:
 
 <p align="center">
-  <img src="../assets/cli.webp" width="85%" alt="Pratinjau Donwl-Team CLI">
+  <img src="../assets/cli.webp" width="85%" alt="Pratinjau Downl-Team CLI">
 </p>
 
 ```bash
 # Jalankan langsung tanpa install
-npx @cahy120Hz/donwl-team
+npx @cahydeveloper/donwl-team
 
 # Download link langsung
-npx @cahy120Hz/donwl-team <URL>
+npx @cahydeveloper/donwl-team <URL>
 
 # Download audio saja (MP3)
-npx @cahy120Hz/donwl-team <URL> -a
+npx @cahydeveloper/donwl-team <URL> -a
 
 # Gabungkan album foto langsung jadi file PDF
-npx @cahy120Hz/donwl-team <URL> -p
+npx @cahydeveloper/donwl-team <URL> -p
 ```
 
 Atau install global biar bisa dipanggil dari mana saja:
 
 ```bash
-npm install -g @cahy120Hz/donwl-team
+npm install -g @cahydeveloper/donwl-team
 donwl-team
 ```
 
@@ -129,7 +129,7 @@ Fitur CLI:
 ## Fitur
 
 - Download video, foto, dan audio bebas watermark dari 18 platform (TikTok, Instagram, YouTube, Twitter/X, Spotify, Apple Music, SoundCloud, Pinterest, Facebook, Threads, Bandcamp, Pixiv, Bilibili, Douyin, RedNote, Weibo, Reddit, TeraBox).
-- Dukungan link cloud drive (Quark, UC, Baidu, Xunlei, 115, 123, Lanzou, Aliyun, dll.): Donwl-Team bakal merapikan link dan otomatis menyimpan kode akses (`pwd`).
+- Dukungan link cloud drive (Quark, UC, Baidu, Xunlei, 115, 123, Lanzou, Aliyun, dll.): Downl-Team bakal merapikan link dan otomatis menyimpan kode akses (`pwd`).
 - Tampilan Home yang simpel: tempel link, lihat hasilnya, ganti judul langsung di tempat, lalu download. Gallery, Tools, dan pengelola download cukup sekali tap dari menu kiri bawah.
 - Beragam tools media bawaan: kompresor video, konverter FPS, ekstraktor audio offline, konverter gambar, kompresor PDF, Images to PDF, PDF to Images, live browser sniffer, Link Resolver, cek ketersediaan username, dan pencarian adegan anime.
 - Update aplikasi APK langsung dari dalam aplikasi via GitHub Releases lengkap dengan changelog lokal.
@@ -223,27 +223,27 @@ Semua scraper dibundel ke file `public/js/scrapers/bundle.js` memakai esbuild da
 
 ## Disclaimer
 
-- **Penggunaan pribadi dan edukasi**: Donwl-Team ditujukan untuk arsip media pribadi dan riset. Pengguna bertanggung jawab penuh untuk mematuhi hak cipta dan ketentuan layanan dari masing-masing platform.
-- **Bukan penyedia hosting file**: Donwl-Team tidak menyimpan atau mendistribusikan ulang file media apa pun di server luar. Semua download ditarik langsung dari penyedia asli ke perangkat pengguna.
-- **Layanan pihak ketiga**: Donwl-Team mengambil data dari endpoint web publik. Jika kamu pemilik layanan terkait dan ingin endpoint dihapus, silakan buka GitHub Issue atau hubungi riazrepo@gmail.com.
+- **Penggunaan pribadi dan edukasi**: Downl-Team ditujukan untuk arsip media pribadi dan riset. Pengguna bertanggung jawab penuh untuk mematuhi hak cipta dan ketentuan layanan dari masing-masing platform.
+- **Bukan penyedia hosting file**: Downl-Team tidak menyimpan atau mendistribusikan ulang file media apa pun di server luar. Semua download ditarik langsung dari penyedia asli ke perangkat pengguna.
+- **Layanan pihak ketiga**: Downl-Team mengambil data dari endpoint web publik. Jika kamu pemilik layanan terkait dan ingin endpoint dihapus, silakan buka GitHub Issue atau hubungi riazrepo@gmail.com.
 
 ---
 
 ## Lisensi
 
-Donwl-Team dilisensikan di bawah [GNU General Public License v3.0 (GPL-3.0)](../LICENSE).
+Downl-Team dilisensikan di bawah [GNU General Public License v3.0 (GPL-3.0)](../LICENSE).
 
 - Siapa pun yang memodifikasi atau mendistribusikan ulang software ini wajib menyertakan kode sumber lengkap di bawah lisensi GPL-3.0.
 - Dilarang menjual ulang secara komersial, mengganti branding tanpa izin, atau mendistribusikan build tertutup (closed-source) tanpa mematuhi ketentuan GPL-3.0.
-- Nama dan logo Donwl-Team adalah hak cipta pembuat aslinya. Proyek turunan wajib memakai branding yang berbeda.
+- Nama dan logo Downl-Team adalah hak cipta pembuat aslinya. Proyek turunan wajib memakai branding yang berbeda.
 
 ---
 
 ## Riwayat Bintang
 
 <p align="center">
-  <a href="https://star-history.com/#cahy120Hz/donwl-team&Date">
-    <img src="https://api.star-history.com/svg?repos=cahy120Hz/donwl-team&type=Date" alt="Star History Chart" width="100%" />
+  <a href="https://star-history.com/#cahydeveloper/donwl-team&Date">
+    <img src="https://api.star-history.com/svg?repos=cahydeveloper/donwl-team&type=Date" alt="Star History Chart" width="100%" />
   </a>
 </p>
 

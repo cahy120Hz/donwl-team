@@ -7,7 +7,7 @@ import {
 import { translations } from "../i18n/index.js";
 
 /**
- * Creates a custom video player element with all MoriPlayer controls.
+ * Creates a custom video player element with all cahy144hzPlayer controls.
  * @param {Object} dl - Download item with url, type, thumbnail properties.
  * @param {number} index - Slide index (0-based).
  * @param {string} resultThumbnail - Fallback thumbnail URL.
@@ -135,9 +135,9 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
 
   const tryAutoPlay = () => {
     if (video._isStopped || userPaused) return;
-    const isAutoPlay = localStorage.getItem("mori_autoplay") !== "false";
+    const isAutoPlay = localStorage.getItem("cahy144hz_autoplay") !== "false";
     if (isAutoPlay && isSlideActive() && video.paused) {
-      const isLoop = localStorage.getItem("mori_loop") !== "false";
+      const isLoop = localStorage.getItem("cahy144hz_loop") !== "false";
       video.loop = isLoop;
       if (isLoop) video.setAttribute("loop", "");
       else video.removeAttribute("loop");
@@ -278,7 +278,7 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
     video.src = videoUrl;
   }
 
-  const loopSetting = localStorage.getItem("mori_loop") !== "false";
+  const loopSetting = localStorage.getItem("cahy144hz_loop") !== "false";
   video.loop = loopSetting;
   if (loopSetting) {
     video.setAttribute("loop", "");
@@ -286,7 +286,7 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
     video.removeAttribute("loop");
   }
   video.preload = index === 0 ? "auto" : "metadata";
-  const autoPlaySetting = localStorage.getItem("mori_autoplay") !== "false";
+  const autoPlaySetting = localStorage.getItem("cahy144hz_autoplay") !== "false";
   video.autoplay = false;
   video.playsInline = true;
   video.setAttribute("playsinline", "true");
@@ -460,7 +460,7 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
     if (ctrlEl) ctrlEl.remove();
 
     playerContainer.dispatchEvent(
-      new CustomEvent("mori_media_load_error", { bubbles: true }),
+      new CustomEvent("cahy144hz_media_load_error", { bubbles: true }),
     );
 
     if (
@@ -482,8 +482,8 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
           fbImg.style.cursor = "pointer";
           const openTarget = () => {
             const targetPath = dl.rawPath || dl.rawUri || videoUrl;
-            if (window.MoriMainBridge?.openFile) {
-              window.MoriMainBridge.openFile(targetPath);
+            if (window.Cahy144hzMainBridge?.openFile) {
+              window.Cahy144hzMainBridge.openFile(targetPath);
             }
           };
           fbImg.onclick = openTarget;
@@ -802,7 +802,7 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
   };
 
   video.onpause = () => {
-    const isLoop = localStorage.getItem("mori_loop") !== "false";
+    const isLoop = localStorage.getItem("cahy144hz_loop") !== "false";
     if (video.ended && isLoop && !userPaused && !video._isStopped) {
       return;
     }
@@ -817,7 +817,7 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
     if (e) e.stopPropagation();
     if (video.paused) {
       userPaused = false;
-      const isLoop = localStorage.getItem("mori_loop") !== "false";
+      const isLoop = localStorage.getItem("cahy144hz_loop") !== "false";
       video.loop = isLoop;
       if (isLoop) video.setAttribute("loop", "");
       else video.removeAttribute("loop");
@@ -831,7 +831,7 @@ export function createVideoPlayer(dl, index, resultThumbnail) {
   };
 
   video.addEventListener("ended", () => {
-    const isLoop = localStorage.getItem("mori_loop") !== "false";
+    const isLoop = localStorage.getItem("cahy144hz_loop") !== "false";
     if (isLoop && !userPaused && !video._isStopped) {
       video.currentTime = 0;
       video.play().catch((err) => {

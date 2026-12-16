@@ -1,4 +1,4 @@
-/* tools.css — Donwl-Team Tools Section & Subviews (Strictly Monochrome & Cream) */
+/* tools.css — Downl-Team Tools Section & Subviews (Strictly Monochrome & Cream) */
 
 #toolsPage {
   padding-bottom: 8px;
@@ -162,7 +162,7 @@
   color: var(--text-secondary);
 }
 
-/* Tool Input Section (matches Donwl-Team Home Input identically) */
+/* Tool Input Section (matches Downl-Team Home Input identically) */
 .tool-input-section {
   display: flex;
   flex-direction: column;

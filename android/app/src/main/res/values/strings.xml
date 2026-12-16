@@ -1,15 +1,15 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Donwl Team</string>
-    <string name="title_activity_main">Donwl Team</string>
+    <string name="app_name">Downl-Team</string>
+    <string name="title_activity_main">Downl-Team</string>
     <string name="package_name">com.cahydeveloper.download</string>
     <string name="custom_url_scheme">com.cahydeveloper.download</string>
-    <string name="notif_channel_download">Donwl Team Background Download</string>
-    <string name="notif_channel_download_desc">Keeps Donwl Team active during media download</string>
-    <string name="notif_channel_complete">Donwl Team Downloads</string>
-    <string name="notif_channel_complete_desc">Donwl Team download notifications</string>
+    <string name="notif_channel_download">Downl-Team Background Download</string>
+    <string name="notif_channel_download_desc">Keeps Downl-Team active during media download</string>
+    <string name="notif_channel_complete">Downl-Team Downloads</string>
+    <string name="notif_channel_complete_desc">Downl-Team download notifications</string>
     <string name="notif_downloading">Downloading media…</string>
-    <string name="notif_downloader_title">Donwl Team</string>
+    <string name="notif_downloader_title">Downl-Team</string>
     <string name="notif_complete">Download complete ✓</string>
     <string name="notif_failed">Download failed</string>
     <string name="notif_media">Media</string>

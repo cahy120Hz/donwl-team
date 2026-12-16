@@ -36,7 +36,7 @@ import okhttp3.Response;
 
 public class ShareActivity extends AppCompatActivity {
 
-    private static final String TAG = "MoriShare";
+    private static final String TAG = "cahy144hzShare";
 
     private WebView webView;
     private String sharedUrl = "";
@@ -98,15 +98,15 @@ public class ShareActivity extends AppCompatActivity {
         settings.setAllowFileAccess(true);
         settings.setAllowContentAccess(true);
         settings.setAllowFileAccessFromFileURLs(true);
-        // No cross-origin access from file:// pages; network goes through MoriShareBridge.
+        // No cross-origin access from file:// pages; network goes through cahy144hzShareBridge.
         settings.setAllowUniversalAccessFromFileURLs(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         settings.setMediaPlaybackRequiresUserGesture(false);
 
         // Expose JavascriptInterface
-        MoriShareBridge shareBridge = new MoriShareBridge();
-        webView.addJavascriptInterface(shareBridge, "MoriShareBridge");
-        webView.addJavascriptInterface(shareBridge, "MoriMainBridge");
+        cahy144hzShareBridge shareBridge = new cahy144hzShareBridge();
+        webView.addJavascriptInterface(shareBridge, "cahy144hzShareBridge");
+        webView.addJavascriptInterface(shareBridge, "cahy144hzMainBridge");
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -145,32 +145,32 @@ public class ShareActivity extends AppCompatActivity {
                 else if (l.startsWith("es")) defaultLang = "es";
             }
         } catch (Exception ignored) {}
-        String lang = prefs.getString("mori_lang", defaultLang);
-        String theme = prefs.getString("mori_theme", "dark");
-        String font = prefs.getString("mori_font", "display");
-        String preferServer = prefs.getString("mori_prefer_server", "ask");
-        String downloadPath = prefs.getString("mori_download_path", "Donwl-Team");
-        String musicPath = prefs.getString("mori_music_path", "");
-        String autoFolder = prefs.getString("mori_auto_folder", "true");
-        String filenameTemplate = prefs.getString("mori_filename", "title");
-        String filenameCustom = prefs.getString("mori_filename_custom", "");
-        String incognito = prefs.getString("mori_incognito", "false");
+        String lang = prefs.getString("cahy144hz_lang", defaultLang);
+        String theme = prefs.getString("cahy144hz_theme", "dark");
+        String font = prefs.getString("cahy144hz_font", "display");
+        String preferServer = prefs.getString("cahy144hz_prefer_server", "ask");
+        String downloadPath = prefs.getString("cahy144hz_download_path", "Downl-Team");
+        String musicPath = prefs.getString("cahy144hz_music_path", "");
+        String autoFolder = prefs.getString("cahy144hz_auto_folder", "true");
+        String filenameTemplate = prefs.getString("cahy144hz_filename", "title");
+        String filenameCustom = prefs.getString("cahy144hz_filename_custom", "");
+        String incognito = prefs.getString("cahy144hz_incognito", "false");
 
         // JSON-quote every value so quotes or backslashes in a setting cannot break the script
-        String js = "window.__MORI_SHARE_URL = " + JSONObject.quote(sharedUrl) + ";" +
+        String js = "window.__cahy144hz_SHARE_URL = " + JSONObject.quote(sharedUrl) + ";" +
                 "try { " +
-                "  localStorage.setItem('mori_lang', " + JSONObject.quote(lang) + ");" +
-                "  localStorage.setItem('mori_theme', " + JSONObject.quote(theme) + ");" +
-                "  localStorage.setItem('mori_font', " + JSONObject.quote(font) + ");" +
-                "  localStorage.setItem('mori_prefer_server', " + JSONObject.quote(preferServer) + ");" +
-                "  localStorage.setItem('mori_download_path', " + JSONObject.quote(downloadPath) + ");" +
-                "  localStorage.setItem('mori_music_path', " + JSONObject.quote(musicPath) + ");" +
-                "  localStorage.setItem('mori_auto_folder', " + JSONObject.quote(autoFolder) + ");" +
-                "  localStorage.setItem('mori_filename', " + JSONObject.quote(filenameTemplate) + ");" +
-                "  localStorage.setItem('mori_filename_custom', " + JSONObject.quote(filenameCustom) + ");" +
-                "  localStorage.setItem('mori_incognito', " + JSONObject.quote(incognito) + ");" +
+                "  localStorage.setItem('cahy144hz_lang', " + JSONObject.quote(lang) + ");" +
+                "  localStorage.setItem('cahy144hz_theme', " + JSONObject.quote(theme) + ");" +
+                "  localStorage.setItem('cahy144hz_font', " + JSONObject.quote(font) + ");" +
+                "  localStorage.setItem('cahy144hz_prefer_server', " + JSONObject.quote(preferServer) + ");" +
+                "  localStorage.setItem('cahy144hz_download_path', " + JSONObject.quote(downloadPath) + ");" +
+                "  localStorage.setItem('cahy144hz_music_path', " + JSONObject.quote(musicPath) + ");" +
+                "  localStorage.setItem('cahy144hz_auto_folder', " + JSONObject.quote(autoFolder) + ");" +
+                "  localStorage.setItem('cahy144hz_filename', " + JSONObject.quote(filenameTemplate) + ");" +
+                "  localStorage.setItem('cahy144hz_filename_custom', " + JSONObject.quote(filenameCustom) + ");" +
+                "  localStorage.setItem('cahy144hz_incognito', " + JSONObject.quote(incognito) + ");" +
                 "} catch(e) {};" +
-                "if (typeof window.onMoriConfigReady === 'function') window.onMoriConfigReady();";
+                "if (typeof window.oncahy144hzConfigReady === 'function') window.oncahy144hzConfigReady();";
         webView.evaluateJavascript(js, null);
     }
 
@@ -178,7 +178,7 @@ public class ShareActivity extends AppCompatActivity {
 
     private static org.json.JSONArray readPendingList(SharedPreferences prefs) {
         try {
-            return new org.json.JSONArray(prefs.getString("mori_pending_share_history_list", "[]"));
+            return new org.json.JSONArray(prefs.getString("cahy144hz_pending_share_history_list", "[]"));
         } catch (Exception e) {
             return new org.json.JSONArray();
         }
@@ -189,7 +189,7 @@ public class ShareActivity extends AppCompatActivity {
         synchronized (PENDING_HISTORY_LOCK) {
             try {
                 SharedPreferences prefs = getSharedPreferences("CapacitorStorage", Context.MODE_PRIVATE);
-                if ("true".equals(prefs.getString("mori_incognito", "false"))) return;
+                if ("true".equals(prefs.getString("cahy144hz_incognito", "false"))) return;
                 org.json.JSONArray list = readPendingList(prefs);
 
                 JSONObject fObj = new JSONObject();
@@ -229,7 +229,7 @@ public class ShareActivity extends AppCompatActivity {
                 if (idx >= 0) list.put(idx, item);
                 else list.put(item);
 
-                prefs.edit().putString("mori_pending_share_history_list", list.toString()).commit();
+                prefs.edit().putString("cahy144hz_pending_share_history_list", list.toString()).commit();
             } catch (Exception e) {
                 Log.e(TAG, "Native update pending history error: " + e.getMessage());
             }
@@ -244,7 +244,7 @@ public class ShareActivity extends AppCompatActivity {
         DonwlNotifications.showFailed(this, title + ": " + reason, null);
     }
 
-    public class MoriShareBridge {
+    public class cahy144hzShareBridge {
         @JavascriptInterface
         public boolean hasAllFilesPermission() {
             return Build.VERSION.SDK_INT < Build.VERSION_CODES.R || Environment.isExternalStorageManager();
@@ -326,7 +326,7 @@ public class ShareActivity extends AppCompatActivity {
                         return;
                     }
 
-                    // Resolve custom target directory across storage (e.g. Movies/Donwl-Team, Music/Donwl-Team, Download/Donwl-Team, or custom)
+                    // Resolve custom target directory across storage (e.g. Movies/Downl-Team, Music/Downl-Team, Download/Downl-Team, or custom)
                     boolean hasAllFiles = true;
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                         hasAllFiles = Environment.isExternalStorageManager();
@@ -341,15 +341,15 @@ public class ShareActivity extends AppCompatActivity {
                             targetDir = new File(Environment.getExternalStorageDirectory(), trimmed);
                         }
                     } else {
-                        String sub = "Donwl-Team";
+                        String sub = "Downl-Team";
                         if (folder != null && folder.trim().toLowerCase().startsWith("download/")) {
                             sub = folder.trim().substring(9).trim();
                         }
-                        targetDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), sub.isEmpty() ? "Donwl-Team" : sub);
+                        targetDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), sub.isEmpty() ? "Downl-Team" : sub);
                     }
                     if (!targetDir.exists()) {
                         if (!targetDir.mkdirs()) {
-                            targetDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Donwl-Team");
+                            targetDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Downl-Team");
                             targetDir.mkdirs();
                         }
                     }
@@ -439,7 +439,7 @@ public class ShareActivity extends AppCompatActivity {
                     } catch (Exception e) {
                         list.put(itemJson);
                     }
-                    prefs.edit().putString("mori_pending_share_history_list", list.toString()).commit();
+                    prefs.edit().putString("cahy144hz_pending_share_history_list", list.toString()).commit();
                 } catch (Exception e) {
                     Log.e(TAG, "savePendingHistory error: " + e.getMessage());
                 }
@@ -450,7 +450,7 @@ public class ShareActivity extends AppCompatActivity {
         public String getPendingHistoryList() {
             try {
                 SharedPreferences prefs = getSharedPreferences("CapacitorStorage", Context.MODE_PRIVATE);
-                return prefs.getString("mori_pending_share_history_list", "[]");
+                return prefs.getString("cahy144hz_pending_share_history_list", "[]");
             } catch (Exception e) {
                 return "[]";
             }
@@ -461,7 +461,7 @@ public class ShareActivity extends AppCompatActivity {
             synchronized (PENDING_HISTORY_LOCK) {
                 try {
                     SharedPreferences prefs = getSharedPreferences("CapacitorStorage", Context.MODE_PRIVATE);
-                    prefs.edit().remove("mori_pending_share_history_list").commit();
+                    prefs.edit().remove("cahy144hz_pending_share_history_list").commit();
                 } catch (Exception ignored) {}
             }
         }
@@ -492,12 +492,12 @@ public class ShareActivity extends AppCompatActivity {
     }
     
     private String sanitize(String name) {
-        if (name == null) return "Mori_Media";
+        if (name == null) return "cahy144hz_Media";
         String clean = name.replaceAll("[\\\\/:*?\"<>|]", "_").trim();
         // Remove leading dots to prevent creating Android hidden files (.filename)
         while (clean.startsWith(".")) {
             clean = clean.substring(1).trim();
         }
-        return clean.isEmpty() ? "Mori_Media" : clean;
+        return clean.isEmpty() ? "cahy144hz_Media" : clean;
     }
 }

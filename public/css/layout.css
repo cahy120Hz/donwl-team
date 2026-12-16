@@ -1,5 +1,5 @@
 .app-container {
-  padding-top: calc(18px + env(safe-area-inset-top));
+  padding-top: max(38px, calc(18px + env(safe-area-inset-top)));
   padding-bottom: calc(96px + env(safe-area-inset-bottom));
 }
 
@@ -76,7 +76,7 @@ header.donwl-team-header h1 {
   margin: 0;
 }
 
-@keyframes moriPageIn {
+@keyframes cahy144hzPageIn {
   from {
     opacity: 0;
     transform: translateY(10px);
@@ -87,7 +87,7 @@ header.donwl-team-header h1 {
   }
 }
 
-@keyframes moriPageFromLeft {
+@keyframes cahy144hzPageFromLeft {
   from {
     opacity: 0;
     transform: translateX(-14px);
@@ -98,7 +98,7 @@ header.donwl-team-header h1 {
   }
 }
 
-@keyframes moriPageFromRight {
+@keyframes cahy144hzPageFromRight {
   from {
     opacity: 0;
     transform: translateX(14px);
@@ -110,15 +110,15 @@ header.donwl-team-header h1 {
 }
 
 .page-content:not(.hidden) {
-  animation: moriPageIn 0.16s cubic-bezier(0.2, 0, 0, 1);
+  animation: cahy144hzPageIn 0.16s cubic-bezier(0.2, 0, 0, 1);
 }
 
 #settingsPage.page-content:not(.hidden) {
-  animation: moriPageFromLeft 0.16s cubic-bezier(0.2, 0, 0, 1);
+  animation: cahy144hzPageFromLeft 0.16s cubic-bezier(0.2, 0, 0, 1);
 }
 
 #historyPage.page-content:not(.hidden) {
-  animation: moriPageFromRight 0.16s cubic-bezier(0.2, 0, 0, 1);
+  animation: cahy144hzPageFromRight 0.16s cubic-bezier(0.2, 0, 0, 1);
 }
 
 /* Home Page Flow */
@@ -545,11 +545,11 @@ body.nav-classic .donwl-team-page-back {
 
 body.nav-classic #settingsPage.page-content:not(.hidden),
 body.nav-classic #historyPage.page-content:not(.hidden) {
-  animation: moriPageIn 0.16s cubic-bezier(0.2, 0, 0, 1);
+  animation: cahy144hzPageIn 0.16s cubic-bezier(0.2, 0, 0, 1);
 }
 
 body.nav-classic #homePage:not(.hidden) > * {
-  animation: moriPageIn 0.16s cubic-bezier(0.2, 0, 0, 1);
+  animation: cahy144hzPageIn 0.16s cubic-bezier(0.2, 0, 0, 1);
 }
 
 /* Classic mode Home and Navbar */

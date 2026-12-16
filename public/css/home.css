@@ -235,7 +235,7 @@ input[type="text"]:focus {
   }
 }
 
-@keyframes moriEntrance {
+@keyframes cahy144hzEntrance {
   0% {
     opacity: 0;
     transform: translateY(15px) scale(0.98);
@@ -249,7 +249,7 @@ input[type="text"]:focus {
 }
 
 .page-content:not(.hidden) {
-  animation: moriEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: cahy144hzEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .settings-list {

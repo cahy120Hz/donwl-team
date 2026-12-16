@@ -1,4 +1,4 @@
-name: Build Android APK (Donwl-Team)
+name: Build Android APK (Downl-Team)
 
 on:
   push:
@@ -45,5 +45,5 @@ jobs:
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
         with:
-          name: Donwl-Team-APK
+          name: Downl-Team-APK
           path: android/app/build/outputs/apk/debug/*.apk

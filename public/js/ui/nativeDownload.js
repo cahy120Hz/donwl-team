@@ -24,13 +24,13 @@ import { downloadBubble } from "./downloadBubble.js";
 import { formatBytes } from "../downloader/size.js";
 
 export function cancelCurrentDownload() {
-  window._moriDownloadCancelled = true;
+  window._cahy144hzDownloadCancelled = true;
   // Dispatch event so history spinner can be cleared
-  window.dispatchEvent(new CustomEvent("mori_download_cancelled"));
+  window.dispatchEvent(new CustomEvent("cahy144hz_download_cancelled"));
 }
 
 // Expose globally so cancellation can be called from anywhere
-window._moriCancelDownload = cancelCurrentDownload;
+window._cahy144hzCancelDownload = cancelCurrentDownload;
 
 function handleCancelCleanup(btn, originalContent, progressContainer) {
   if (btn) {
@@ -81,10 +81,10 @@ async function runNativeDownload(
     return { success: true, skipped: true };
   }
 
-  if (localStorage.getItem("mori_skip_duplicate") === "true") {
+  if (localStorage.getItem("cahy144hz_skip_duplicate") === "true") {
     try {
       const targetCheck = (sourceUrl || url).trim().replace(/\/+$/, "");
-      const hist = JSON.parse(localStorage.getItem("mori_history") || "[]");
+      const hist = JSON.parse(localStorage.getItem("cahy144hz_history") || "[]");
       const dup = Array.isArray(hist)
         ? hist.find(
             (h) =>
@@ -159,18 +159,18 @@ async function runNativeDownload(
   }
 
   if (resetCancelFlag) {
-    window._moriDownloadCancelled = false;
+    window._cahy144hzDownloadCancelled = false;
   }
   // meta.cancelToken lets a batch/playlist cancel only its own downloads
   const isCancelled = () =>
-    Boolean(window._moriDownloadCancelled || meta?.cancelToken?.cancelled);
+    Boolean(window._cahy144hzDownloadCancelled || meta?.cancelToken?.cancelled);
   if (isCancelled()) {
     return { success: false, error: "Cancelled" };
   }
 
-  window._moriActiveDownloadUrl = sourceUrl || url;
+  window._cahy144hzActiveDownloadUrl = sourceUrl || url;
   window.dispatchEvent(
-    new CustomEvent("mori_download_started", {
+    new CustomEvent("cahy144hz_download_started", {
       detail: { url: sourceUrl || url },
     }),
   );
@@ -225,19 +225,19 @@ async function runNativeDownload(
     return "Media";
   })();
 
-  if (window._moriActiveSimInterval) {
-    clearInterval(window._moriActiveSimInterval);
-    window._moriActiveSimInterval = null;
+  if (window._cahy144hzActiveSimInterval) {
+    clearInterval(window._cahy144hzActiveSimInterval);
+    window._cahy144hzActiveSimInterval = null;
   }
 
-  window._moriActiveDownloadsCount =
-    (window._moriActiveDownloadsCount || 0) + 1;
+  window._cahy144hzActiveDownloadsCount =
+    (window._cahy144hzActiveDownloadsCount || 0) + 1;
 
-  const hideProgress = localStorage.getItem("mori_hide_progress") === "true";
+  const hideProgress = localStorage.getItem("cahy144hz_hide_progress") === "true";
   const isMultiDownload =
-    window._moriPlaylistDownloading || window._moriActiveDownloadsCount > 1;
+    window._cahy144hzPlaylistDownloading || window._cahy144hzActiveDownloadsCount > 1;
 
-  let effectiveTitle = title || "Donwl-Team Media";
+  let effectiveTitle = title || "Downl-Team Media";
   const dlId = `dl_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
   let itemCancelled = false;
   let progressListener = null;
@@ -247,7 +247,7 @@ async function runNativeDownload(
     itemCancelled = true;
     handleCancelCleanup(btn, originalContent, progressContainer);
   };
-  window.addEventListener("mori_download_cancelled", onGlobalCancel, {
+  window.addEventListener("cahy144hz_download_cancelled", onGlobalCancel, {
     once: true,
   });
 
@@ -274,7 +274,7 @@ async function runNativeDownload(
     }
 
     if (
-      window.MoriMainBridge?.updateDownloadProgress &&
+      window.Cahy144hzMainBridge?.updateDownloadProgress &&
       !isCancelled() &&
       !itemCancelled
     ) {
@@ -282,12 +282,12 @@ async function runNativeDownload(
       if (currentProgressVal >= 100 || now - lastNotifUpdate >= 600) {
         lastNotifUpdate = now;
         try {
-          const activeCount = window._moriActiveDownloadsCount || 1;
+          const activeCount = window._cahy144hzActiveDownloadsCount || 1;
           const notifTitle =
             activeCount > 1
               ? `${effectiveTitle} (${activeCount})`
               : effectiveTitle;
-          window.MoriMainBridge.updateDownloadProgress(
+          window.Cahy144hzMainBridge.updateDownloadProgress(
             notifTitle,
             currentProgressVal > 0 ? currentProgressVal : -1,
             statusText || `${currentProgressVal}%`,
@@ -325,9 +325,9 @@ async function runNativeDownload(
 
     // Acquire Wake Lock & Start Native Foreground Service
     requestWakeLock();
-    if (window.MoriMainBridge?.startDownloadService) {
+    if (window.Cahy144hzMainBridge?.startDownloadService) {
       try {
-        window.MoriMainBridge.startDownloadService(
+        window.Cahy144hzMainBridge.startDownloadService(
           `Downloading ${platformLabel} ${type || ""}`,
         );
       } catch (e) {
@@ -435,24 +435,24 @@ async function runNativeDownload(
     );
 
     const isAudio = /mp3|audio|128k|48k|m4a|wav|flac/i.test(type);
-    const rawVideoFolder = (localStorage.getItem("mori_download_path") || "").trim();
-    const rawMusicFolder = (localStorage.getItem("mori_music_path") || "").trim();
+    const rawVideoFolder = (localStorage.getItem("cahy144hz_download_path") || "").trim();
+    const rawMusicFolder = (localStorage.getItem("cahy144hz_music_path") || "").trim();
 
     const isAndroid = window.Capacitor?.getPlatform?.() === "android";
-    const hasAllFiles = isAndroid && window.MoriMainBridge?.hasAllFilesPermission
-      ? window.MoriMainBridge.hasAllFilesPermission()
+    const hasAllFiles = isAndroid && window.Cahy144hzMainBridge?.hasAllFilesPermission
+      ? window.Cahy144hzMainBridge.hasAllFilesPermission()
       : true;
 
-    const defaultVideoFolder = "Download/Donwl-Team";
-    const defaultMusicFolder = isAndroid ? "Download/Donwl-Team/Music" : "Music/Donwl-Team";
+    const defaultVideoFolder = "Download/Downl-Team";
+    const defaultMusicFolder = isAndroid ? "Download/Downl-Team/Music" : "Music/Downl-Team";
 
     let targetFolder = isAudio
       ? (rawMusicFolder || defaultMusicFolder)
       : (rawVideoFolder || defaultVideoFolder);
 
-    if (targetFolder === "Donwl-Team") {
+    if (targetFolder === "Downl-Team") {
       targetFolder = defaultVideoFolder;
-    } else if (targetFolder === "Donwl-Team/Music") {
+    } else if (targetFolder === "Downl-Team/Music") {
       targetFolder = defaultMusicFolder;
     }
 
@@ -461,17 +461,17 @@ async function runNativeDownload(
       (isAudio ? defaultMusicFolder : defaultVideoFolder);
 
     // Android Scoped Storage fallback:
-    // If All Files Access is not granted, automatically save into Download/Donwl-Team default
+    // If All Files Access is not granted, automatically save into Download/Downl-Team default
     if (isAndroid && !hasAllFiles) {
       if (!targetFolder.toLowerCase().startsWith("download")) {
-        targetFolder = isAudio ? "Download/Donwl-Team/Music" : "Download/Donwl-Team";
+        targetFolder = isAudio ? "Download/Downl-Team/Music" : "Download/Downl-Team";
       }
     }
 
     let fullPath = targetFolder;
 
     // Auto-Categorize Subfolder per Platform
-    if (localStorage.getItem("mori_auto_folder") !== "false") {
+    if (localStorage.getItem("cahy144hz_auto_folder") !== "false") {
       const platformFolder = detectPlatformFolder(sourceUrl, url);
       fullPath = `${fullPath}/${platformFolder}`;
     }
@@ -563,9 +563,9 @@ async function runNativeDownload(
       return { success: false, error: "Cancelled" };
     }
 
-    if (window._moriActiveSimInterval) {
-      clearInterval(window._moriActiveSimInterval);
-      window._moriActiveSimInterval = null;
+    if (window._cahy144hzActiveSimInterval) {
+      clearInterval(window._cahy144hzActiveSimInterval);
+      window._cahy144hzActiveSimInterval = null;
     }
 
     updateProgress(100, t("status-saved"));
@@ -598,9 +598,9 @@ async function runNativeDownload(
     return postRes;
   } catch (err) {
     console.error("Download failed", err);
-    if (window._moriActiveSimInterval) {
-      clearInterval(window._moriActiveSimInterval);
-      window._moriActiveSimInterval = null;
+    if (window._cahy144hzActiveSimInterval) {
+      clearInterval(window._cahy144hzActiveSimInterval);
+      window._cahy144hzActiveSimInterval = null;
     }
 
     let errorMsg = err?.message || "Download failed";
@@ -618,12 +618,12 @@ async function runNativeDownload(
 
     // Trigger System Tray Notification when download fails
     if (
-      !window._moriPlaylistDownloading &&
-      localStorage.getItem("mori_notifications") !== "false" &&
-      window.MoriMainBridge?.showFailedNotification
+      !window._cahy144hzPlaylistDownloading &&
+      localStorage.getItem("cahy144hz_notifications") !== "false" &&
+      window.Cahy144hzMainBridge?.showFailedNotification
     ) {
       try {
-        window.MoriMainBridge.showFailedNotification(
+        window.Cahy144hzMainBridge.showFailedNotification(
           effectiveTitle || "Media",
           errorMsg,
         );
@@ -634,7 +634,7 @@ async function runNativeDownload(
       btn.disabled = false;
       const b = btn.querySelector(".dl-badge");
       if (b) {
-        if (window._moriPlaylistDownloading) {
+        if (window._cahy144hzPlaylistDownloading) {
           b.textContent = t("status-failed");
           b.style.backgroundColor = "var(--color-danger, #ef4444)";
           b.style.color = "#ffffff";
@@ -646,7 +646,7 @@ async function runNativeDownload(
         btn.innerHTML = originalContent;
       }
     }
-    if (!window._moriPlaylistDownloading && progressContainer) {
+    if (!window._cahy144hzPlaylistDownloading && progressContainer) {
       progressContainer.classList.add("hidden");
     }
 
@@ -655,29 +655,29 @@ async function runNativeDownload(
       error: errorMsg,
     };
   } finally {
-    window._moriActiveDownloadsCount = Math.max(
+    window._cahy144hzActiveDownloadsCount = Math.max(
       0,
-      (window._moriActiveDownloadsCount || 1) - 1,
+      (window._cahy144hzActiveDownloadsCount || 1) - 1,
     );
-    window._moriActiveDownloadUrl = null;
-    window.dispatchEvent(new CustomEvent("mori_download_ended"));
-    if (!window._moriPlaylistDownloading && window._moriActiveDownloadsCount === 0) {
+    window._cahy144hzActiveDownloadUrl = null;
+    window.dispatchEvent(new CustomEvent("cahy144hz_download_ended"));
+    if (!window._cahy144hzPlaylistDownloading && window._cahy144hzActiveDownloadsCount === 0) {
       releaseWakeLock();
-      if (window.MoriMainBridge?.stopDownloadService) {
+      if (window.Cahy144hzMainBridge?.stopDownloadService) {
         try {
-          window.MoriMainBridge.stopDownloadService();
+          window.Cahy144hzMainBridge.stopDownloadService();
         } catch (_) {}
       }
     }
-    if (window._moriActiveSimInterval) {
-      clearInterval(window._moriActiveSimInterval);
-      window._moriActiveSimInterval = null;
+    if (window._cahy144hzActiveSimInterval) {
+      clearInterval(window._cahy144hzActiveSimInterval);
+      window._cahy144hzActiveSimInterval = null;
     }
     if (progressListener) {
       try {
         await progressListener.remove?.();
       } catch (_) {}
     }
-    window.removeEventListener("mori_download_cancelled", onGlobalCancel);
+    window.removeEventListener("cahy144hz_download_cancelled", onGlobalCancel);
   }
 }

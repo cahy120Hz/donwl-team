@@ -25,7 +25,7 @@
 
         <activity
             android:name=".ShareActivity"
-            android:label="Donwl Team Quick Save"
+            android:label="Downl-Team Quick Save"
             android:theme="@style/ShareOverlayTheme"
             android:exported="true"
             android:launchMode="singleTop"

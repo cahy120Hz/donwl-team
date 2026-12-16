@@ -42,10 +42,10 @@ class DownloadBubbleManager {
     } else {
       this.ensureMounted();
     }
-    window.addEventListener("mori_language_changed", () => {
+    window.addEventListener("cahy144hz_language_changed", () => {
       this.refreshTranslations();
     });
-    window.addEventListener("mori_download_cancelled", () => {
+    window.addEventListener("cahy144hz_download_cancelled", () => {
       this.cancelAll();
     });
   }

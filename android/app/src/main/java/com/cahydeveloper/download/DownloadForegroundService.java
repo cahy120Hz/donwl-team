@@ -17,7 +17,7 @@ public class DownloadForegroundService extends Service {
     public static final String ACTION_RELEASE = "com.cahydeveloper.download.ACTION_RELEASE_DOWNLOAD";
     public static final String EXTRA_OWNER = "owner";
     public static final String OWNER_SHARE = "share";
-    private static final String CHANNEL_ID = "mori_download_channel";
+    private static final String CHANNEL_ID = "cahy144hz_download_channel";
     private static final int NOTIFICATION_ID = 1001;
     private PowerManager.WakeLock wakeLock;
     // Main app and each Quick Save job hold the service; it stops when none is left
@@ -40,7 +40,7 @@ public class DownloadForegroundService extends Service {
         try {
             PowerManager powerManager = (PowerManager) getSystemService(Context.POWER_SERVICE);
             if (powerManager != null) {
-                wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Donwl-Team::DownloadWakeLock");
+                wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Downl-Team::DownloadWakeLock");
                 wakeLock.setReferenceCounted(false);
             }
         } catch (Exception e) {

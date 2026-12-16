@@ -15,7 +15,7 @@ import java.io.File;
 
 /** Resolves the file paths JS passes to the bridges, and indexes saved files in MediaStore. */
 final class MediaPaths {
-    private static final String TAG = "MoriPaths";
+    private static final String TAG = "cahy144hzPaths";
 
     private MediaPaths() {}
 

@@ -166,11 +166,11 @@ function detectPlatform(url) {
 function initUI() {
   applyShareLanguage();
 
-  const theme = localStorage.getItem("mori_theme") || "dark";
+  const theme = localStorage.getItem("cahy144hz_theme") || "dark";
   if (theme === "light") document.body.classList.add("light-theme");
   else document.body.classList.remove("light-theme");
 
-  const font = localStorage.getItem("mori_font") || "display";
+  const font = localStorage.getItem("cahy144hz_font") || "display";
   document.body.classList.remove(
     "font-default",
     "font-jakarta",
@@ -180,14 +180,14 @@ function initUI() {
   );
   document.body.classList.add(`font-${font}`);
 
-  targetUrl = window.__MORI_SHARE_URL || "";
+  targetUrl = window.__CAHY144HZ_SHARE_URL || "";
   if (!targetUrl) return;
 
   urlPreview.textContent = targetUrl;
   currentPlatform = detectPlatform(targetUrl);
   platformBadge.textContent = currentPlatform.toUpperCase();
 
-  const preferServer = localStorage.getItem("mori_prefer_server") || "ask";
+  const preferServer = localStorage.getItem("cahy144hz_prefer_server") || "ask";
   if (SERVERS[currentPlatform]) {
     const list = SERVERS[currentPlatform];
     selectedServer = preferServer === "server2" ? list[1].id : list[0].id;
@@ -224,7 +224,7 @@ function renderServerPills(list) {
 }
 
 window.dismissPanel = function () {
-  if (window.MoriShareBridge?.dismiss) window.MoriShareBridge.dismiss();
+  if (window.cahy144hzShareBridge?.dismiss) window.cahy144hzShareBridge.dismiss();
 };
 
 window.cancelOrDismiss = function () {
@@ -237,8 +237,8 @@ window.cancelOrDismiss = function () {
 };
 
 window.showToast = function (msg) {
-  if (window.MoriShareBridge?.showToast) {
-    window.MoriShareBridge.showToast(msg);
+  if (window.cahy144hzShareBridge?.showToast) {
+    window.cahy144hzShareBridge.showToast(msg);
   } else {
     const toast = document.getElementById("toast");
     if (toast) {
@@ -426,7 +426,7 @@ function renderDownloadList(result) {
       });
     }
 
-    btn.onclick = () => triggerDownload(dl, result.title || "Mori_Media", idx);
+    btn.onclick = () => triggerDownload(dl, result.title || "cahy144hz_Media", idx);
     downloadList.appendChild(btn);
   });
 
@@ -450,7 +450,7 @@ async function triggerDownload(dlItem, title, idx) {
   try {
     if (finalUrl.startsWith("applemusic_resolve:")) {
       const payloadStr = finalUrl.replace("applemusic_resolve:", "");
-      const resRaw = window.MoriShareBridge.httpRequest(
+      const resRaw = window.cahy144hzShareBridge.httpRequest(
         JSON.stringify({
           url: "https://aplmate.com/action/track",
           method: "POST",
@@ -498,7 +498,7 @@ async function triggerDownload(dlItem, title, idx) {
     } else if (finalUrl.startsWith("spotidown_resolve:")) {
       const parts = finalUrl.replace("spotidown_resolve:", "").split("|||");
       const payloadStr = parts[0];
-      const resRaw = window.MoriShareBridge.httpRequest(
+      const resRaw = window.cahy144hzShareBridge.httpRequest(
         JSON.stringify({
           url: "https://spotidown.app/action/track",
           method: "POST",
@@ -556,7 +556,7 @@ async function triggerDownload(dlItem, title, idx) {
       }
       mpBody += `--${boundary}--\r\n`;
 
-      const resRaw = window.MoriShareBridge.httpRequest(
+      const resRaw = window.cahy144hzShareBridge.httpRequest(
         JSON.stringify({
           url: BASE + "/action/track",
           method: "POST",
@@ -608,7 +608,7 @@ async function triggerDownload(dlItem, title, idx) {
     return;
   }
 
-  if (window.MoriShareBridge?.downloadFile) {
+  if (window.cahy144hzShareBridge?.downloadFile) {
     let dlHeaders = {
       Referer: targetUrl,
       "User-Agent": getUserAgent(),
@@ -640,7 +640,7 @@ async function triggerDownload(dlItem, title, idx) {
       dlHeaders.Origin = "https://ytmp3.mobi";
     }
 
-    window.MoriShareBridge.downloadFile(
+    window.cahy144hzShareBridge.downloadFile(
       finalUrl,
       filename,
       folder,
@@ -652,18 +652,18 @@ async function triggerDownload(dlItem, title, idx) {
 
 // Same folder rules as the app (ui/nativeDownload.js), so Quick Save files land in the same place
 function getShareFolder(isAudio) {
-  const defaultFolder = isAudio ? "Download/Donwl-Team/Music" : "Download/Donwl-Team";
+  const defaultFolder = isAudio ? "Download/Downl-Team/Music" : "Download/Downl-Team";
   let folder =
-    (localStorage.getItem(isAudio ? "mori_music_path" : "mori_download_path") || "").trim() ||
+    (localStorage.getItem(isAudio ? "cahy144hz_music_path" : "cahy144hz_download_path") || "").trim() ||
     defaultFolder;
-  if (folder === "Donwl-Team") folder = "Download/Donwl-Team";
-  else if (folder === "Donwl-Team/Music") folder = "Download/Donwl-Team/Music";
+  if (folder === "Downl-Team") folder = "Download/Downl-Team";
+  else if (folder === "Downl-Team/Music") folder = "Download/Downl-Team/Music";
   folder = normalizePathInput(folder) || defaultFolder;
 
-  const hasAllFiles = window.MoriShareBridge?.hasAllFilesPermission?.() ?? true;
+  const hasAllFiles = window.cahy144hzShareBridge?.hasAllFilesPermission?.() ?? true;
   if (!hasAllFiles && !folder.toLowerCase().startsWith("download")) folder = defaultFolder;
 
-  if (localStorage.getItem("mori_auto_folder") !== "false") {
+  if (localStorage.getItem("cahy144hz_auto_folder") !== "false") {
     folder += `/${detectPlatformFolder(targetUrl, targetUrl)}`;
   }
   return folder;
@@ -675,7 +675,7 @@ function generateFilename(title, type, index) {
     .trim();
 
   const isTrackType = /^\d+\.\s+/.test(cleanTypeLabel);
-  let effectiveTitle = title || "Mori_Media";
+  let effectiveTitle = title || "cahy144hz_Media";
   if (isTrackType) {
     effectiveTitle =
       cleanTypeLabel.replace(/^\d+\.\s+/, "").trim() || cleanTypeLabel;
@@ -709,7 +709,7 @@ function generateFilename(title, type, index) {
   return generateFileName(
     sanitized,
     ext,
-    window.__MORI_SHARE_URL || currentPlatform,
+    window.__CAHY144HZ_SHARE_URL || currentPlatform,
     null,
     type,
   );
@@ -717,9 +717,9 @@ function generateFilename(title, type, index) {
 
 // Minimal History Sync
 function saveHistory(result, url) {
-  if (localStorage.getItem("mori_incognito") === "true") return;
+  if (localStorage.getItem("cahy144hz_incognito") === "true") return;
   try {
-    let history = JSON.parse(localStorage.getItem("mori_history") || "[]");
+    let history = JSON.parse(localStorage.getItem("cahy144hz_history") || "[]");
     let cleanTitle = (result.title || "Content")
       .replace(/#[^\s#]+/g, "")
       .replace(/\s{2,}/g, " ")
@@ -753,12 +753,12 @@ function saveHistory(result, url) {
     if (existingIdx !== -1) history.splice(existingIdx, 1);
     history.unshift(newItem);
 
-    const limitVal = localStorage.getItem("mori_history_limit") || "unlimited";
+    const limitVal = localStorage.getItem("cahy144hz_history_limit") || "unlimited";
     const parsed = parseInt(limitVal, 10);
     const updated = limitVal === "unlimited" ? history : history.slice(0, !isNaN(parsed) && parsed > 0 ? parsed : 100);
     safeSetHistory(updated);
-    if (window.MoriShareBridge?.savePendingHistory) {
-      window.MoriShareBridge.savePendingHistory(JSON.stringify(newItem));
+    if (window.cahy144hzShareBridge?.savePendingHistory) {
+      window.cahy144hzShareBridge.savePendingHistory(JSON.stringify(newItem));
     }
   } catch (err) {
     console.error("Save history error", err);
@@ -766,9 +766,9 @@ function saveHistory(result, url) {
 }
 
 function updateHistorySavedFile(filename, savedPath) {
-  if (localStorage.getItem("mori_incognito") === "true" || !targetUrl) return;
+  if (localStorage.getItem("cahy144hz_incognito") === "true" || !targetUrl) return;
   try {
-    let history = JSON.parse(localStorage.getItem("mori_history") || "[]");
+    let history = JSON.parse(localStorage.getItem("cahy144hz_history") || "[]");
     const isVideo = savedPath.toLowerCase().endsWith(".mp4");
     const isAudio =
       savedPath.toLowerCase().endsWith(".mp3") ||
@@ -791,8 +791,8 @@ function updateHistorySavedFile(filename, savedPath) {
       }
       history[0] = { ...first, localFiles, localUri: savedPath };
       safeSetHistory(history);
-      if (window.MoriShareBridge?.savePendingHistory) {
-        window.MoriShareBridge.savePendingHistory(JSON.stringify(history[0]));
+      if (window.cahy144hzShareBridge?.savePendingHistory) {
+        window.cahy144hzShareBridge.savePendingHistory(JSON.stringify(history[0]));
       }
     }
   } catch (err) {
@@ -832,10 +832,10 @@ window.onDownloadFailed = function (filename, error) {
   });
 };
 
-window.onMoriConfigReady = function () {
+window.oncahy144hzConfigReady = function () {
   initUI();
 };
 
-if (window.__MORI_SHARE_URL) {
+if (window.__CAHY144HZ_SHARE_URL) {
   initUI();
 }

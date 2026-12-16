@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://getmori.vercel.app/sitemap.xml
+Sitemap: https://cahy144hz.vercel.app/sitemap.xml

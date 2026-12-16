@@ -52,7 +52,7 @@ export function sanitizeTitle(title, type) {
     .trim();
   const isTrackType = /^\d+\.\s+/.test(cleanTypeLabel);
 
-  let effectiveTitle = title || "Donwl-Team Media";
+  let effectiveTitle = title || "Downl-Team Media";
   if (isTrackType) {
     effectiveTitle =
       cleanTypeLabel.replace(/^\d+\.\s+/, "").trim() || cleanTypeLabel;
@@ -60,7 +60,7 @@ export function sanitizeTitle(title, type) {
 
   const shouldClean =
     typeof localStorage === "undefined" ||
-    localStorage.getItem("mori_clean_filename") !== "false";
+    localStorage.getItem("cahy144hz_clean_filename") !== "false";
 
   if (!shouldClean) {
     const raw = effectiveTitle
@@ -68,7 +68,7 @@ export function sanitizeTitle(title, type) {
       .trim()
       .replace(/\s+/g, " ")
       .substring(0, 80);
-    return raw || "Mori_Media";
+    return raw || "cahy144hz_Media";
   }
 
   let sanitized = effectiveTitle
@@ -81,7 +81,7 @@ export function sanitizeTitle(title, type) {
     .replace(/\s+/g, " ")
     .substring(0, 60);
 
-  return sanitized || "Mori_Media";
+  return sanitized || "cahy144hz_Media";
 }
 
 export function detectPlatform(sourceUrl, url) {
@@ -163,7 +163,7 @@ export function extractQuality(type, url) {
 
 export function getNextPlatformCounter(platform) {
   const p = (platform || "media").toLowerCase();
-  const key = `mori_counter_${p}`;
+  const key = `cahy144hz_counter_${p}`;
   let count = parseInt(localStorage.getItem(key) || "0", 10);
   if (isNaN(count) || count < 0) count = 0;
   count += 1;
@@ -183,13 +183,13 @@ export const FILENAME_PRESETS = {
 };
 
 export function generateFileName(sanitizedTitle, ext, sourceUrl, url, type) {
-  let templateSetting = localStorage.getItem("mori_filename") || "title";
+  let templateSetting = localStorage.getItem("cahy144hz_filename") || "title";
   let template = FILENAME_PRESETS[templateSetting];
 
   if (!template) {
     if (templateSetting === "custom") {
       template =
-        localStorage.getItem("mori_filename_custom") ||
+        localStorage.getItem("cahy144hz_filename_custom") ||
         "{platform}_{date}_{num}";
     } else if (templateSetting.includes("{") && templateSetting.includes("}")) {
       template = templateSetting;
@@ -199,11 +199,11 @@ export function generateFileName(sanitizedTitle, ext, sourceUrl, url, type) {
   }
 
   const cleanExt = (ext || "").toLowerCase().replace(/^\./, "") || "mp4";
-  const cleanTitle = (sanitizedTitle || "Mori_Media")
+  const cleanTitle = (sanitizedTitle || "cahy144hz_Media")
     .toLowerCase()
     .endsWith("." + cleanExt)
     ? sanitizedTitle.slice(0, -(cleanExt.length + 1))
-    : sanitizedTitle || "Mori_Media";
+    : sanitizedTitle || "cahy144hz_Media";
 
   const platform = detectPlatform(sourceUrl, url);
   const now = new Date();
@@ -231,7 +231,7 @@ export function generateFileName(sanitizedTitle, ext, sourceUrl, url, type) {
     .replace(/\s+/g, " ")
     .trim();
 
-  if (!baseName) baseName = cleanTitle || "Mori_Media";
+  if (!baseName) baseName = cleanTitle || "cahy144hz_Media";
 
   return `${baseName}.${cleanExt}`;
 }
@@ -258,7 +258,7 @@ export async function resolveUniqueFileName(
   Filesystem,
   btn,
 ) {
-  const overwriteMode = localStorage.getItem("mori_overwrite") || "rename";
+  const overwriteMode = localStorage.getItem("cahy144hz_overwrite") || "rename";
 
   const existsOnDisk = async (name) => {
     for (const dir of directoriesToTry) {

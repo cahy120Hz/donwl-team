@@ -1,6 +1,6 @@
 {
   "appId": "com.cahydeveloper.download",
-  "appName": "Donwl Team",
+  "appName": "Downl-Team",
   "webDir": "public",
   "plugins": {
     "CapacitorHttp": {

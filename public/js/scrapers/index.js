@@ -1,4 +1,4 @@
-// Donwl-Team Scraper Engine Runtime Loader
+// Downl-Team Scraper Engine Runtime Loader
 // GNU General Public License v3.0 — (C) 2026 cahy144hz.
 
 import * as utils from "../utils/index.js";
@@ -9,7 +9,7 @@ import { scraperFetch } from "./httpHelper.js";
 export * from "./httpHelper.js";
 
 // Expose deps to the bundled IIFE core
-window.__moriDeps = { utils, urlUtils, core };
+window.__cahy144hzDeps = { utils, urlUtils, core };
 
 let _corePromise = null;
 
@@ -39,7 +39,7 @@ async function fetchBundleText() {
       if (text) return text;
     }
   }
-  throw new Error("[Donwl-Team] Could not load scrapers/bundle.js");
+  throw new Error("[Downl-Team] Could not load scrapers/bundle.js");
 }
 
 async function loadCoreScrapers() {
@@ -49,16 +49,16 @@ async function loadCoreScrapers() {
       const scriptText = await fetchBundleText();
       const fn = new Function(
         scriptText +
-          "\nreturn typeof __MoriCoreScrapers !== 'undefined' ? __MoriCoreScrapers : (typeof window !== 'undefined' ? window.__MoriCoreScrapers : null);"
+          "\nreturn typeof __cahy144hzCoreScrapers !== 'undefined' ? __cahy144hzCoreScrapers : (typeof window !== 'undefined' ? window.__cahy144hzCoreScrapers : null);"
       );
       const mod = fn();
 
-      if (!mod) throw new Error("[Donwl-Team] Failed to instantiate core scraper modules.");
+      if (!mod) throw new Error("[Downl-Team] Failed to instantiate core scraper modules.");
 
-      window.__MoriCoreScrapers = mod;
+      window.__cahy144hzCoreScrapers = mod;
       return mod;
     } catch (e) {
-      console.error("[Donwl-Team] Fatal init error:", e);
+      console.error("[Downl-Team] Fatal init error:", e);
       if (typeof window.showFatalErrorModal === "function") {
         window.showFatalErrorModal(e.message || String(e));
       }
@@ -117,7 +117,7 @@ export async function scrapeDouyin(url, ...rest) {
         targetUrl = resolvedUrl;
       }
     } catch (e) {
-      console.warn("[Donwl-Team] Douyin resolver warning:", e);
+      console.warn("[Downl-Team] Douyin resolver warning:", e);
     }
   }
 

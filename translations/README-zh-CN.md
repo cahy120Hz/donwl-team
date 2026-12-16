@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="../assets/icon.png" width="128" alt="Donwl-Team Logo">
+  <img src="../assets/icon.png" width="128" alt="Downl-Team Logo">
 </p>
 
-<h1 align="center">Donwl-Team</h1>
+<h1 align="center">Downl-Team</h1>
 <p align="center"><em>随处保存，想下就下。</em></p>
 <p align="center"><a href="../README.md">English</a> · <strong>简体中文</strong> · <a href="README-id.md">Bahasa Indonesia</a> · <a href="README-es.md">Español</a></p>
 
 <p align="center">
-  <img src="https://shieldcn.dev/badge/Version-v4.8.0.svg" alt="Version">
-  <a href="https://www.npmjs.com/package/@cahy120Hz/donwl-team"><img src="https://shieldcn.dev/npm/@cahy120Hz/donwl-team.svg" alt="NPM Version"></a>
-  <img src="https://shieldcn.dev/github/downloads/cahy120Hz/donwl-team.svg" alt="Downloads">
-  <img src="https://shieldcn.dev/github/stars/cahy120Hz/donwl-team.svg" alt="Stars">
-  <img src="https://shieldcn.dev/github/license/cahy120Hz/donwl-team.svg" alt="License">
+  <img src="https://shieldcn.dev/badge/Version-v1.0.0.svg" alt="Version">
+  <a href="https://www.npmjs.com/package/@cahydeveloper/donwl-team"><img src="https://shieldcn.dev/npm/@cahydeveloper/donwl-team.svg" alt="NPM Version"></a>
+  <img src="https://shieldcn.dev/github/downloads/cahydeveloper/donwl-team.svg" alt="Downloads">
+  <img src="https://shieldcn.dev/github/stars/cahydeveloper/donwl-team.svg" alt="Stars">
+  <img src="https://shieldcn.dev/github/license/cahydeveloper/donwl-team.svg" alt="License">
   <img src="https://shieldcn.dev/badge/Platform-Android%20%7C%20iOS%20%7C%20CLI.svg" alt="Platform">
   <a href="https://whatsapp.com/channel/0029VbDXoqs6mYPSVp4UcT2A"><img src="https://shieldcn.dev/badge/WhatsApp-Channel.svg?icon=whatsapp" alt="WhatsApp Channel"></a>
 </p>
@@ -25,28 +25,28 @@
 ## 截图
 
 <p align="center">
-  <img src="../assets/preview-1.webp" width="49%" alt="Donwl-Team preview 1">
-  <img src="../assets/preview-2.webp" width="49%" alt="Donwl-Team preview 2">
+  <img src="../assets/preview-1.webp" width="49%" alt="Downl-Team preview 1">
+  <img src="../assets/preview-2.webp" width="49%" alt="Downl-Team preview 2">
 </p>
 <p align="center">
-  <img src="../assets/preview-3.webp" width="49%" alt="Donwl-Team preview 3">
-  <img src="../assets/preview-4.webp" width="49%" alt="Donwl-Team preview 4">
+  <img src="../assets/preview-3.webp" width="49%" alt="Downl-Team preview 3">
+  <img src="../assets/preview-4.webp" width="49%" alt="Downl-Team preview 4">
 </p>
 <p align="center">
-  <img src="../assets/preview-5.webp" width="49%" alt="Donwl-Team preview 5">
-  <img src="../assets/preview-6.webp" width="49%" alt="Donwl-Team preview 6">
+  <img src="../assets/preview-5.webp" width="49%" alt="Downl-Team preview 5">
+  <img src="../assets/preview-6.webp" width="49%" alt="Downl-Team preview 6">
 </p>
 <p align="center">
-  <img src="../assets/preview-7.webp" width="49%" alt="Donwl-Team preview 7">
-  <img src="../assets/preview-8.webp" width="49%" alt="Donwl-Team preview 8">
+  <img src="../assets/preview-7.webp" width="49%" alt="Downl-Team preview 7">
+  <img src="../assets/preview-8.webp" width="49%" alt="Downl-Team preview 8">
 </p>
 <p align="center">
-  <img src="../assets/preview-9.webp" width="49%" alt="Donwl-Team preview 9">
-  <img src="../assets/preview-10.webp" width="49%" alt="Donwl-Team preview 10">
+  <img src="../assets/preview-9.webp" width="49%" alt="Downl-Team preview 9">
+  <img src="../assets/preview-10.webp" width="49%" alt="Downl-Team preview 10">
 </p>
 <p align="center">
-  <img src="../assets/preview-11.webp" width="49%" alt="Donwl-Team preview 11">
-  <img src="../assets/preview-12.webp" width="49%" alt="Donwl-Team preview 12">
+  <img src="../assets/preview-11.webp" width="49%" alt="Downl-Team preview 11">
+  <img src="../assets/preview-12.webp" width="49%" alt="Downl-Team preview 12">
 </p>
 
 ---
@@ -55,7 +55,7 @@
 
 1. [怎么用](#怎么用)
 2. [下载与安装](#下载与安装)
-3. [Donwl-Team CLI（终端）](#donwl-team-cli终端)
+3. [Downl-Team CLI（终端）](#donwl-team-cli终端)
 4. [功能](#功能)
 5. [内置工具](#内置工具)
 6. [支持的平台与解析引擎](#支持的平台与解析引擎)
@@ -71,51 +71,51 @@
 三步保存媒体：
 
 1. 从任意支持的应用复制视频、图片或音乐链接。
-2. 打开 Donwl-Team。应用会自动读取剪贴板，也可以点右下角的“粘贴”按钮再点“解析”。在 Android 上，也可以在帖子里点分享，然后选择 Donwl-Team。
+2. 打开 Downl-Team。应用会自动读取剪贴板，也可以点右下角的“粘贴”按钮再点“解析”。在 Android 上，也可以在帖子里点分享，然后选择 Downl-Team。
 3. 选择清晰度或格式，点下载。文件会直接保存到相册或音乐文件夹。
 
 ## 下载与安装
 
-预编译包发布在 [GitHub Releases](https://github.com/cahy120Hz/donwl-team/releases) 和 [npm](https://www.npmjs.com/package/@cahy120Hz/donwl-team)。
+预编译包发布在 [GitHub Releases](https://github.com/cahydeveloper/donwl-team/releases) 和 [npm](https://www.npmjs.com/package/@cahydeveloper/donwl-team)。
 
 | 平台 | 安装包 | 说明 |
 | :--- | :--- | :--- |
-| <img src="https://cdn.simpleicons.org/android/3DDC84" width="16" /> Android | `Donwl-Team v...apk` | [安装与 Play 保护排查](GUIDE-zh-CN.md#android) |
-| <img src="https://cdn.simpleicons.org/apple/000000" width="16" /> iOS | `Donwl-Team v...ipa` | [AltStore / TrollStore 侧载](GUIDE-zh-CN.md#ios) |
-| <img src="https://cdn.simpleicons.org/npm/CB3837" width="16" /> CLI（桌面与服务器） | `npx @cahy120Hz/donwl-team`<br>`npm install -g @cahy120Hz/donwl-team` | [Donwl-Team CLI](#donwl-team-cli终端) |
+| <img src="https://cdn.simpleicons.org/android/3DDC84" width="16" /> Android | `Downl-Team v...apk` | [安装与 Play 保护排查](GUIDE-zh-CN.md#android) |
+| <img src="https://cdn.simpleicons.org/apple/000000" width="16" /> iOS | `Downl-Team v...ipa` | [AltStore / TrollStore 侧载](GUIDE-zh-CN.md#ios) |
+| <img src="https://cdn.simpleicons.org/npm/CB3837" width="16" /> CLI（桌面与服务器） | `npx @cahydeveloper/donwl-team`<br>`npm install -g @cahydeveloper/donwl-team` | [Downl-Team CLI](#donwl-team-cli终端) |
 
 安装步骤和排查见 [使用指南（GUIDE-zh-CN.md）](GUIDE-zh-CN.md)。
 
-独立桌面图形界面已改为 Donwl-Team CLI（`@cahy120Hz/donwl-team`），可直接在终端使用，更新时也不再弹出系统安全提示。
+独立桌面图形界面已改为 Downl-Team CLI（`@cahydeveloper/donwl-team`），可直接在终端使用，更新时也不再弹出系统安全提示。
 
 ---
 
-## Donwl-Team CLI（终端）
+## Downl-Team CLI（终端）
 
-Donwl-Team 也可以直接在终端里运行：
+Downl-Team 也可以直接在终端里运行：
 
 <p align="center">
-  <img src="../assets/cli.webp" width="85%" alt="Donwl-Team CLI Preview">
+  <img src="../assets/cli.webp" width="85%" alt="Downl-Team CLI Preview">
 </p>
 
 ```bash
 # 不安装，直接运行
-npx @cahy120Hz/donwl-team
+npx @cahydeveloper/donwl-team
 
 # 直接下载某个链接
-npx @cahy120Hz/donwl-team <URL>
+npx @cahydeveloper/donwl-team <URL>
 
 # 只下载音频（MP3）
-npx @cahy120Hz/donwl-team <URL> -a
+npx @cahydeveloper/donwl-team <URL> -a
 
 # 把相册直接合成 PDF
-npx @cahy120Hz/donwl-team <URL> -p
+npx @cahydeveloper/donwl-team <URL> -p
 ```
 
 或全局安装：
 
 ```bash
-npm install -g @cahy120Hz/donwl-team
+npm install -g @cahydeveloper/donwl-team
 donwl-team
 ```
 
@@ -227,27 +227,27 @@ CLI 功能：
 
 ## 免责声明
 
-- 仅供个人和学习使用。Donwl-Team 用于个人媒体存档和研究。使用者须自行遵守当地版权法和各平台服务条款。
-- 不托管媒体。Donwl-Team 不在外部服务器上托管、缓存或再分发媒体文件。下载都在用户设备上直接完成。
-- 上游服务。Donwl-Team 会请求公开网页接口。如果你运营上游服务并希望移除某个接口，请开 GitHub Issue，或联系 riazrepo@gmail.com。
+- 仅供个人和学习使用。Downl-Team 用于个人媒体存档和研究。使用者须自行遵守当地版权法和各平台服务条款。
+- 不托管媒体。Downl-Team 不在外部服务器上托管、缓存或再分发媒体文件。下载都在用户设备上直接完成。
+- 上游服务。Downl-Team 会请求公开网页接口。如果你运营上游服务并希望移除某个接口，请开 GitHub Issue，或联系 riazrepo@gmail.com。
 
 ---
 
 ## 许可证
 
-Donwl-Team 使用 [GNU 通用公共许可证 v3.0（GPL-3.0）](../LICENSE)。
+Downl-Team 使用 [GNU 通用公共许可证 v3.0（GPL-3.0）](../LICENSE)。
 
 - 修改或再分发本软件时，必须以 GPL-3.0 公开完整对应源代码。
 - 未经遵守 GPL-3.0，不得商业再分发、换皮，或分发闭源构建。
-- Donwl-Team 名称和项目标志归原作者所有。衍生项目必须使用不同的品牌。
+- Downl-Team 名称和项目标志归原作者所有。衍生项目必须使用不同的品牌。
 
 ---
 
 ## Star 增长历史
 
 <p align="center">
-  <a href="https://star-history.com/#cahy120Hz/donwl-team&Date">
-    <img src="https://api.star-history.com/svg?repos=cahy120Hz/donwl-team&type=Date" alt="Star History Chart" width="100%" />
+  <a href="https://star-history.com/#cahydeveloper/donwl-team&Date">
+    <img src="https://api.star-history.com/svg?repos=cahydeveloper/donwl-team&type=Date" alt="Star History Chart" width="100%" />
   </a>
 </p>
 

@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
-    <title>Donwl Team</title>
+    <title>Downl-Team</title>
     <meta
       name="description"
       content="Save and download videos, photos, and music from 16 platforms. No watermarks. No accounts. No tracking. Everything stays on your device."
     />
-    <meta property="og:title" content="Donwl Team" />
+    <meta property="og:title" content="Downl-Team" />
     <meta
       property="og:description"
       content="Save and download videos, photos, and music from 16 platforms. No watermarks. No accounts. No tracking. Everything stays on your device."
@@ -26,6 +26,17 @@
     />
   </head>
   <body>
+        <video
+      id="bgVideoLoop"
+      class="bg-video-loop hidden"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="auto"
+    >
+      <source src="assets/bg-loop.mp4" type="video/mp4" />
+    </video>
     <canvas id="bgAnimationCanvas" class="bg-animation-canvas"></canvas>
     <div class="app-container">
       <header class="donwl-team-header">
@@ -54,7 +65,7 @@
           </button>
         </div>
         <div class="donwl-team-title-row">
-          <h1 style="cursor: pointer;" onclick="document.querySelector('.nav-item[data-page=\'home\']')?.click()">Donwl Team</h1>
+          <h1 style="cursor: pointer;" onclick="document.querySelector('.nav-item[data-page=\'home\']')?.click()">Downl-Team</h1>
           <span class="donwl-team-header-spinner" aria-hidden="true"></span>
         </div>
         <p class="donwl-team-header-sub" data-i18n="home-subtitle">Save anything, from anywhere.</p>
@@ -63,6 +74,13 @@
       <main>
         <!-- Home Page -->
         <div id="homePage" class="page-content">
+                    <div id="clipboardSmartBanner" class="clipboard-smart-banner hidden">
+            <div class="clipboard-smart-text">
+              <span class="clipboard-smart-label" id="clipboardSmartLabel" data-i18n="smart-clip-detected">Link terdeteksi</span>
+              <span class="clipboard-smart-url" id="clipboardSmartUrl"></span>
+            </div>
+            <span class="clipboard-smart-cta" data-i18n="smart-clip-action">Tempel &amp; Analisis</span>
+          </div>
           <div class="input-section">
             <div class="input-wrapper" id="inputWrapper">
               <span class="search-icon" id="searchIcon" aria-hidden="true">
@@ -676,7 +694,7 @@
               </button>
               <div>
                 <h2 data-i18n="nav-gallery">Gallery</h2>
-                <p data-i18n="gallery-desc">Media saved in your Donwl Team folders</p>
+                <p data-i18n="gallery-desc">Media saved in your Downl-Team folders</p>
               </div>
             </div>
           </div>
@@ -733,7 +751,7 @@
             <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
               <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
             </svg>
-            <p data-i18n="gallery-empty">No media found in your Donwl Team folders yet.</p>
+            <p data-i18n="gallery-empty">No media found in your Downl-Team folders yet.</p>
           </div>
         </div>
 
@@ -753,7 +771,25 @@
               </div>
             </div>
 
-            <div class="tools-grid">
+                        <div class="tools-grid">
+              <!-- Card 0: Scraper Hub & Studio (57+) -->
+              <div class="tool-card" data-tool="scraperhub">
+                <div class="tool-card-icon">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/>
+                  </svg>
+                </div>
+                <div class="tool-card-info">
+                  <div class="tool-card-title-row">
+                    <h3 class="tool-card-title" data-i18n="tool-scraperhub-title">Scraper Hub &amp; Studio (57+)</h3>
+                  </div>
+                  <p class="tool-card-desc" data-i18n="tool-scraperhub-desc">Stalker ML/FF/GitHub, TempMail, Canvas Studio &amp; 57 Modul Scraper</p>
+                </div>
+                <div class="tool-card-chevron">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+                </div>
+              </div>
+
               <!-- Card 1: Video Compressor -->
               <div class="tool-card" data-tool="compressor">
                 <div class="tool-card-icon">
@@ -969,6 +1005,79 @@
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
                 </div>
               </div>
+            </div>
+          </div>
+
+                    <!-- Sub-View 0: Scraper Hub & Studio -->
+          <div id="toolScraperhubView" class="tool-sub-view hidden">
+            <div class="tool-view-header">
+              <button class="tool-view-back-btn" aria-label="Back" data-i18n-aria="aria-back">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+              </button>
+              <div class="tool-view-title-group">
+                <h2 data-i18n="tool-scraperhub-title">Scraper Hub &amp; Studio (57+)</h2>
+                <p>Stalker, TempMail, Canvas Studio &amp; Katalog KumpulanScraper</p>
+              </div>
+            </div>
+
+            <div class="scraper-hub-section tool-result-card" style="padding:14px; margin-bottom:14px;">
+              <h3 style="margin-bottom:8px;">🎮 Live Stalker (MLBB / FF / GitHub)</h3>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                <select id="stalkerTypeSelect" class="custom-select" style="flex:1; min-width:120px; padding:8px;">
+                  <option value="mlbb">Mobile Legends</option>
+                  <option value="ff">Free Fire</option>
+                  <option value="github">GitHub</option>
+                </select>
+                <input id="stalkerIdInput" type="text" placeholder="User ID / Username" style="flex:2; min-width:140px; padding:8px;" />
+                <input id="stalkerZoneInput" type="text" placeholder="Zone ID" style="flex:1; min-width:90px; padding:8px;" />
+                <button id="stalkerRunBtn" type="button" class="primary-btn" style="padding:8px 14px;">Cek</button>
+              </div>
+              <div id="stalkerResultBox" class="hidden" style="margin-top:8px;"></div>
+            </div>
+
+            <div class="scraper-hub-section tool-result-card" style="padding:14px; margin-bottom:14px;">
+              <h3 style="margin-bottom:8px;">📧 TempMail Instan (Mail.tm)</h3>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+                <button id="tempMailCreateBtn" type="button" class="primary-btn" style="padding:8px 14px;">Buat Email</button>
+                <button id="tempMailRefreshBtn" type="button" class="tool-btn-secondary" style="padding:8px 14px;">Cek Inbox</button>
+                <code id="tempMailAddress" style="font-size:0.8rem; word-break:break-all;">Belum dibuat</code>
+              </div>
+              <div id="tempMailInbox"></div>
+            </div>
+
+            <div class="scraper-hub-section tool-result-card" style="padding:14px; margin-bottom:14px;">
+              <h3 style="margin-bottom:8px;">🎨 Canvas Studio (Top Global ML / Meme)</h3>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                <select id="canvasModeSelect" class="custom-select" style="flex:1; padding:8px;">
+                  <option value="topglobal">Top Global ML</option>
+                  <option value="meme">Meme Ketagihan</option>
+                  <option value="tulis">Catatan Tulis</option>
+                </select>
+                <input id="canvasNameInput" type="text" placeholder="Nama kamu" value="cahy144hz" style="flex:1; padding:8px;" />
+                <input id="canvasHeroInput" type="text" placeholder="Hero (cth: Hayabusa)" value="Hayabusa" style="flex:1; padding:8px;" />
+                <input id="canvasRankInput" type="text" placeholder="Rank #" value="1" style="width:70px; padding:8px;" />
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+                <input id="canvasImgInput" type="file" accept="image/*" style="flex:1;" />
+                <button id="canvasRenderBtn" type="button" class="primary-btn" style="padding:8px 14px;">Render</button>
+                <button id="canvasSaveBtn" type="button" class="tool-btn-secondary hidden" style="padding:8px 14px;">Simpan</button>
+              </div>
+              <img id="canvasPreviewImg" class="hidden" style="width:100%; max-width:300px; border-radius:12px; margin-top:8px;" />
+            </div>
+
+            <div class="scraper-hub-section tool-result-card" style="padding:14px;">
+              <h3 style="margin-bottom:8px;">📦 Katalog KumpulanScraper (57 Modul)</h3>
+              <input id="scraperSearchInput" type="text" placeholder="Cari modul scraper (tiktok, remini, dramabox, ...)" style="width:100%; padding:8px; margin-bottom:8px;" />
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+                <button type="button" class="tool-chip scraper-cat-chip active" data-cat="ALL">Semua</button>
+                <button type="button" class="tool-chip scraper-cat-chip" data-cat="Downloader">Downloader</button>
+                <button type="button" class="tool-chip scraper-cat-chip" data-cat="Stalker">Stalker</button>
+                <button type="button" class="tool-chip scraper-cat-chip" data-cat="AI &amp; Image">AI &amp; Image</button>
+                <button type="button" class="tool-chip scraper-cat-chip" data-cat="Canvas">Canvas</button>
+                <button type="button" class="tool-chip scraper-cat-chip" data-cat="TempMail">TempMail</button>
+                <button type="button" class="tool-chip scraper-cat-chip" data-cat="Anime &amp; Drama">Anime &amp; Drama</button>
+              </div>
+              <div id="scraperCatalogList" style="display:flex; flex-direction:column; gap:8px; max-height:360px; overflow-y:auto;"></div>
             </div>
           </div>
 
@@ -2528,68 +2637,54 @@
                   </div>
                 </div>
               </div>
-              <!-- Glassmorphism -->
+              <!-- Glassmorphism / 3-Theme Mode -->
               <div class="settings-item">
                 <div class="item-label">
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="18"
-                    height="18"
-                    fill="currentColor"
-                  >
-                    <path
-                      d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zm-10-7h8v2h-8zm0-4h8v2h-8zm0 8h8v2h-8zM5 8h4v8H5z"
-                    />
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                    <path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zm-10-7h8v2h-8zm0-4h8v2h-8zm0 8h8v2h-8zM5 8h4v8H5z"/>
                   </svg>
-                  <span data-i18n="label-glassmorphism">Glassmorphism</span>
+                  <span data-i18n="label-glassmorphism">Tema Tampilan</span>
                 </div>
                 <div class="custom-select" id="glassSelect">
-                  <div
-                    class="selected-text"
-                    id="glassText"
-                    data-i18n="glass-subtle"
-                  >
-                    Subtle
+                  <div class="selected-text" id="glassText" data-i18n="glass-neo-liquid">
+                    Neo × Liquid (Default)
                   </div>
                   <div class="dropdown-arrow">
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="16"
-                      height="16"
-                      fill="currentColor"
-                    >
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                       <path d="M7 10l5 5 5-5z" />
                     </svg>
                   </div>
                   <div class="dropdown-menu hidden" id="glassMenu">
-                    <div
-                      class="dropdown-item"
-                      data-value="off"
-                      data-i18n="glass-off"
-                    >
-                      Off (Solid)
+                    <div class="dropdown-item" data-value="neo-liquid" data-i18n="glass-neo-liquid">
+                      Neo × Liquid (Default)
                     </div>
-                    <div
-                      class="dropdown-item"
-                      data-value="subtle"
-                      data-i18n="glass-subtle"
-                    >
-                      Subtle
+                    <div class="dropdown-item" data-value="liquid" data-i18n="glass-liquid">
+                      Liquid Glass
                     </div>
-                    <div
-                      class="dropdown-item"
-                      data-value="deep"
-                      data-i18n="glass-deep"
-                    >
-                      Deep Frosted
+                    <div class="dropdown-item" data-value="neo" data-i18n="glass-neo">
+                      Neo-Brutalism
                     </div>
-                    <div
-                      class="dropdown-item"
-                      data-value="liquid"
-                      data-i18n="glass-liquid"
-                    >
-                      Liquid (Beta)
-                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Video Background (15s Loop) -->
+              <div class="settings-item" style="flex-wrap: wrap; gap: 10px;">
+                <div class="item-label" style="flex: 1 1 auto;">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                    <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
+                  </svg>
+                  <div>
+                    <span data-i18n="label-bg-video">Video Latar Belakang (15d)</span>
+                    <div id="bgVideoStatus" style="font-size: 0.72rem; opacity: 0.72;">Default (15 detik loop)</div>
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <input type="file" id="bgVideoFileInput" accept="video/*" class="hidden" />
+                  <button type="button" id="uploadBgVideoBtn" class="tool-btn-secondary" style="padding: 6px 10px; font-size: 0.75rem;" data-i18n="btn-upload-bg-video">Pilih Video</button>
+                  <button type="button" id="resetBgVideoBtn" class="tool-btn-secondary" style="padding: 6px 10px; font-size: 0.75rem;" data-i18n="btn-reset-bg-video">Default</button>
+                  <div class="toggle-switch">
+                    <input type="checkbox" id="bgVideoToggle" checked />
+                    <label for="bgVideoToggle"></label>
                   </div>
                 </div>
               </div>
@@ -3466,7 +3561,7 @@
                       d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"
                     />
                   </svg>
-                  <span class="path-val-text" id="pathVal">/Download/Donwl Team</span>
+                  <span class="path-val-text" id="pathVal">/Download/Downl-Team</span>
                 </div>
               </div>
               <!-- Music Path -->
@@ -3514,7 +3609,7 @@
                     />
                   </svg>
                   <span class="path-val-text" id="musicPathVal"
-                    >/Download/Donwl-Team/Music</span
+                    >/Download/Downl-Team/Music</span
                   >
                 </div>
               </div>
@@ -4582,7 +4677,7 @@
                   </svg>
                   <span data-i18n="label-diag-platform">Platform & version</span>
                 </div>
-                <span class="info-val" id="diagPlatformVal">web · v4.8.0</span>
+                <span class="info-val" id="diagPlatformVal">web · v1.0.0</span>
               </div>
               <div class="settings-item info-only">
                 <div class="item-label">
@@ -4965,7 +5060,7 @@
                   <span data-i18n="label-version">Version</span>
                 </div>
                 <div class="update-info">
-                  <span class="info-val" id="appVersionVal">&nbsp;4.8.0</span>
+                  <span class="info-val" id="appVersionVal">&nbsp;1.0.0</span>
                   <span class="action-label" data-i18n="btn-check">Check</span>
                 </div>
               </div>
@@ -5013,7 +5108,7 @@
                       d="M11 17h2v-6h-2v6zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM11 9h2V7h-2v2z"
                     />
                   </svg>
-                  <span data-i18n="label-about">About Donwl Team</span>
+                  <span data-i18n="label-about">About Downl-Team</span>
                 </div>
                 <span class="action-label" data-i18n="btn-view">View</span>
               </div>
@@ -5029,7 +5124,7 @@
                       d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"
                     />
                   </svg>
-                  <span data-i18n="label-shareapp">Share Donwl Team App</span>
+                  <span data-i18n="label-shareapp">Share Downl-Team App</span>
                 </div>
                 <span class="action-label" data-i18n="btn-share">Share</span>
               </div>
@@ -5297,7 +5392,7 @@
         </div>
       </div>
 
-      <div class="donwl-team-left-nav" id="moriLeftNav">
+      <div class="donwl-team-left-nav" id="cahy144hzLeftNav">
         <div class="donwl-team-dropup-menu hidden" id="navDropupMenu">
           <button
             type="button"

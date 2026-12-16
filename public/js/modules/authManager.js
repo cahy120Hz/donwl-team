@@ -49,7 +49,7 @@ export async function verifyBiometric(
     await NativeBiometric.verifyIdentity({
       reason:
         translations[currentLang]?.[reasonLabel] || "Authentication required",
-      title: "Donwl-Team Privacy Lock",
+      title: "Downl-Team Privacy Lock",
       subtitle: "",
       description: "",
       useFallback: true,
@@ -64,10 +64,10 @@ export async function verifyBiometric(
 // Hide Recents thumbnail while locked (Android 13+)
 export function syncRecentsPrivacy() {
   const isLockOn =
-    localStorage.getItem("mori_privacy_lock") === "true" &&
-    (localStorage.getItem("mori_lock_type") || "none") !== "none";
+    localStorage.getItem("cahy144hz_privacy_lock") === "true" &&
+    (localStorage.getItem("cahy144hz_lock_type") || "none") !== "none";
   try {
-    window.MoriMainBridge?.setRecentsHidden?.(isLockOn);
+    window.Cahy144hzMainBridge?.setRecentsHidden?.(isLockOn);
   } catch (err) {
     console.error("setRecentsHidden failed:", err);
   }
@@ -143,7 +143,7 @@ export function showPinModal(mode = "verify", currentLang = "en") {
 
     const processPin = async () => {
       if (closed) return;
-      const savedPin = localStorage.getItem("mori_pin");
+      const savedPin = localStorage.getItem("cahy144hz_pin");
       const langDict = translations[currentLang] || translations["en"];
 
       if (step === "verify") {
@@ -158,7 +158,7 @@ export function showPinModal(mode = "verify", currentLang = "en") {
         if (closed) return;
         if (currentInput === savedPin || hashedInput === savedPin) {
           if (savedPin === currentInput) {
-            localStorage.setItem("mori_pin", hashedInput);
+            localStorage.setItem("cahy144hz_pin", hashedInput);
           }
           clearPinFailures();
           closePinModal(true);
@@ -179,9 +179,9 @@ export function showPinModal(mode = "verify", currentLang = "en") {
         if (currentInput === firstPin) {
           const hashed = await hashPin(currentInput);
           if (closed) return;
-          localStorage.setItem("mori_pin", hashed);
-          localStorage.setItem("mori_privacy_lock", "true");
-          localStorage.setItem("mori_lock_type", "pin");
+          localStorage.setItem("cahy144hz_pin", hashed);
+          localStorage.setItem("cahy144hz_privacy_lock", "true");
+          localStorage.setItem("cahy144hz_lock_type", "pin");
           showToast(langDict["toast-pin-saved"] || "PIN saved successfully");
           closePinModal(true);
         } else {
@@ -264,9 +264,9 @@ export async function verifyLock(
   reasonLabel = "label-biometric-reason",
   currentLang = "en",
 ) {
-  const lockType = localStorage.getItem("mori_lock_type") || "none";
+  const lockType = localStorage.getItem("cahy144hz_lock_type") || "none";
   if (lockType === "pin") {
-    const hasPin = !!localStorage.getItem("mori_pin");
+    const hasPin = !!localStorage.getItem("cahy144hz_pin");
     if (!hasPin) {
       return await showPinModal("setup", currentLang);
     }
@@ -274,8 +274,8 @@ export async function verifyLock(
   } else if (lockType === "biometric") {
     const result = await verifyBiometric(reasonLabel, currentLang);
     if (result !== null) return result;
-    // No biometric: use Donwl-Team PIN, else let the owner in instead of locking forever
-    if (localStorage.getItem("mori_pin")) {
+    // No biometric: use Downl-Team PIN, else let the owner in instead of locking forever
+    if (localStorage.getItem("cahy144hz_pin")) {
       return await showPinModal("verify", currentLang);
     }
     const langDict = translations[currentLang] || translations["en"];
@@ -295,8 +295,8 @@ export function initAuthListeners(currentLang = "en") {
   const lockTypeText = document.getElementById("lockTypeText");
 
   const isPrivacyOnInitial =
-    localStorage.getItem("mori_privacy_lock") === "true";
-  const initialLockType = localStorage.getItem("mori_lock_type") || "none";
+    localStorage.getItem("cahy144hz_privacy_lock") === "true";
+  const initialLockType = localStorage.getItem("cahy144hz_lock_type") || "none";
 
   if (isPrivacyOnInitial && initialLockType !== "none") {
     setGalleryUnlocked(false);
@@ -312,7 +312,7 @@ export function initAuthListeners(currentLang = "en") {
     privacyLockToggle.checked = isPrivacyOnInitial;
     privacyLockToggle.addEventListener("change", async (e) => {
       const isChecked = e.target.checked;
-      const currentLockType = localStorage.getItem("mori_lock_type") || "none";
+      const currentLockType = localStorage.getItem("cahy144hz_lock_type") || "none";
 
       if (!isChecked && currentLockType !== "none") {
         const verified = await verifyLock(
@@ -325,15 +325,15 @@ export function initAuthListeners(currentLang = "en") {
         }
       }
 
-      localStorage.setItem("mori_privacy_lock", isChecked ? "true" : "false");
+      localStorage.setItem("cahy144hz_privacy_lock", isChecked ? "true" : "false");
       if (isChecked) {
         setGalleryUnlocked(false);
         setHistoryUnlocked(false);
         setSettingsUnlocked(false);
         if (currentLockType === "none") {
-          const hasPin = !!localStorage.getItem("mori_pin");
+          const hasPin = !!localStorage.getItem("cahy144hz_pin");
           const defaultType = hasPin ? "pin" : "biometric";
-          localStorage.setItem("mori_lock_type", defaultType);
+          localStorage.setItem("cahy144hz_lock_type", defaultType);
           if (lockTypeText) {
             lockTypeText.textContent =
               translations[currentLang][`lock-type-${defaultType}`] ||
@@ -357,7 +357,7 @@ export function initAuthListeners(currentLang = "en") {
   const setPinBtn = document.getElementById("setPinBtn");
   if (setPinBtn) {
     setPinBtn.addEventListener("click", async () => {
-      const hasPin = !!localStorage.getItem("mori_pin");
+      const hasPin = !!localStorage.getItem("cahy144hz_pin");
       if (hasPin) {
         const verified = await showPinModal("verify", currentLang);
         if (!verified) return;
@@ -371,13 +371,13 @@ export function initAuthListeners(currentLang = "en") {
     if (!isNative && lockTypeMenu) {
       const bioItem = lockTypeMenu.querySelector('[data-value="biometric"]');
       if (bioItem) bioItem.style.display = "none";
-      if (localStorage.getItem("mori_lock_type") === "biometric") {
-        const hasPin = !!localStorage.getItem("mori_pin");
-        localStorage.setItem("mori_lock_type", hasPin ? "pin" : "none");
+      if (localStorage.getItem("cahy144hz_lock_type") === "biometric") {
+        const hasPin = !!localStorage.getItem("cahy144hz_pin");
+        localStorage.setItem("cahy144hz_lock_type", hasPin ? "pin" : "none");
       }
     }
 
-    const currentLock = localStorage.getItem("mori_lock_type") || "none";
+    const currentLock = localStorage.getItem("cahy144hz_lock_type") || "none";
     if (lockTypeText) {
       lockTypeText.textContent =
         translations[currentLang][`lock-type-${currentLock}`] || currentLock;
@@ -395,7 +395,7 @@ export function initAuthListeners(currentLang = "en") {
     lockTypeMenu?.querySelectorAll(".dropdown-item").forEach((item) => {
       item.addEventListener("click", async () => {
         const type = item.getAttribute("data-value");
-        const currentType = localStorage.getItem("mori_lock_type") || "none";
+        const currentType = localStorage.getItem("cahy144hz_lock_type") || "none";
 
         if (type === currentType) return;
 
@@ -408,23 +408,23 @@ export function initAuthListeners(currentLang = "en") {
         }
 
         if (type === "pin") {
-          const hasPin = !!localStorage.getItem("mori_pin");
+          const hasPin = !!localStorage.getItem("cahy144hz_pin");
           if (!hasPin) {
             const setupSuccess = await showPinModal("setup", currentLang);
             if (!setupSuccess) return;
           }
         }
 
-        localStorage.setItem("mori_lock_type", type);
+        localStorage.setItem("cahy144hz_lock_type", type);
         if (lockTypeText) lockTypeText.textContent = item.textContent;
 
         if (type !== "none") {
-          localStorage.setItem("mori_privacy_lock", "true");
+          localStorage.setItem("cahy144hz_privacy_lock", "true");
           if (privacyLockToggle) privacyLockToggle.checked = true;
           setHistoryUnlocked(false);
           setSettingsUnlocked(false);
         } else {
-          localStorage.setItem("mori_privacy_lock", "false");
+          localStorage.setItem("cahy144hz_privacy_lock", "false");
           if (privacyLockToggle) privacyLockToggle.checked = false;
           setHistoryUnlocked(true);
           setSettingsUnlocked(true);
@@ -444,11 +444,11 @@ export function initAuthListeners(currentLang = "en") {
   syncRecentsPrivacy();
 
   const handleAutoLock = () => {
-    if (localStorage.getItem("mori_privacy_lock") === "true") {
+    if (localStorage.getItem("cahy144hz_privacy_lock") === "true") {
       setGalleryUnlocked(false);
       setHistoryUnlocked(false);
       setSettingsUnlocked(false);
-      window.dispatchEvent(new CustomEvent("mori_auto_locked"));
+      window.dispatchEvent(new CustomEvent("cahy144hz_auto_locked"));
     }
   };
 

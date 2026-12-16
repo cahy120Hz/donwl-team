@@ -71,7 +71,7 @@ globalThis.location = new URL("http://localhost/index.html");
 globalThis.requestAnimationFrame = (fn) => setTimeout(fn, 0);
 
 // update.js checks GitHub for a new release as soon as it is imported
-localStorage.setItem("mori_auto_update", "false");
+localStorage.setItem("cahy144hz_auto_update", "false");
 
 const { isNewerVersion } = await import("../public/js/modules/update.js");
 const { safeSetHistory, autoClearOldHistory } = await import("../public/js/modules/history.js");
@@ -79,7 +79,7 @@ const { showPinModal } = await import("../public/js/modules/authManager.js");
 const { createHistoryCard } = await import("../public/js/ui.js");
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const saved = () => JSON.parse(localStorage.getItem("mori_history"));
+const saved = () => JSON.parse(localStorage.getItem("cahy144hz_history"));
 
 // Version checks compare numbers, not strings
 {
@@ -127,16 +127,16 @@ const saved = () => JSON.parse(localStorage.getItem("mori_history"));
   assert.equal(saved().length, 50, "tier 2 keeps 50 entries");
   assert.deepEqual(saved().slice(0, 3).map((h) => h.title), ["Item 57", "Item 58", "Item 59"]);
   assert.equal(saved()[3].title, "Item 0", "tier 2 keeps the newest entries");
-  assert.ok(!localStorage.getItem("mori_history").includes("data:"));
+  assert.ok(!localStorage.getItem("cahy144hz_history").includes("data:"));
 
   quota = 1_500;
   assert.equal(safeSetHistory(history), true);
   assert.deepEqual(saved().map((h) => h.url), [57, 58, 59].map((i) => `https://example.com/${i}`));
 
-  const before = localStorage.getItem("mori_history");
+  const before = localStorage.getItem("cahy144hz_history");
   quota = 100;
   assert.equal(safeSetHistory(history), false);
-  assert.equal(localStorage.getItem("mori_history"), before, "a failed save leaves the old history");
+  assert.equal(localStorage.getItem("cahy144hz_history"), before, "a failed save leaves the old history");
   quota = Infinity;
   Object.assign(console, { warn, error });
 }
@@ -151,15 +151,15 @@ const saved = () => JSON.parse(localStorage.getItem("mori_history"));
     { url: "recent", timestamp: now - day },
     { url: "no-date" },
   ];
-  localStorage.setItem("mori_history", JSON.stringify(history));
-  localStorage.setItem("mori_auto_clear_days", "off");
+  localStorage.setItem("cahy144hz_history", JSON.stringify(history));
+  localStorage.setItem("cahy144hz_auto_clear_days", "off");
   await autoClearOldHistory();
   assert.equal(saved().length, 4, "auto-clear off changes nothing");
 
-  localStorage.setItem("mori_auto_clear_days", "7");
+  localStorage.setItem("cahy144hz_auto_clear_days", "7");
   await autoClearOldHistory();
   assert.deepEqual(saved().map((h) => h.url), ["old-fav", "recent", "no-date"]);
-  localStorage.removeItem("mori_auto_clear_days");
+  localStorage.removeItem("cahy144hz_auto_clear_days");
 }
 
 // PIN modal: setup, Back during setup, verify, and a second modal closing a stale one
@@ -187,19 +187,19 @@ const saved = () => JSON.parse(localStorage.getItem("mori_history"));
   await type("1234");
   overlay._close();
   assert.equal(await modal, false);
-  assert.equal(localStorage.getItem("mori_pin"), null, "Back during setup saves no PIN");
+  assert.equal(localStorage.getItem("cahy144hz_pin"), null, "Back during setup saves no PIN");
   assert.equal(windowListeners.keydown.size, 0, "a closed modal stops listening for keys");
 
   modal = showPinModal("setup");
   await type("1234");
   await type("1234");
   assert.equal(await modal, true);
-  assert.match(localStorage.getItem("mori_pin"), /^[0-9a-f]{64}$/, "the PIN is stored hashed");
-  assert.equal(localStorage.getItem("mori_lock_type"), "pin");
+  assert.match(localStorage.getItem("cahy144hz_pin"), /^[0-9a-f]{64}$/, "the PIN is stored hashed");
+  assert.equal(localStorage.getItem("cahy144hz_lock_type"), "pin");
 
   modal = showPinModal("verify");
   await type("9999");
-  assert.equal(localStorage.getItem("mori_pin_fails"), "1", "a wrong PIN is counted");
+  assert.equal(localStorage.getItem("cahy144hz_pin_fails"), "1", "a wrong PIN is counted");
   await type("1234");
   assert.equal(await modal, true);
 
@@ -244,7 +244,7 @@ const saved = () => JSON.parse(localStorage.getItem("mori_history"));
   const { readFileSync } = await import("node:fs");
   const code = readFileSync(new URL("../public/js/scrapers/bundle.js", import.meta.url), "utf8");
   const deps = { utils: {}, urlUtils: {}, core: {} };
-  const { parseRedditEmbed } = new Function("window", `${code};return __MoriCoreScrapers;`)({ __moriDeps: deps });
+  const { parseRedditEmbed } = new Function("window", `${code};return __cahy144hzCoreScrapers;`)({ __cahy144hzDeps: deps });
   const attr = (value) => JSON.stringify(value).replace(/"/g, "&quot;");
   const page = (type, body) =>
     `<html><body><h1>Title</h1><p data-faceplate-tracking-context="${attr({ post: { type, url: "https://www.reddit.com/x" } })}"></p>${body}</body></html>`;

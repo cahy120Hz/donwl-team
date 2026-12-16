@@ -12,8 +12,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 /** "Download complete / failed" notifications shared by the app and Quick Save. */
 final class DonwlNotifications {
-    private static final String CHANNEL_ID = "mori_download_complete";
-    private static final String OLD_SHARE_CHANNEL_ID = "mori_download";
+    private static final String CHANNEL_ID = "cahy144hz_download_complete";
+    private static final String OLD_SHARE_CHANNEL_ID = "cahy144hz_download";
     private static final AtomicInteger NEXT_ID = new AtomicInteger(4000);
 
     private DonwlNotifications() {}

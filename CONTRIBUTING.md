@@ -1,6 +1,6 @@
-# Contributing to Donwl-Team
+# Contributing to Downl-Team
 
-Donwl-Team is a free, open-source media utility built with web technologies and native platform bridges. Contributions are welcome, but please read these guidelines before opening an issue or pull request.
+Downl-Team is a free, open-source media utility built with web technologies and native platform bridges. Contributions are welcome, but please read these guidelines before opening an issue or pull request.
 
 ---
 
@@ -23,8 +23,8 @@ Donwl-Team is a free, open-source media utility built with web technologies and 
 
 ## Code of Conduct & Project Principles
 
-- **No trackers or ads**: Donwl-Team is completely free, ad-free, and tracker-free. Any pull request introducing telemetry, advertising, analytics, or monetization will be rejected.
-- **Copyleft license**: Donwl-Team is licensed under GPL-3.0. All submitted code must be compatible with this license.
+- **No trackers or ads**: Downl-Team is completely free, ad-free, and tracker-free. Any pull request introducing telemetry, advertising, analytics, or monetization will be rejected.
+- **Copyleft license**: Downl-Team is licensed under GPL-3.0. All submitted code must be compatible with this license.
 - **No unverified AI code dumps**: If you use an AI tool to assist your work, you must test the build on an actual device or emulator first. Do not submit untested code, broken endpoints, partial translations, or personal debug CI workflows expecting maintainers to clean them up.
 - **Respect**: Treat everyone with courtesy and constructive communication.
 
@@ -33,11 +33,11 @@ Donwl-Team is a free, open-source media utility built with web technologies and 
 ## How to Contribute
 
 ### Reporting Bugs & Requesting Features
-- Search existing [GitHub Issues](https://github.com/cahy120Hz/donwl-team/issues) first to avoid duplicate reports.
-- Use the provided GitHub Issue templates (Bug Report / Feature Request) and fill in the required fields (platform, OS version, Donwl-Team version, target URL).
+- Search existing [GitHub Issues](https://github.com/cahydeveloper/donwl-team/issues) first to avoid duplicate reports.
+- Use the provided GitHub Issue templates (Bug Report / Feature Request) and fill in the required fields (platform, OS version, Downl-Team version, target URL).
 
 ### Translating & Localization
-Donwl-Team supports 11 languages: English, Indonesian, Japanese, Korean, Simplified Chinese, Arabic (RTL), Kurdish (Sorani RTL), Russian, Tagalog, Hindi, and Spanish. To add or fix translations, edit dictionary files in `public/js/i18n/locales/`.
+Downl-Team supports 11 languages: English, Indonesian, Japanese, Korean, Simplified Chinese, Arabic (RTL), Kurdish (Sorani RTL), Russian, Tagalog, Hindi, and Spanish. To add or fix translations, edit dictionary files in `public/js/i18n/locales/`.
 
 Documentation is available in:
 - Simplified Chinese: [translations/README-zh-CN.md](translations/README-zh-CN.md) / [translations/GUIDE-zh-CN.md](translations/GUIDE-zh-CN.md)
@@ -47,7 +47,7 @@ Documentation is available in:
 Missing translation keys fall back to English automatically.
 
 ### UI & Core Improvements
-Contributions to player controls, performance, accessibility, responsive layout, and tools are welcome. Keep additions aligned with Donwl-Team's core purpose as a media downloader and local utility.
+Contributions to player controls, performance, accessibility, responsive layout, and tools are welcome. Keep additions aligned with Downl-Team's core purpose as a media downloader and local utility.
 
 ---
 
@@ -68,8 +68,8 @@ Platform requirements:
 ### Initial Setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Donwl-Team.git
-cd Donwl-Team
+git clone https://github.com/cahydeveloper/donwl-team.git
+cd Downl-Team
 npm install
 ```
 
@@ -77,7 +77,7 @@ npm install
 
 ### Building for Android
 
-Donwl-Team uses Capacitor with a native OkHttp bridge (`MainActivity.java`) to execute network requests outside WebView CORS constraints.
+Downl-Team uses Capacitor with a native OkHttp bridge (`MainActivity.java`) to execute network requests outside WebView CORS constraints.
 
 #### Build Commands
 
@@ -89,7 +89,7 @@ npm run build:android
 npm run build:android:release
 ```
 
-Output: `android/app/build/outputs/apk/release/Donwl-Team v{VERSION}.apk` (or debug folder for debug builds).
+Output: `android/app/build/outputs/apk/release/Downl-Team v{VERSION}.apk` (or debug folder for debug builds).
 
 #### Manual Steps
 
@@ -108,7 +108,7 @@ cd android
 keytool -genkey -v -keystore android/app/release.keystore -alias donwl-team \
   -keyalg RSA -keysize 2048 -validity 10000 \
   -storepass android123 -keypass android123 \
-  -dname "CN=Donwl-Team, OU=Development, O=MoriApp, L=Unknown, ST=Unknown, C=ID"
+  -dname "CN=Downl-Team, OU=Development, O=cahy144hz, L=Unknown, ST=Unknown, C=ID"
 ```
 
 Configure `signingConfigs` in `android/app/build.gradle`:
@@ -159,18 +159,18 @@ Manual steps:
 npx cap sync ios
 
 xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release \
-  -sdk iphoneos -archivePath build/Donwl-Team.xcarchive archive \
+  -sdk iphoneos -archivePath build/Downl-Team.xcarchive archive \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
 
-mkdir -p Payload && cp -r build/Donwl-Team.xcarchive/Products/Applications/App.app Payload/
-zip -r "Donwl-Team.ipa" Payload && rm -rf Payload build
+mkdir -p Payload && cp -r build/Downl-Team.xcarchive/Products/Applications/App.app Payload/
+zip -r "Downl-Team.ipa" Payload && rm -rf Payload build
 ```
 
 ---
 
 ### Testing the CLI
 
-Donwl-Team provides a terminal CLI interface powered by `@clack/prompts`:
+Downl-Team provides a terminal CLI interface powered by `@clack/prompts`:
 
 ```bash
 # Run CLI locally
@@ -191,7 +191,7 @@ The scraper source files are maintained under `src-scrapers/` and compiled to `p
 
 ## Contributing Translations (i18n)
 
-Donwl-Team supports 11 languages:
+Downl-Team supports 11 languages:
 
 ```
 public/js/i18n/

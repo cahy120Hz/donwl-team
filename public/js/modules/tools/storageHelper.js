@@ -1,8 +1,8 @@
-// storageHelper.js — Helper to save generated/converted blobs to Donwl-Team folders or trigger download
+// storageHelper.js — Helper to save generated/converted blobs to Downl-Team folders or trigger download
 import { Filesystem, showToast, triggerHaptic } from "../../utils/index.js";
 import { t } from "../../i18n/index.js";
 
-export async function saveBlobToMori(blob, fileName, folder = "Download/Donwl-Team", meta = {}) {
+export async function saveBlobTocahy144hz(blob, fileName, folder = "Download/Downl-Team", meta = {}) {
   if (!blob) {
     showToast(t("toast-no-data"));
     return { success: false, error: "No blob data" };
@@ -19,7 +19,7 @@ export async function saveBlobToMori(blob, fileName, folder = "Download/Donwl-Te
     const itemUrl = meta.url || `donwl-team-tool://${toolKey}/${Date.now()}/${encodeURIComponent(fileName)}`;
 
     window.dispatchEvent(
-      new CustomEvent("mori_file_saved", {
+      new CustomEvent("cahy144hz_file_saved", {
         detail: {
           url: itemUrl,
           sourceUrl: meta.sourceUrl || itemUrl,
@@ -52,9 +52,9 @@ export async function saveBlobToMori(blob, fileName, folder = "Download/Donwl-Te
   }
 
   // 2. Android Native Bridge Direct File Save (Highest Reliability)
-  if (typeof window !== "undefined" && window.MoriMainBridge?.saveBase64File) {
+  if (typeof window !== "undefined" && window.Cahy144hzMainBridge?.saveBase64File) {
     try {
-      const ok = window.MoriMainBridge.saveBase64File(base64Data, folder, fileName);
+      const ok = window.Cahy144hzMainBridge.saveBase64File(base64Data, folder, fileName);
       if (ok) {
         triggerHaptic("success");
         showToast(t("toast-saved-file", { name: fileName }));
@@ -63,14 +63,14 @@ export async function saveBlobToMori(blob, fileName, folder = "Download/Donwl-Te
         return { success: true, path: fullSavedPath, uri: fullSavedPath };
       }
     } catch (bridgeErr) {
-      console.warn("MoriMainBridge.saveBase64File failed:", bridgeErr);
+      console.warn("Cahy144hzMainBridge.saveBase64File failed:", bridgeErr);
     }
   }
 
   // 3. Capacitor Filesystem Plugin (iOS / Android fallback)
   if (typeof window !== "undefined" && window.Capacitor?.isNativePlatform?.() && Filesystem) {
     const directories = ["EXTERNAL_STORAGE", "DOCUMENTS", "EXTERNAL"];
-    const foldersToTry = [folder, "Download/Donwl-Team", "Documents/Donwl-Team"];
+    const foldersToTry = [folder, "Download/Downl-Team", "Documents/Downl-Team"];
 
     for (const targetFolder of foldersToTry) {
       for (const dir of directories) {
@@ -90,12 +90,12 @@ export async function saveBlobToMori(blob, fileName, folder = "Download/Donwl-Te
 
           const fullSavedPath = `${targetFolder}/${fileName}`;
           const shouldSaveToPhotos =
-            localStorage.getItem("mori_save_to_photos") !== "false";
+            localStorage.getItem("cahy144hz_save_to_photos") !== "false";
           if (shouldSaveToPhotos) {
-            if (window.MoriMainBridge?.saveToCameraRoll) {
-              window.MoriMainBridge.saveToCameraRoll(fullSavedPath);
-            } else if (window.MoriMainBridge?.scanMediaFile) {
-              window.MoriMainBridge.scanMediaFile(fullSavedPath);
+            if (window.Cahy144hzMainBridge?.saveToCameraRoll) {
+              window.Cahy144hzMainBridge.saveToCameraRoll(fullSavedPath);
+            } else if (window.Cahy144hzMainBridge?.scanMediaFile) {
+              window.Cahy144hzMainBridge.scanMediaFile(fullSavedPath);
             }
           }
           let savedUri = fullSavedPath;

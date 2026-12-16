@@ -1,8 +1,8 @@
 # Privacy
 
-Donwl-Team has no accounts, ads, analytics, or tracking code, and there is no Donwl-Team server. Your history, files, and settings never leave your device.
+Downl-Team has no accounts, ads, analytics, or tracking code, and there is no Downl-Team server. Your history, files, and settings never leave your device.
 
-Downloading still needs the network. When you paste or share a link, Donwl-Team sends it either to the platform itself or to a third-party download service that extracts the media. Like any website you visit, that service sees the link and your IP address. Donwl-Team does not run these services, and their own privacy policies apply. To keep your IP address from them, use a VPN or Orbot.
+Downloading still needs the network. When you paste or share a link, Downl-Team sends it either to the platform itself or to a third-party download service that extracts the media. Like any website you visit, that service sees the link and your IP address. Downl-Team does not run these services, and their own privacy policies apply. To keep your IP address from them, use a VPN or Orbot.
 
 The file itself is downloaded from wherever the service points: usually the platform's own CDN, sometimes the service's server.
 
@@ -28,11 +28,11 @@ The file itself is downloaded from wherever the service points: usually the plat
 
 ## Other network requests
 
-- If a thumbnail fails to load, Donwl-Team retries it through the image proxy `images.weserv.nl`, which sees the thumbnail URL.
+- If a thumbnail fails to load, Downl-Team retries it through the image proxy `images.weserv.nl`, which sees the thumbnail URL.
 - On startup the app asks GitHub (`api.github.com`) for the latest release. Turn off "Auto Check Updates" in Settings to stop this.
 - Some tools use outside services. Anime Scene Search sends your image or image URL to trace.moe. TikTok Profile Lookup uses `tikuserfinder.com`. Link Resolver uses `bypass-link.com`. Username Checker contacts each platform it checks. Media Sniffer is a browser and loads whatever site you open in it.
 - The PDF tools may load font maps from `cdn.jsdelivr.net`.
-- The CLI downloads Donwl-Team Engine updates from this repository on GitHub, and Scrapr from the `coflyn/scrapr` repository.
+- The CLI downloads Downl-Team Engine updates from this repository on GitHub, and Scrapr from the `coflyn/scrapr` repository.
 
 The other tools in the Tools page work offline.
 

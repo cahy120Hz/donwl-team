@@ -25,7 +25,8 @@ import {
   CHECKER_PLATFORMS,
   toDomainLabel,
 } from "./usernameChecker.js";
-import { saveBlobToMori } from "./storageHelper.js";
+import { saveBlobTocahy144hz } from "./storageHelper.js";
+import { initScraperHubController } from "./scraperHub.js";
 
 let activeToolSubView = null;
 const toolCleanups = [];
@@ -65,7 +66,7 @@ export async function clearToolsTempCache() {
       for (const file of res.files || []) {
         if (
           file.name &&
-          (file.name.startsWith("mori_tool_") || file.name.endsWith(".tmp"))
+          (file.name.startsWith("cahy144hz_tool_") || file.name.endsWith(".tmp"))
         ) {
           await Filesystem.deleteFile({
             path: file.name,
@@ -90,7 +91,7 @@ export function closeCurrentToolSubView() {
   const mainMenu = document.getElementById("toolsMainMenu");
   if (mainMenu) mainMenu.classList.remove("hidden");
 
-  if (localStorage.getItem("mori_tools_auto_clean") !== "false") {
+  if (localStorage.getItem("cahy144hz_tools_auto_clean") !== "false") {
     clearToolsTempCache();
   }
 }
@@ -163,6 +164,7 @@ export function initTools() {
   initImg2pdfController();
   initPdf2imgController();
   initUsernameCheckerController();
+  initScraperHubController();
 }
 
 function capitalize(s) {
@@ -184,7 +186,7 @@ function initSnifferController() {
   let activeFilter = "all";
 
   // Live In-App Browser callback bridge
-  window.__moriLiveSnifferCallback = (data) => {
+  window.__cahy144hzLiveSnifferCallback = (data) => {
     try {
       const pageTitle = data?.pageTitle || t("sniff-capture-title");
       const pageUrl = data?.pageUrl || "";
@@ -306,10 +308,10 @@ function initSnifferController() {
   liveBtn?.addEventListener("click", () => {
     triggerHaptic("medium");
     const targetUrl = input?.value?.trim() || "";
-    if (window.MoriMainBridge?.openSnifferBrowser) {
-      window.MoriMainBridge.openSnifferBrowser(targetUrl);
-    } else if (window.webkit?.messageHandlers?.moriNativeBridge) {
-      window.webkit.messageHandlers.moriNativeBridge.postMessage({
+    if (window.Cahy144hzMainBridge?.openSnifferBrowser) {
+      window.Cahy144hzMainBridge.openSnifferBrowser(targetUrl);
+    } else if (window.webkit?.messageHandlers?.cahy144hzNativeBridge) {
+      window.webkit.messageHandlers.cahy144hzNativeBridge.postMessage({
         action: "openSnifferBrowser",
         url: targetUrl,
       });
@@ -1287,7 +1289,7 @@ function initConverterController() {
     const baseName = (selectedFile?.name || "image").replace(/\.[^/.]+$/, "");
     const fileName = `${baseName}_converted.${convertedExt}`;
     saveBtn.disabled = true;
-    await saveBlobToMori(convertedBlob, fileName, "Download/Donwl-Team", {
+    await saveBlobTocahy144hz(convertedBlob, fileName, "Download/Downl-Team", {
       title: `${baseName} (Converted ${convertedExt.toUpperCase()})`,
       type: "IMAGE",
       tool: "image-converter",
@@ -1423,7 +1425,7 @@ function initExtractorController() {
     );
     const fileName = `${baseName}.wav`;
     saveBtn.disabled = true;
-    await saveBlobToMori(extractedAudioBlob, fileName, "Download/Donwl-Team/Music", {
+    await saveBlobTocahy144hz(extractedAudioBlob, fileName, "Download/Downl-Team/Music", {
       title: `${baseName} (Extracted Audio)`,
       type: "MP3",
       tool: "audio-extractor",
@@ -1577,7 +1579,7 @@ function initPdfCompressorController() {
     );
     const fileName = `${baseName}_compressed.pdf`;
     saveBtn.disabled = true;
-    await saveBlobToMori(compressedPdfBlob, fileName, "Download/Donwl-Team", {
+    await saveBlobTocahy144hz(compressedPdfBlob, fileName, "Download/Downl-Team", {
       title: `${baseName} (Compressed PDF)`,
       type: "PDF",
       tool: "pdf-compressor",
@@ -1871,7 +1873,7 @@ function initFpsConverterController() {
     );
     const fileName = `${baseName}_${selectedFps}fps.${convertedExt}`;
     saveBtn.disabled = true;
-    await saveBlobToMori(convertedVideoBlob, fileName, "Download/Donwl-Team", {
+    await saveBlobTocahy144hz(convertedVideoBlob, fileName, "Download/Downl-Team", {
       title: `${baseName} (${selectedFps} FPS)`,
       type: "VIDEO",
       tool: "fps-converter",
@@ -2096,7 +2098,7 @@ function initVideoCompressorController() {
     const baseName = (selectedFile?.name || "video").replace(/\.[^/.]+$/, "");
     const fileName = `${baseName}_compressed.${compressedExt}`;
     saveBtn.disabled = true;
-    await saveBlobToMori(compressedBlob, fileName, "Download/Donwl-Team", {
+    await saveBlobTocahy144hz(compressedBlob, fileName, "Download/Downl-Team", {
       title: `${baseName} (Compressed)`,
       type: "VIDEO",
       tool: "video-compressor",
@@ -2257,9 +2259,9 @@ function initImg2pdfController() {
       /\.[^/.]+$/,
       "",
     );
-    const fileName = `${baseName}_mori.pdf`;
+    const fileName = `${baseName}_cahy144hz.pdf`;
     saveBtn.disabled = true;
-    await saveBlobToMori(generatedPdfBlob, fileName, "Download/Donwl-Team", {
+    await saveBlobTocahy144hz(generatedPdfBlob, fileName, "Download/Downl-Team", {
       title: `${baseName} (PDF)`,
       type: "PDF",
       tool: "image-to-pdf",
@@ -2407,7 +2409,7 @@ function initPdf2imgController() {
             );
             const fileName = `${baseName}_page_${p.pageNum}.${ext}`;
             pageSaveBtn.disabled = true;
-            await saveBlobToMori(p.blob, fileName, "Download/Donwl-Team", {
+            await saveBlobTocahy144hz(p.blob, fileName, "Download/Downl-Team", {
               title: `${baseName} (Page ${p.pageNum})`,
               type: "Image",
               tool: "pdf-to-image",
@@ -2444,7 +2446,7 @@ function initPdf2imgController() {
     try {
       for (const p of extractedPages) {
         const fileName = `${baseName}_page_${p.pageNum}.${ext}`;
-        await saveBlobToMori(p.blob, fileName, "Download/Donwl-Team", {
+        await saveBlobTocahy144hz(p.blob, fileName, "Download/Downl-Team", {
           title: `${baseName} (Page ${p.pageNum})`,
           type: "Image",
           tool: "pdf-to-image",

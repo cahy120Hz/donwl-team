@@ -99,7 +99,7 @@ export function getCleanDirectoryPath(item, rawFile, itemType) {
       ));
 
   if (isPdf) {
-    return localStorage.getItem("mori_pdf_path") || "Download/Donwl-Team";
+    return localStorage.getItem("cahy144hz_pdf_path") || "Download/Downl-Team";
   }
 
   const isAudio =
@@ -116,7 +116,7 @@ export function getCleanDirectoryPath(item, rawFile, itemType) {
         item.url.includes("music.apple")));
 
   if (isAudio) {
-    return localStorage.getItem("mori_music_path") || "Music/Donwl-Team";
+    return localStorage.getItem("cahy144hz_music_path") || "Music/Downl-Team";
   }
 
   const isPhoto =
@@ -130,13 +130,13 @@ export function getCleanDirectoryPath(item, rawFile, itemType) {
     (item?.url && item.url.includes("pinterest"));
 
   if (isPhoto) {
-    return localStorage.getItem("mori_photo_path") || "Pictures/Donwl-Team";
+    return localStorage.getItem("cahy144hz_photo_path") || "Pictures/Downl-Team";
   }
 
   return (
-    localStorage.getItem("mori_download_path") ||
-    localStorage.getItem("mori_video_path") ||
-    "Download/Donwl-Team"
+    localStorage.getItem("cahy144hz_download_path") ||
+    localStorage.getItem("cahy144hz_video_path") ||
+    "Download/Downl-Team"
   );
 }
 
@@ -145,7 +145,7 @@ let modalCurrentSlide = 0;
 export async function showModal(item, onRedownload) {
   try {
     if (!item) return;
-    window._moriIsModalOpen = true;
+    window._cahy144hzIsModalOpen = true;
 
     const modalTitle = document.getElementById("modalTitle");
     const modalUrl = document.getElementById("modalUrl");
@@ -359,11 +359,11 @@ export async function showModal(item, onRedownload) {
           if (playerContainer && typeof playerContainer._tryAutoPlay === "function") {
             playerContainer._tryAutoPlay();
           } else if (media) {
-            const isLoop = localStorage.getItem("mori_loop") !== "false";
+            const isLoop = localStorage.getItem("cahy144hz_loop") !== "false";
             media.loop = isLoop;
             if (isLoop) media.setAttribute("loop", "");
             else media.removeAttribute("loop");
-            if (localStorage.getItem("mori_autoplay") !== "false") {
+            if (localStorage.getItem("cahy144hz_autoplay") !== "false") {
               if (media.paused) {
                 const playPromise = media.play();
                 if (playPromise !== undefined) {
@@ -452,8 +452,8 @@ export async function showModal(item, onRedownload) {
             const opened = await openNativeFolder(dirPath || rawPath);
             if (opened) return;
 
-            if (window.MoriMainBridge?.openFile) {
-              const fileOpened = window.MoriMainBridge.openFile(rawPath);
+            if (window.Cahy144hzMainBridge?.openFile) {
+              const fileOpened = window.Cahy144hzMainBridge.openFile(rawPath);
               if (fileOpened) return;
             }
           }
@@ -549,7 +549,7 @@ export async function showModal(item, onRedownload) {
             if (activeSlide?.type === "MP3" && target.tagName === "IMG") {
               return;
             }
-            // For audio/video, dedicated fallback handles playback; only mori_media_load_error marks missing
+            // For audio/video, dedicated fallback handles playback; only cahy144hz_media_load_error marks missing
             if (target.tagName === "AUDIO" || target.tagName === "VIDEO") {
               return;
             }
@@ -560,8 +560,8 @@ export async function showModal(item, onRedownload) {
         },
         true,
       );
-      slidesWrapper.addEventListener("mori_media_load_error", showMissingStatus);
-      slidesWrapper.addEventListener("mori_media_loaded", clearMissingStatus);
+      slidesWrapper.addEventListener("cahy144hz_media_load_error", showMissingStatus);
+      slidesWrapper.addEventListener("cahy144hz_media_loaded", clearMissingStatus);
       slidesWrapper.addEventListener("loadeddata", clearMissingStatus, true);
       slidesWrapper.addEventListener("loadedmetadata", clearMissingStatus, true);
       slidesWrapper.addEventListener("canplay", clearMissingStatus, true);
@@ -586,7 +586,7 @@ export async function showModal(item, onRedownload) {
     const modalFavBtn = document.getElementById("modalFavBtn");
     if (modalFavBtn) {
       let isFav = !!item.favorite;
-      const hist = JSON.parse(localStorage.getItem("mori_history") || "[]");
+      const hist = JSON.parse(localStorage.getItem("cahy144hz_history") || "[]");
       const found = hist.find((h) => h.url === item.url);
       if (found) isFav = !!found.favorite;
 
@@ -602,8 +602,8 @@ export async function showModal(item, onRedownload) {
 
       modalFavBtn.onclick = (e) => {
         e.stopPropagation();
-        if (typeof window.toggleMoriFavorite === "function") {
-          const newFavState = window.toggleMoriFavorite(item.url);
+        if (typeof window.togglecahy144hzFavorite === "function") {
+          const newFavState = window.togglecahy144hzFavorite(item.url);
           updateFavUI(newFavState);
           item.favorite = newFavState;
         }
@@ -619,7 +619,7 @@ export async function showModal(item, onRedownload) {
           updateFavUI(e.detail.favorite);
         }
       };
-      window.addEventListener("mori_favorite_toggled", onFavSync, {
+      window.addEventListener("cahy144hz_favorite_toggled", onFavSync, {
         once: true,
       });
     }
@@ -634,7 +634,7 @@ export async function showModal(item, onRedownload) {
 
       redownloadBtn.onclick = (e) => {
         e.stopPropagation();
-        window._moriIsModalOpen = false;
+        window._cahy144hzIsModalOpen = false;
         stopAllMedia(slidesWrapper);
         slidesWrapper.innerHTML = "";
         modalOverlay.classList.add("hidden");
