@@ -1,7 +1,7 @@
 {
-  "scraperVersion": 15,
-  "updatedAt": 1797389078356,
+  "scraperVersion": 16,
+  "updatedAt": 1797465598580,
   "minAppVersion": "4.3.0",
-  "sourceHash": "5aca0ff3534520930076b81ad2d59a6cfc0e452655cf2b291fe67dbd1444c904",
-  "changelog": "Reddit now reads posts from Reddit's own embed page, so it no longer fails when RapidSave is rate limited. Videos offer each quality with sound, and photos and galleries download at original size"
+  "sourceHash": "a89a294684b010ef222952c70b04b0da7402752527ad350bf07224e8ca8b4666",
+  "changelog": "Fix TikTokIO API endpoint, Facebook download link parsing, and YouTube Server 2 API key"
 }
